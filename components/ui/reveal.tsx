@@ -31,6 +31,10 @@ type RevealProps = {
   /** Adds the line mask treatment used on display headlines. */
   mask?: boolean;
   from?: RevealFrom;
+  "data-interactive-card"?: string;
+  "data-rich-card"?: string;
+  "data-proof-card"?: string;
+  "aria-label"?: string;
 };
 
 export function Reveal({
@@ -40,9 +44,11 @@ export function Reveal({
   className = "",
   mask = false,
   from = "up",
+  ...rest
 }: RevealProps) {
   return (
     <Tag
+      {...rest}
       data-reveal=""
       data-from={from === "up" ? undefined : from}
       suppressHydrationWarning
@@ -86,6 +92,31 @@ export function RevealScript() {
     },{rootMargin:'0px 0px -10% 0px',threshold:0.1})
   }
   var queued=false;
+  var interactiveSelector='a.group, article, details[data-disclosure], div[class*="shadow-[var(--shadow-soft)]"], div[class*="shadow-[var(--shadow-lift)]"], span[class*="shadow-[var(--shadow-soft)]"]';
+  var markInteractive=function(){
+    if(!(window.matchMedia && window.matchMedia('(pointer: fine)').matches))return;
+    var nodes=document.querySelectorAll(interactiveSelector);
+    for(var i=0;i<nodes.length;i++){
+      var el=nodes[i];
+      if(el.hasAttribute('data-interactive-card'))continue;
+      var cls=typeof el.className==='string'?el.className:'';
+      if(cls.indexOf('rounded-pill')>-1)continue;
+      if(el.closest('header')||el.closest('footer'))continue;
+      if(el.matches('a') && cls.indexOf('h-full')<0 && cls.indexOf('flex-col')<0 && cls.indexOf('items-start')<0)continue;
+      if(el.matches('div') && cls.indexOf('rounded-')<0)continue;
+      if(el.closest('[data-block="hero"] .hero-media'))continue;
+      el.setAttribute('data-interactive-card','');
+    }
+  };
+  var markQueued=false;
+  var scheduleInteractive=function(){
+    if(markQueued)return;
+    markQueued=true;
+    setTimeout(function(){
+      markQueued=false;
+      markInteractive();
+    },4800);
+  };
   var sweep=function(){
     queued=false;
     var nodes=document.querySelectorAll(SEL);
@@ -98,14 +129,41 @@ export function RevealScript() {
   };
   var start=function(){
     sweep();
+    scheduleInteractive();
     if('MutationObserver' in window){
-      new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true})
+      new MutationObserver(function(){schedule();scheduleInteractive()}).observe(document.body,{childList:true,subtree:true})
     }
   };
   if(document.readyState==='loading'){
     document.addEventListener('DOMContentLoaded',start)
   } else { start() }
-  window.addEventListener('pageshow',schedule);
+  window.addEventListener('pageshow',function(){schedule();scheduleInteractive()});
+  if(window.matchMedia && window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var active=null;
+    var reset=function(el){
+      if(!el)return;
+      el.style.removeProperty('--mx');
+      el.style.removeProperty('--my');
+      el.style.removeProperty('--rx');
+      el.style.removeProperty('--ry');
+    };
+    document.addEventListener('pointermove',function(event){
+      var target=event.target && event.target.closest ? event.target.closest('[data-interactive-card],[data-hero-interactive]') : null;
+      if(active && active!==target)reset(active);
+      active=target;
+      if(!target)return;
+      var rect=target.getBoundingClientRect();
+      if(!rect.width || !rect.height)return;
+      var x=(event.clientX-rect.left)/rect.width;
+      var y=(event.clientY-rect.top)/rect.height;
+      target.style.setProperty('--mx',(x*100).toFixed(2)+'%');
+      target.style.setProperty('--my',(y*100).toFixed(2)+'%');
+      target.style.setProperty('--ry',((x-0.5)*7).toFixed(2)+'deg');
+      target.style.setProperty('--rx',((0.5-y)*7).toFixed(2)+'deg');
+    },{passive:true});
+    document.addEventListener('pointerleave',function(){reset(active);active=null},{passive:true});
+    document.addEventListener('focusout',function(event){reset(event.target && event.target.closest ? event.target.closest('[data-interactive-card],[data-hero-interactive]') : null)},{passive:true});
+  }
 })();`.trim();
 
   return <script dangerouslySetInnerHTML={{ __html: source }} />;

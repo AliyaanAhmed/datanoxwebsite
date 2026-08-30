@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { FigTwoHalves } from "@/components/figures/two-halves";
+import { MarkInsureOs } from "@/components/figures/product-marks";
 import { Reveal } from "@/components/ui/reveal";
 import { Band, Container, SectionHead } from "@/components/ui/primitives";
 import {
@@ -146,6 +147,11 @@ export default function InsureOsPage() {
           label: "Built on",
           items: ["Dynamics 365", "Power Platform", "Dataverse"],
         }}
+        figure={
+          <div className="overflow-hidden rounded-xl ring-1 ring-o-100">
+            <MarkInsureOs />
+          </div>
+        }
       />
 
       <ProofStrip
@@ -188,7 +194,11 @@ export default function InsureOsPage() {
               />
             </Reveal>
             <Reveal delay={140} className="mt-12">
-              <div className="rounded-xl bg-surface p-6 shadow-[var(--shadow-soft)] ring-1 ring-rule sm:p-10">
+              <div
+                data-interactive-card=""
+                data-rich-card=""
+                className="rounded-xl bg-surface p-6 shadow-[var(--shadow-soft)] ring-1 ring-rule sm:p-10"
+              >
                 <FigTwoHalves />
               </div>
             </Reveal>

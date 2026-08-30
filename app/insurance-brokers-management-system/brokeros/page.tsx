@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { FigQuoteJourney } from "@/components/figures/quote-journey";
+import { MarkBrokerOs } from "@/components/figures/product-marks";
 import { Reveal } from "@/components/ui/reveal";
 import { Band, Container, SectionHead } from "@/components/ui/primitives";
 import {
@@ -146,6 +147,11 @@ export default function BrokerOsPage() {
           label: "Built on",
           items: ["Dynamics 365", "Power Platform", "Dataverse"],
         }}
+        figure={
+          <div className="overflow-hidden rounded-xl ring-1 ring-o-100">
+            <MarkBrokerOs />
+          </div>
+        }
       />
 
       <ProofStrip
@@ -187,7 +193,11 @@ export default function BrokerOsPage() {
                 lead="Two of these seven steps happen in BrokerOS, and the two marked handoffs are the moments that used to be an email and a wait."
               />
             </Reveal>
-            <div className="rounded-xl bg-surface p-6 shadow-[var(--shadow-soft)] ring-1 ring-rule sm:p-9">
+            <div
+              data-interactive-card=""
+              data-rich-card=""
+              className="rounded-xl bg-surface p-6 shadow-[var(--shadow-soft)] ring-1 ring-rule sm:p-9"
+            >
               <FigQuoteJourney />
             </div>
           </div>

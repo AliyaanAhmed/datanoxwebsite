@@ -60,6 +60,79 @@ export function Breadcrumbs({
 }
 
 /* ==========================================================================
+   Insight panel
+   ========================================================================== */
+
+export function InsightPanel({
+  eyebrow,
+  title,
+  children,
+  icon = "layers",
+  side,
+  titleClassName = "text-d2",
+}: {
+  eyebrow: string;
+  title: ReactNode;
+  children: ReactNode;
+  icon?: IconName;
+  side?: ReactNode;
+  titleClassName?: string;
+}) {
+  return (
+    <div
+      data-interactive-card=""
+      data-rich-card=""
+      className="relative overflow-hidden rounded-xl bg-surface p-6 shadow-[var(--shadow-soft)] ring-1 ring-o-100 sm:p-8 lg:p-10"
+    >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[-5rem] top-[-6rem] h-64 w-64 rounded-full bg-[radial-gradient(circle,var(--color-o-100)_0%,rgba(255,246,236,0.72)_42%,transparent_72%)]"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-o-300 to-transparent opacity-80"
+      />
+      <div className="relative grid gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(18rem,0.72fr)] lg:items-center">
+        <div>
+          <div className="flex items-center gap-3">
+            <IconChip name={icon} data-card-float="" />
+            <Eyebrow>{eyebrow}</Eyebrow>
+          </div>
+          <h2 className={`mt-7 max-w-[18ch] ${titleClassName}`}>{title}</h2>
+          <div className="mt-6 max-w-[42rem] text-[1.0625rem] leading-relaxed text-body">
+            {children}
+          </div>
+        </div>
+        {side ? (
+          <div className="relative">{side}</div>
+        ) : (
+          <div
+            aria-hidden="true"
+            className="relative hidden min-h-64 overflow-hidden rounded-lg border border-o-100 bg-gradient-to-br from-white to-o-50 p-6 shadow-[var(--shadow-soft)] lg:block"
+          >
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(245,107,31,0.08)_1px,transparent_1px),linear-gradient(180deg,rgba(245,107,31,0.08)_1px,transparent_1px)] bg-[size:28px_28px]" />
+            <div className="relative flex h-full flex-col justify-between">
+              <span className="h-2 w-24 rounded-pill bg-o-500/70" />
+              <div className="space-y-3">
+                {[0, 1, 2].map((item) => (
+                  <span
+                    key={item}
+                    className="block h-12 rounded-md border border-o-100 bg-white/86 shadow-[0_14px_30px_rgba(122,62,12,0.08)]"
+                  />
+                ))}
+              </div>
+              <span className="ml-auto h-14 w-14 rounded-full border-[10px] border-o-500/80" />
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export const ProductInsightPanel = InsightPanel;
+
+/* ==========================================================================
    Page hero
    ========================================================================== */
 
@@ -72,6 +145,7 @@ export function PageHero({
   primaryCta = { label: "Book a demo", key: "contact" as RouteKey },
   secondaryCta,
   meta,
+  titleClassName = "",
 }: {
   eyebrow: string;
   title: ReactNode;
@@ -81,6 +155,7 @@ export function PageHero({
   primaryCta?: { label: string; key: RouteKey };
   secondaryCta?: { label: string; key: RouteKey };
   meta?: { label: string; items: string[] };
+  titleClassName?: string;
 }) {
   return (
     <Band tone="canvas" block="hero" className="overflow-hidden">
@@ -93,15 +168,20 @@ export function PageHero({
           <Breadcrumbs trail={trail} />
         </div>
         <div
-          className={`grid items-center gap-12 pb-14 lg:gap-14 lg:pb-20 ${
-            figure ? "lg:grid-cols-[0.95fr_1.05fr]" : ""
+          className={`grid items-start gap-12 pb-14 lg:gap-14 lg:pb-20 ${
+            figure ? "lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)]" : ""
           }`}
         >
           <div className={figure ? "" : "max-w-[46rem]"}>
             <Reveal>
               <Eyebrow>{eyebrow}</Eyebrow>
             </Reveal>
-            <Reveal as="h1" mask delay={90} className="mt-6 text-d1">
+            <Reveal
+              as="h1"
+              mask
+              delay={90}
+              className={`mt-6 max-w-[12ch] text-d1 ${titleClassName}`}
+            >
               {title}
             </Reveal>
             <Reveal delay={320} className="mt-6">
@@ -124,7 +204,7 @@ export function PageHero({
                 delay={540}
                 className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-rule pt-7"
               >
-                <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted">
+                <span className="text-[0.8125rem] font-semibold tracking-[0.01em] text-muted">
                   {meta.label}
                 </span>
                 {meta.items.map((item) => (
@@ -136,7 +216,7 @@ export function PageHero({
             ) : null}
           </div>
           {figure ? (
-            <Reveal delay={200} from="right">
+            <Reveal delay={200} from="scale" className="hero-media lg:pt-14">
               {figure}
             </Reveal>
           ) : null}
@@ -177,7 +257,11 @@ export function UseCases({
           <ul className="mt-12 flex flex-col gap-4">
             {items.map((item, index) => (
               <Reveal as="li" key={item.who} delay={index * 80}>
-                <div className="grid overflow-hidden rounded-xl shadow-[var(--shadow-soft)] ring-1 ring-rule lg:grid-cols-[minmax(0,13rem)_minmax(0,1fr)_minmax(0,1fr)]">
+                <div
+                  data-interactive-card=""
+                  data-rich-card=""
+                  className="grid overflow-hidden rounded-xl shadow-[var(--shadow-soft)] ring-1 ring-rule lg:grid-cols-[minmax(0,13rem)_minmax(0,1fr)_minmax(0,1fr)]"
+                >
                   <div className="flex items-center gap-3.5 bg-gradient-to-br from-o-50 to-o-100 p-6 lg:p-7">
                     {item.icon ? <IconChip name={item.icon} size="sm" /> : null}
                     <span className="font-display text-[1.0625rem] font-semibold leading-snug text-ink">
@@ -186,7 +270,7 @@ export function UseCases({
                   </div>
 
                   <div className="border-t border-rule bg-warm-1 p-6 lg:border-l lg:border-t-0 lg:p-7">
-                    <p className="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-muted">
+                    <p className="text-[0.75rem] font-semibold tracking-[0.01em] text-muted">
                       Today
                     </p>
                     <p className="mt-2.5 text-[0.9375rem] leading-relaxed">
@@ -195,7 +279,7 @@ export function UseCases({
                   </div>
 
                   <div className="border-t border-rule bg-surface p-6 lg:border-l lg:border-t-0 lg:p-7">
-                    <p className="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-o-700">
+                    <p className="text-[0.75rem] font-semibold tracking-[0.01em] text-o-700">
                       With Datanox
                     </p>
                     <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-ink-2">
@@ -296,10 +380,12 @@ export function RelatedPages({
             {items.map((item, index) => (
               <Reveal as="li" key={item.key} delay={index * 80}>
                 <Link
+                  data-interactive-card=""
+                  data-rich-card=""
                   href={href(item.key) as Route}
                   className="group flex h-full flex-col rounded-lg bg-surface p-6 shadow-[var(--shadow-soft)] ring-1 ring-rule transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] hover:ring-o-200"
                 >
-                  <span className="font-display text-[1.0625rem] font-semibold text-ink">
+                  <span data-card-float="" className="font-display text-[1.0625rem] font-semibold text-ink">
                     {routes[item.key].label}
                   </span>
                   <span className="mt-2 text-[0.875rem] leading-relaxed text-muted">
@@ -399,28 +485,48 @@ export function ProofStrip({
             </Reveal>
           ) : null}
 
-          <ul className="grid gap-5 sm:grid-cols-3">
+          <ul data-proof-strip="" className="grid gap-5 sm:grid-cols-3">
             {stats.map((stat, index) => (
               <Reveal as="li" key={stat.figure + stat.label} delay={index * 90}>
-                <div className="relative h-full overflow-hidden rounded-xl bg-gradient-to-br from-white to-o-50 p-8 shadow-[var(--shadow-soft)] ring-1 ring-o-100 lg:p-9">
-                  {/* a warm glow in the corner, so the tile has depth without
-                      needing a border or a second colour */}
+                <div
+                  data-interactive-card=""
+                  data-proof-card=""
+                  className="group relative flex h-full flex-col overflow-hidden rounded-lg bg-surface p-7 shadow-[var(--shadow-soft)] ring-1 ring-o-100 lg:p-8"
+                >
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute right-[-3rem] top-[-3rem] h-36 w-36 rounded-full bg-[radial-gradient(circle,var(--color-o-200)_0%,transparent_70%)] opacity-60"
+                    className="absolute left-7 top-7 grid h-8 w-8 place-items-center rounded-full bg-o-50 text-[0.75rem] font-semibold text-o-700 ring-1 ring-o-100"
+                  >
+                    {index + 1}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    data-proof-orbit=""
+                    className="pointer-events-none absolute right-[-4.5rem] top-[-4.5rem] h-44 w-44 rounded-full border border-o-200/70"
                   />
-                  <p className="relative bg-gradient-to-br from-o-500 to-o-700 bg-clip-text font-display text-[3rem] leading-none text-transparent">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-7 top-7 h-2 w-2 rounded-full bg-o-500 shadow-[0_0_0_8px_var(--color-o-50)]"
+                  />
+                  <p className="relative mt-14 bg-gradient-to-br from-o-500 to-o-700 bg-clip-text font-display text-[4.25rem] leading-none text-transparent lg:text-[4.75rem]">
                     {stat.figure}
                   </p>
-                  <span
+                  <div
                     aria-hidden="true"
-                    className="relative mt-5 block h-0.5 w-10 rounded-full bg-gradient-to-r from-o-500 to-o-600"
-                  />
-                  <p className="relative mt-5 font-display text-[1.0625rem] leading-snug text-ink">
+                    className="relative mt-6 h-1.5 overflow-hidden rounded-full bg-o-50"
+                  >
+                    <span
+                      className="block h-full rounded-full bg-gradient-to-r from-o-400 to-o-600 transition-transform duration-500 group-hover:scale-x-105"
+                      style={{
+                        width: `${index === 0 ? 78 : index === 1 ? 66 : 54}%`,
+                      }}
+                    />
+                  </div>
+                  <p className="relative mt-6 font-display text-[1.125rem] leading-snug text-ink">
                     {stat.label}
                   </p>
                   {stat.detail ? (
-                    <p className="relative mt-2.5 text-[0.9375rem] leading-relaxed text-muted">
+                    <p className="relative mt-3 text-[0.9375rem] leading-relaxed text-muted">
                       {stat.detail}
                     </p>
                   ) : null}

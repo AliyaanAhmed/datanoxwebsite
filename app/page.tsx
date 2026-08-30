@@ -219,27 +219,36 @@ export default function HomePage() {
         />
 
         <Container wide className="relative">
-          <div className="grid items-center gap-12 pb-16 pt-12 lg:grid-cols-[1.12fr_0.88fr] lg:gap-14 lg:pb-24 lg:pt-16">
-            <div>
+          <div className="grid items-start gap-12 pb-16 pt-12 lg:grid-cols-[1.12fr_0.88fr] lg:gap-14 lg:pb-24 lg:pt-16">
+            <div data-hero-interactive="">
               <Reveal>
                 <Eyebrow>Microsoft business applications</Eyebrow>
               </Reveal>
 
-              <Reveal as="h1" mask delay={90} className="mt-7 text-d1">
+              <Reveal
+                as="h1"
+                mask
+                delay={90}
+                className="home-hero-title mt-7 text-d1"
+                aria-label="Excellence in Microsoft business applications."
+              >
                 <span>
-                  <span className="bg-gradient-to-br from-o-500 to-o-700 bg-clip-text text-transparent">
-                    Excellence in
+                  <span
+                    data-home-gradient=""
+                    className="bg-gradient-to-br from-o-500 via-o-600 to-o-700 bg-clip-text text-transparent"
+                  >
+                    Excellence in{" "}
                   </span>
                 </span>
                 <span>
-                  <span>Microsoft business</span>
+                  <span>Microsoft business{" "}</span>
                 </span>
                 <span>
                   <span>applications.</span>
                 </span>
               </Reveal>
 
-              <Reveal delay={340} className="mt-7">
+              <Reveal delay={340} className="home-hero-lead mt-7">
                 <Lead>
                   Datanox designs, builds and runs Dynamics 365 and Power
                   Platform systems for governments, universities, insurers and
@@ -250,7 +259,7 @@ export default function HomePage() {
               </Reveal>
 
               <Reveal
-                delay={440}
+                delay={1160}
                 className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4"
               >
                 <Action href={href("contact")}>Talk to us about a project</Action>
@@ -261,7 +270,7 @@ export default function HomePage() {
               </Reveal>
 
               <Reveal
-                delay={560}
+                delay={1320}
                 className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-rule pt-7"
               >
                 <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted">
@@ -280,7 +289,7 @@ export default function HomePage() {
               </Reveal>
             </div>
 
-            <Reveal delay={200}>
+            <Reveal delay={200} className="hero-media lg:pt-12">
               <FigThreeWays />
             </Reveal>
           </div>
@@ -294,7 +303,7 @@ export default function HomePage() {
       {/* ================================================================ */}
       <Band tone="warm" block="models">
         <Container wide>
-          <div className="py-band">
+          <div className="pb-band pt-[clamp(1.5rem,1rem+2vw,3rem)]">
             <Reveal>
               <SectionHead
                 eyebrow="How to work with us"
@@ -329,6 +338,7 @@ export default function HomePage() {
               ].map((model, index) => (
                 <Reveal as="li" key={model.label} delay={index * 90}>
                   <Link
+                    data-interactive-card=""
                     href={href(model.key) as Route}
                     className="group flex h-full flex-col rounded-lg bg-surface p-7 shadow-[var(--shadow-soft)] ring-1 ring-rule transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] hover:ring-o-200 lg:p-8"
                   >
@@ -493,6 +503,7 @@ export default function HomePage() {
               {industries.map((industry, index) => (
                 <Reveal as="li" key={industry.key} delay={index * 110}>
                   <Link
+                    data-interactive-card=""
                     href={href(industry.key) as Route}
                     className="group flex h-full flex-col rounded-lg bg-surface p-7 shadow-[var(--shadow-soft)] ring-1 ring-rule transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] hover:ring-o-200 lg:p-8"
                   >
@@ -582,6 +593,7 @@ export default function HomePage() {
 
             <Reveal delay={200} className="mt-6">
               <Link
+                data-interactive-card=""
                 href={href("caseStudies") as Route}
                 className="group flex flex-col gap-6 overflow-hidden rounded-xl bg-gradient-to-br from-o-500 to-o-700 p-8 shadow-[var(--shadow-glow)] transition-transform duration-300 hover:-translate-y-1 sm:flex-row sm:items-center sm:justify-between lg:p-10"
               >
