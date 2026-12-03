@@ -98,6 +98,12 @@ export function RevealScript() {
     var nodes=document.querySelectorAll(interactiveSelector);
     for(var i=0;i<nodes.length;i++){
       var el=nodes[i];
+      // Form panels should stay still while people fill them in. Some panels
+      // are found by their shadow classes rather than by a hand-added marker.
+      if(el.querySelector('form[data-lead-form]')){
+        el.removeAttribute('data-interactive-card');
+        continue;
+      }
       if(el.hasAttribute('data-interactive-card'))continue;
       var cls=typeof el.className==='string'?el.className:'';
       if(cls.indexOf('rounded-pill')>-1)continue;
