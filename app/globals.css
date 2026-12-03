@@ -210,6 +210,15 @@
    ========================================================================== */
 
 @layer utilities {
+  .modal-scrollbar-hidden {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .modal-scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+  }
+
   [data-reveal] {
     opacity: 0;
     transform: translateY(12px);

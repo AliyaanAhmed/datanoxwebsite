@@ -95,12 +95,12 @@ export function PaperLibrary({ papers }: { papers: Paper[] }) {
           role="dialog"
           aria-modal="true"
           aria-label={`Download ${open.name}`}
-          className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-ink/40 p-4 backdrop-blur-sm sm:p-6"
+          className="modal-scrollbar-hidden fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-ink/40 p-4 backdrop-blur-sm sm:p-6"
           onClick={(event) => {
             if (event.target === event.currentTarget) setOpen(null);
           }}
         >
-          <div className="relative max-h-[calc(100dvh-2rem)] w-full max-w-[30rem] overflow-y-auto rounded-xl bg-surface p-7 shadow-[var(--shadow-lift)] ring-1 ring-rule sm:max-h-[calc(100dvh-3rem)] lg:p-9">
+          <div className="modal-scrollbar-hidden relative max-h-[calc(100dvh-2rem)] w-full max-w-[30rem] overflow-y-auto rounded-xl bg-surface p-7 shadow-[var(--shadow-lift)] ring-1 ring-rule sm:max-h-[calc(100dvh-3rem)] lg:p-9">
             <button
               type="button"
               onClick={() => setOpen(null)}
