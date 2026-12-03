@@ -18,6 +18,101 @@ const UTM_FIELDS = [
 
 type LeadKind = "contact" | "partner" | "paper";
 type JsonObject = Record<string, unknown>;
+type StoredLead = {
+  id: string;
+  kind: LeadKind;
+  submitted_at: string;
+  data: Record<string, string>;
+  context: { page_path: string };
+};
+
+const LEAD_NOTIFICATION_TO = "info@datanox.io";
+
+async function sendLeadNotification(record: StoredLead) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    console.error("Lead was saved, but its email notification was skipped: RESEND_API_KEY is missing.", {
+      leadId: record.id,
+    });
+    return;
+  }
+
+  const configuredSender = process.env.RESEND_EMAIL_DOMAIN?.trim() || "datanox.io";
+  const senderAddress = configuredSender.includes("@")
+    ? configuredSender
+    : `website@${configuredSender}`;
+  if (!EMAIL_RE.test(senderAddress)) {
+    console.error("Lead was saved, but its email notification was skipped: RESEND_EMAIL_DOMAIN is invalid.", {
+      leadId: record.id,
+    });
+    return;
+  }
+
+  const kindLabel = record.kind === "paper"
+    ? "paper download"
+    : record.kind === "partner"
+      ? "partner enquiry"
+      : record.data.intent === "demo"
+        ? "demo enquiry"
+        : "contact enquiry";
+
+  const fields: Array<[string, string | undefined]> = [
+    ["Name", record.data.name],
+    ["Email", record.data.email],
+    ["Organisation", record.data.organisation],
+    ["Role", record.data.role],
+    ["Product", record.data.product],
+    ["Sector", record.data.sector],
+    ["Industry", record.data.industry],
+    ["Paper", record.data.paper],
+    ["File", record.data.file],
+    ["Message", record.data.message],
+  ];
+
+  const textBody = [
+    `A new ${kindLabel} was submitted on the Datanox website.`,
+    "",
+    "Submission details:",
+    ...fields
+      .filter(([, value]) => Boolean(value))
+      .map(([label, value]) => `${label}:\n${value}`),
+    "",
+    `Submission ID: ${record.id}`,
+    `Submitted at (UTC): ${record.submitted_at}`,
+    `Page: ${record.context.page_path}`,
+  ].join("\n");
+
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: `Datanox Website <${senderAddress}>`,
+        to: [LEAD_NOTIFICATION_TO],
+        reply_to: record.data.email,
+        subject: `New ${kindLabel} from the Datanox website`,
+        text: textBody,
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+
+    if (!response.ok) {
+      console.error("Lead was saved, but Resend could not send its notification.", {
+        leadId: record.id,
+        status: response.status,
+      });
+    }
+  } catch {
+    // The Blob record is already safely stored. Keep the form submission
+    // successful even if Resend is temporarily unavailable.
+    console.error("Lead was saved, but its email notification could not be sent.", {
+      leadId: record.id,
+    });
+  }
+}
 
 function text(value: unknown, max: number): string | null {
   if (typeof value !== "string") return null;
@@ -167,7 +262,7 @@ export async function POST(request: Request) {
   const year = String(now.getUTCFullYear());
   const month = String(now.getUTCMonth() + 1).padStart(2, "0");
   const day = String(now.getUTCDate()).padStart(2, "0");
-  const record = {
+  const record: StoredLead & { schema_version: number } = {
     schema_version: 1,
     id,
     kind: kindValue,
@@ -188,6 +283,8 @@ export async function POST(request: Request) {
     console.error("Lead JSON could not be saved to private Blob storage.");
     return errorResponse(503, "storage_unavailable");
   }
+
+  await sendLeadNotification(record);
 
   return Response.json({ ok: true }, { status: 201, headers: { "Cache-Control": "no-store" } });
 }
