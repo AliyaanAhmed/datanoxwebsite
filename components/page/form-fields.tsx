@@ -103,6 +103,7 @@ export function Select({
   const rootRef = useRef<HTMLSpanElement>(null);
   const [value, setValue] = useState("");
   const [open, setOpen] = useState(false);
+  const [openUpward, setOpenUpward] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [invalid, setInvalid] = useState(false);
 
@@ -122,6 +123,17 @@ export function Select({
     triggerRef.current?.focus();
   }
 
+  function openOptions() {
+    const bounds = triggerRef.current?.getBoundingClientRect();
+    if (bounds) {
+      const spaceBelow = window.innerHeight - bounds.bottom;
+      const spaceAbove = bounds.top;
+      const neededHeight = Math.min(240, options.length * 44 + 8);
+      setOpenUpward(spaceBelow < neededHeight && spaceAbove > spaceBelow);
+    }
+    setOpen(true);
+  }
+
   function onKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
     if (disabled) return;
 
@@ -129,7 +141,7 @@ export function Select({
       event.preventDefault();
       if (!open) {
         setActiveIndex(Math.max(0, options.indexOf(value)));
-        setOpen(true);
+        openOptions();
       } else {
         setActiveIndex((index) =>
           event.key === "ArrowDown"
@@ -200,8 +212,12 @@ export function Select({
           disabled={disabled}
           onClick={() => {
             if (!disabled) {
-              setActiveIndex(Math.max(0, options.indexOf(value)));
-              setOpen((isOpen) => !isOpen);
+              if (open) {
+                setOpen(false);
+              } else {
+                setActiveIndex(Math.max(0, options.indexOf(value)));
+                openOptions();
+              }
             }
           }}
           onKeyDown={onKeyDown}
@@ -228,7 +244,7 @@ export function Select({
             id={listboxId}
             role="listbox"
             aria-label={label}
-            className="absolute left-0 top-[calc(100%+0.375rem)] z-40 max-h-60 w-full overflow-y-auto rounded-md border border-rule-strong bg-white p-1 shadow-[var(--shadow-lift)]"
+            className={`absolute left-0 z-40 max-h-60 w-full overflow-y-auto rounded-md border border-rule-strong bg-white p-1 shadow-[var(--shadow-lift)] ${openUpward ? "bottom-full mb-1.5" : "top-full mt-1.5"}`}
           >
             {options.map((option, index) => (
               <div
