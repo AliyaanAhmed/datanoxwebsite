@@ -41,8 +41,8 @@ function LogoMark({
       height={Math.round(item.h * scale)}
       loading="lazy"
       decoding="async"
-      className="shrink-0 object-contain"
-      style={{ maxWidth: `${boxW}px`, maxHeight: `${boxH}px` }}
+      className="h-auto shrink-0 object-contain"
+      style={{ maxWidth: `min(100%, ${boxW}px)`, maxHeight: `${boxH}px` }}
     />
   );
 }
@@ -101,10 +101,10 @@ export function ClientLogos() {
 
         <Container wide>
           <Reveal delay={260} className="mt-10 text-center">
-            <p className="mx-auto max-w-[56ch] text-[0.9375rem] leading-relaxed text-muted">
-              Twenty five implementations across five sectors and four regions.
-              Some engagements are covered by non disclosure agreements and are
-              not shown here.
+            <p className="mx-auto max-w-[76ch] text-[0.9375rem] leading-relaxed text-muted">
+              Twenty five implementations. Five sectors. Four regions. Some of
+              our work is under non disclosure agreements, so you will not see
+              every client here.
             </p>
           </Reveal>
         </Container>

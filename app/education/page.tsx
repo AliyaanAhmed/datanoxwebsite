@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
 import { FigRequestRouting } from "@/components/figures/request-routing";
-import { FigEducationHero } from "@/components/figures/hero-visuals";
 import { Reveal } from "@/components/ui/reveal";
 import { Band, Container, SectionHead, TextLink } from "@/components/ui/primitives";
 import { ClientGrid } from "@/components/page/logo-wall";
@@ -128,23 +127,13 @@ export default function EducationPage() {
 
       <PageHero
         eyebrow="Education"
+        titleClassName="!max-w-none"
+        wideTextColumn
         trail={[
           { name: "Home", path: "/" },
           { name: "Education", path: PATH },
         ]}
-        title={
-          <>
-            <span>
-              <span>One request.</span>
-            </span>
-            <span>
-              <span>Every department.</span>
-            </span>
-            <span>
-              <span>No waiting.</span>
-            </span>
-          </>
-        }
+        title="One request. Every department. No waiting."
         lead="A student request crosses admissions, finance and academic records, and in most institutions it crosses them one at a time. Days pass while it queues. Our education CRM routes the same request to every department that has to act at the same moment, and carries intake, evaluation and transcript delivery in the same system."
         secondaryCta={{ label: "See Intelli Assessment", key: "intelliAssessment" }}
         meta={{
@@ -155,7 +144,15 @@ export default function EducationPage() {
             "Melbourne Business School",
           ],
         }}
-        figure={<FigEducationHero />}
+        figure={
+          <img
+            src="/education.svg"
+            width={425}
+            height={425}
+            alt="Education illustration"
+            className="mx-auto block h-auto w-full max-w-[28rem] object-contain"
+          />
+        }
       />
 
       <ProofStrip

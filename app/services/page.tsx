@@ -193,6 +193,8 @@ export default function ServicesPage() {
 
       <PageHero
         eyebrow="Services"
+        titleClassName="!max-w-none"
+        wideTextColumn
         trail={[
           { name: "Home", path: "/" },
           { name: "Services", path: PATH },
@@ -303,7 +305,12 @@ export default function ServicesPage() {
             <Reveal>
               <SectionHead
                 eyebrow="What we deliver"
-                title="Four practice areas, one team"
+                title={
+                  <>
+                    <span className="block">Four practise areas,</span>
+                    <span className="block">one team</span>
+                  </>
+                }
                 lead="Not four vendors coordinated by a project manager. The architect who designs your data model is in the same practice as the developer who writes the plugin."
               />
             </Reveal>
@@ -379,7 +386,7 @@ export default function ServicesPage() {
                   </>
                 }
                 icon="layers"
-                titleClassName="text-d3"
+                titleClassName="text-d3 !max-w-none"
                 side={
                   <div className="rounded-lg border border-o-100 bg-gradient-to-br from-white to-o-50 p-5 shadow-[var(--shadow-soft)]">
                     <div className="grid gap-3">

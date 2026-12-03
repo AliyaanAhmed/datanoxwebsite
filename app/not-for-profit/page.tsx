@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 
 import { Segments, type Segment } from "@/components/page/segments";
 import { FigMaturityIndex } from "@/components/figures/maturity-index";
-import { FigImpactHero } from "@/components/figures/hero-visuals";
 import {
   ClosingCta,
   FaqSection,
@@ -50,6 +49,7 @@ const segments: Segment[] = [
   },
   {
     tag: "Professional associations",
+    layout: "feature-grid",
     title: "Skills assessment for migration and workforce pathways",
     intro:
       "Associations that assess skills evaluate qualifications, verify employment experience and check applicants against occupation standards. As volumes rise and occupation lists change between assessment cycles, manual evaluation produces delay, inconsistency and pressure on the assessment team.",
@@ -102,6 +102,7 @@ const segments: Segment[] = [
   },
   {
     tag: "Health",
+    layout: "feature-grid",
     title: "Healthcare CRM for patient engagement and funded reporting",
     intro:
       "Community healthcare organisations run regional programmes, preventative care and grant funded services at the same time. They need structured reporting for funders while staying in contact with patients who may have limited access to digital platforms.",
@@ -189,30 +190,28 @@ export default function NotForProfitPage() {
 
       <PageHero
         eyebrow="Not for Profit, Australia"
+        titleClassName="!max-w-none"
+        wideTextColumn
         trail={[
           { name: "Home", path: "/" },
           { name: "Not for Profit", path: PATH },
         ]}
-        title={
-          <>
-            <span>
-              <span>Prove the impact,</span>
-            </span>
-            <span>
-              <span>not just the</span>
-            </span>
-            <span>
-              <span>donation.</span>
-            </span>
-          </>
-        }
+        title="Prove the impact, not just the donation."
         lead="Not for profit organisations run on limited funding, complex reporting obligations and manual processes that drain staff time. Datanox builds compliance ready solutions on Microsoft Power Platform that replace spreadsheets with automation, connect departments that work in isolation, and let an organisation show a funder what actually happened."
         secondaryCta={{ label: "See the case study", key: "caseStudies" }}
         meta={{
           label: "Serving",
           items: ["Fundraising", "Professional associations", "NDIS", "Health"],
         }}
-        figure={<FigImpactHero />}
+        figure={
+          <img
+            src="/Not_for_profit.svg"
+            width={421}
+            height={285}
+            alt="Not for profit illustration"
+            className="mx-auto block h-auto w-full max-w-[28rem] object-contain"
+          />
+        }
       />
 
       <ProofStrip

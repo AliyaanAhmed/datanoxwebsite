@@ -2,12 +2,7 @@ import type { Metadata } from "next";
 import type { Route } from "next";
 import Link from "next/link";
 
-import { FigThreeWays } from "@/components/figures/three-ways";
-import { FigDisconnect } from "@/components/figures/disconnect";
 import {
-  MarkGovernance,
-  MarkIntelliForm,
-  MarkIntelliAssessment,
   MarkInsureOs,
   MarkBrokerOs,
 } from "@/components/figures/product-marks";
@@ -25,16 +20,14 @@ import {
   SectionHead,
   TextLink,
 } from "@/components/ui/primitives";
-import { ProofStrip } from "@/components/page/blocks";
 import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbs, graph } from "@/lib/schema";
-import { site } from "@/content/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Datanox | Enterprise Apps for the Microsoft Ecosystem",
+  title: "Datanox | Dynamics 365 and Power Platform Experts",
   description:
-    "Dynamics 365 and Power Platform delivery, five products of our own, and senior consultants placed inside your team. Australia, the Gulf and the United States.",
+    "We build Dynamics 365 and Power Platform systems, sell five products of our own, and place senior consultants inside your team. Working across Australia, the Gulf and the United States.",
   path: "/",
 });
 
@@ -58,51 +51,78 @@ const products = [
     key: "governance" as const,
     name: "Governance and Performance",
     line: "Budget, delivery and KPI in one governed system",
-    body: "An ERP records the transaction. This governs the decision behind it, so the question of whether a given spend achieved anything is answerable from live data rather than from a reconstruction.",
-    mark: MarkGovernance,
+    body: "Your ERP records the transaction. This records the decision behind it. So when someone asks whether a piece of spending actually achieved anything, you can answer from live data instead of piecing it together after the fact.",
+    audience: "Finance and strategy leads in multi entity organisations",
+    mark: () => (
+      <img
+        src="/GPP.svg"
+        width={452}
+        height={458}
+        alt="Governance and Performance product illustration"
+        loading="lazy"
+        className="mx-auto block h-auto w-full max-w-[20rem] object-contain"
+      />
+    ),
     icon: "budget" as const,
     capabilities: ["Budgeting", "Project execution", "KPI management", "Audit trail"],
-    who: "Finance and strategy leads in multi entity organisations",
   },
   {
     key: "intelliForm" as const,
     name: "Intelli Form",
     line: "Complex forms on Power Pages, without custom code",
-    body: "Multi step flows with conditional logic, real time validation and payments taken inside the form. A submission arrives as a Dataverse record rather than as an email somebody has to retype.",
-    mark: MarkIntelliForm,
+    body: "Build multi step forms with conditional logic, instant validation and payments built right in. Every submission lands as a Dataverse record, so nobody has to retype it from an email.",
+    audience: "Process owners running applications, requests and certifications",
+    mark: () => (
+      <img
+        src="/Intelli_form.svg"
+        width={450}
+        height={354}
+        alt="Intelli Form product illustration"
+        loading="lazy"
+        className="mx-auto block h-auto w-[90%] max-w-[18rem] object-contain"
+      />
+    ),
     icon: "drag" as const,
     capabilities: ["Drag and drop builder", "Conditional steps", "Payments", "Portal embedding"],
-    who: "Process owners running applications, requests and certifications",
   },
   {
     key: "intelliAssessment" as const,
     name: "Intelli Assessment",
-    line: "Policy turned into weighted, defensible scoring",
-    body: "Dynamics 365 has no native support for rule based assessment. This adds it: categories, criteria, questions and rules, with scores rolling up to an outcome that traces back to the rule and the evidence behind it.",
-    mark: MarkIntelliAssessment,
+    line: "Turn policy into fair, weighted scoring you can defend",
+    body: "Dynamics 365 cannot do rule based assessment out of the box, so we added it. You set the categories, criteria, questions and rules, and every score rolls up to an outcome you can trace back to the rule and the evidence behind it.",
+    audience: "Admissions, eligibility and certification programmes",
+    mark: () => (
+      <img
+        src="/Intelli_assessment.svg"
+        width={332}
+        height={287}
+        alt="Intelli Assessment product illustration"
+        loading="lazy"
+        className="mx-auto block h-auto w-[84%] max-w-[16.8rem] object-contain"
+      />
+    ),
     icon: "rubric" as const,
     capabilities: ["Weighted rubrics", "Automated outcomes", "Policy extraction", "Appeal ready trail"],
-    who: "Admissions, eligibility and certification programmes",
   },
   {
     key: "insureos" as const,
     name: "InsureOS",
-    line: "An insurer publishes a product as a governed API",
-    body: "Product studio, rating and quoting, and approval routing, with the finished product published to the broker channel as a live endpoint instead of a rate sheet and a phone number.",
+    line: "Insurers publish products as live, governed APIs",
+    body: "Design products, rate and quote them, and route approvals in one place. When a product is ready, it goes live to brokers as a working connection, not a rate sheet and a phone number.",
+    audience: "Insurers distributing through brokers",
     mark: MarkInsureOs,
     icon: "shield" as const,
     capabilities: ["Product studio", "Rating engine", "Referral routing", "Channel governance"],
-    who: "Insurers distributing through brokers",
   },
   {
     key: "brokeros" as const,
     name: "BrokerOS",
     line: "A broker quotes against every connected insurer",
-    body: "One book of business, one request, and quotes returning from each connected insurer side by side. The core agency system underneath stays exactly where it is.",
+    body: "Send one request from one book of business and see quotes from every connected insurer side by side. Your existing agency system stays exactly where it is.",
+    audience: "Brokers running placement at volume",
     mark: MarkBrokerOs,
     icon: "tender" as const,
     capabilities: ["Aggregator portal", "Tender management", "Bind and pay", "Whole book view"],
-    who: "Brokers running placement at volume",
   },
 ];
 
@@ -112,7 +132,7 @@ const industries = [
     name: "Government",
     region: "The Gulf and Australia",
     line: "Budget, delivery and reporting an auditor can follow",
-    body: "Strategic planning down to committed spend, citizen services on Power Pages, grant and tender assessment, and correspondence that stops living in a shared mailbox.",
+    body: "Strategic plans linked all the way down to committed spend, citizen services on Power Pages, grant and tender assessment, and correspondence that finally leaves the shared mailbox.",
     proof: "Governance and Performance",
     icon: "shield" as const,
   },
@@ -121,7 +141,7 @@ const industries = [
     name: "Not for Profit",
     region: "Australia",
     line: "Fundraising, NDIS, health and professional associations",
-    body: "Pledge campaigns and donor management, NDIS scheduling and approvals, patient engagement, and the accountability reporting each funder asks for in its own format.",
+    body: "Pledge campaigns and donor management, NDIS scheduling and approvals, patient engagement, and reports in whatever format each funder asks for.",
     proof: "Community Work Australia",
     icon: "handshake" as const,
   },
@@ -130,7 +150,7 @@ const industries = [
     name: "Financial Services",
     region: "The Gulf and Australia",
     line: "Banks, lenders, insurers and brokers",
-    body: "Onboarding that reads the document before the officer opens it, lending origination with the policy configured rather than compiled, and the insurer to broker connection neither vendor built.",
+    body: "Onboarding that reads the documents before an officer even opens them, lending built around your own policy rules, and the insurer to broker link that neither side's vendor ever built.",
     proof: "InsureOS and BrokerOS",
     icon: "shield" as const,
   },
@@ -139,27 +159,9 @@ const industries = [
     name: "Education",
     region: "Australia",
     line: "One request routed across admin, finance and records",
-    body: "Admissions, degree issuance, digital transactions and assessment, moved from manual review into a routed process with a visible state.",
+    body: "Admissions, degree issuance, digital transactions and assessment, moved out of manual review and into a clear process where everyone can see where a request stands.",
     proof: "UNSW and University of Melbourne",
     icon: "book" as const,
-  },
-];
-
-const stats = [
-  {
-    figure: "25+",
-    label: "implementations delivered",
-    detail: "across government, education, not for profit, insurance and energy",
-  },
-  {
-    figure: "50",
-    label: "people, 35 of them in delivery",
-    detail: "consultants, developers, architects and quality assurance specialists",
-  },
-  {
-    figure: "4",
-    label: "regions served",
-    detail: "Australia, the United Arab Emirates, Saudi Arabia and the United States",
   },
 ];
 
@@ -212,49 +214,44 @@ export default function HomePage() {
       {/* Hero                                                             */}
       {/* ================================================================ */}
       <Band tone="canvas" block="hero" className="overflow-hidden">
-        <div
-          aria-hidden="true"
-          data-orb=""
-          className="pointer-events-none absolute right-[-14%] top-[-22%] hidden h-[46rem] w-[46rem] rounded-full bg-[radial-gradient(circle,var(--color-o-100)_0%,var(--color-o-50)_46%,transparent_68%)] opacity-80 lg:block"
-        />
-
         <Container wide className="relative">
-          <div className="grid items-start gap-12 pb-16 pt-12 lg:grid-cols-[1.12fr_0.88fr] lg:gap-14 lg:pb-24 lg:pt-16">
-            <div data-hero-interactive="">
+          <div data-home-hero-grid="" className="grid items-start gap-12 pb-16 pt-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-10 lg:pb-24 lg:pt-16">
+            <div data-hero-interactive="" className="min-w-0">
               <Reveal>
-                <Eyebrow>Microsoft business applications</Eyebrow>
+                <Eyebrow>Microsoft Ecosystem</Eyebrow>
               </Reveal>
 
               <Reveal
                 as="h1"
                 mask
                 delay={90}
-                className="home-hero-title mt-7 text-d1"
-                aria-label="Excellence in Microsoft business applications."
+                className="home-hero-title mt-7 w-full max-w-none text-d1"
+                aria-label="Enterprise Apps & Agents for Microsoft Ecosystem"
               >
-                <span>
+                <span className="pt-[0px] pb-[0px] mt-[6px]">
                   <span
                     data-home-gradient=""
-                    className="bg-gradient-to-br from-o-500 via-o-600 to-o-700 bg-clip-text text-transparent"
+                    style={{ width: "auto", whiteSpace: "normal" }}
+                    className="bg-gradient-to-br from-o-500 via-o-600 to-o-700 bg-clip-text text-transparent text-[clamp(2.25rem,4.45vw,4rem)]"
                   >
-                    Excellence in{" "}
+                    Enterprise Apps &amp; Agents
                   </span>
                 </span>
-                <span>
-                  <span>Microsoft business{" "}</span>
-                </span>
-                <span>
-                  <span>applications.</span>
+                <span className="pt-[0px] pb-[0px]">
+                  <span
+                    style={{ width: "auto", whiteSpace: "normal" }}
+                    className="text-[clamp(2.25rem,4.45vw,4rem)]"
+                  >
+                    for Microsoft Ecosystem
+                  </span>
                 </span>
               </Reveal>
 
               <Reveal delay={340} className="home-hero-lead mt-7">
                 <Lead>
-                  Datanox designs, builds and runs Dynamics 365 and Power
-                  Platform systems for governments, universities, insurers and
-                  not for profit organisations. Fifty people, thirty five of them
-                  in delivery, and more than twenty five implementations across
-                  four regions.
+                  Datanox designs, builds and runs Enterprise Apps and Agents
+                  for governments, universities, insurers and not for profit
+                  organisations to make smarter and informed decisions.
                 </Lead>
               </Reveal>
 
@@ -290,7 +287,15 @@ export default function HomePage() {
             </div>
 
             <Reveal delay={200} className="hero-media lg:pt-12">
-              <FigThreeWays />
+              <div data-hero-interactive="" className="hero-illustration relative isolate mx-auto w-full max-w-[36rem] lg:-ml-[15%] lg:w-[115%] lg:max-w-none">
+                <img
+                  src="/modular-coding.svg"
+                  width={452}
+                  height={450}
+                  alt="Modular blocks representing enterprise apps and agents"
+                  className="relative z-10 block h-auto w-full object-contain"
+                />
+              </div>
             </Reveal>
           </div>
         </Container>
@@ -307,8 +312,15 @@ export default function HomePage() {
             <Reveal>
               <SectionHead
                 eyebrow="How to work with us"
-                title="One practice. Three separate ways to buy."
-                lead="These are different commercial lines with different buyers, not tiers of one thing. Most clients start with one and add another later."
+                title={
+                  <>
+                    One team.
+                    <br />
+                    Three ways to work with us.
+                  </>
+                }
+                titleClassName="pl-[0px] pr-[0px] ml-[0px] mr-[0px]"
+                lead="These are separate offers for different needs, not bronze, silver and gold versions of the same thing. Most clients start with one and add another later."
               />
             </Reveal>
 
@@ -317,22 +329,22 @@ export default function HomePage() {
                 {
                   key: "governance" as const,
                   label: "Products",
-                  headline: "License our software",
-                  body: "Five products built on Power Platform, each sold on its own and shaped by real deployments rather than drawn up on a whiteboard.",
+                  headline: "We accelerate you",
+                  body: "Five products built on Power Platform. Each one is sold on its own and was shaped by real projects, not by ideas on a whiteboard.",
                   cta: "See the five products",
                 },
                 {
                   key: "services" as const,
-                  label: "Services",
+                  label: "Platform Services",
                   headline: "We design and build it",
-                  body: "Dynamics 365, Power Platform, AI and Copilot, and migration off on premises infrastructure. Implementation through to support.",
+                  body: "Dynamics 365, Power Platform, AI and Copilot, plus moving you off old on premises servers. We handle everything from the first build to ongoing support.",
                   cta: "See what we deliver",
                 },
                 {
                   key: "staffAug" as const,
                   label: "People",
                   headline: "Our team inside yours",
-                  body: "Senior consultants from the same delivery practice, working your week, in your tenant, for terms from six months to three years.",
+                  body: "Senior consultants from our own delivery team, working your hours, inside your systems, for anywhere from six months to three years.",
                   cta: "See who we place",
                 },
               ].map((model, index) => (
@@ -364,39 +376,6 @@ export default function HomePage() {
       </Band>
 
       {/* ================================================================ */}
-      {/* The problem                                                      */}
-      {/* ================================================================ */}
-      <Band tone="canvas" block="problem">
-        <Container wide>
-          <div className="py-band">
-            <Reveal>
-              <SectionHead
-                eyebrow="The gap"
-                align="center"
-                title={
-                  <>
-                    You approved it.
-                    <br />
-                    Then the trail goes cold.
-                  </>
-                }
-                lead="Between the decision and the outcome, where money turns into work and work is supposed to turn into results, accountability quietly disappears. Every organisation already governs itself. The activities just live in separate systems, run on different clocks, and never reference one another."
-                className="mx-auto max-w-[46rem]"
-              />
-            </Reveal>
-
-            <Reveal delay={140} className="mt-14">
-              <div className="rounded-xl bg-surface p-6 shadow-[var(--shadow-soft)] ring-1 ring-rule sm:p-10">
-                <FigDisconnect />
-              </div>
-            </Reveal>
-          </div>
-        </Container>
-      </Band>
-
-      <ProofStrip tone="peach" stats={stats} />
-
-      {/* ================================================================ */}
       {/* Products, as five rows rather than a grid of three               */}
       {/* ================================================================ */}
       <Band tone="canvas" id="products" block="products">
@@ -406,7 +385,7 @@ export default function HomePage() {
               <SectionHead
                 eyebrow="Products"
                 title="Five products, sold separately"
-                lead="Each one solves a problem on its own and is bought on its own. They share a platform, which is not the same thing as being a suite."
+                lead="Each product solves one problem well and is bought on its own. They run on the same platform, but you never have to buy them as a bundle."
               />
             </Reveal>
 
@@ -452,8 +431,11 @@ export default function HomePage() {
                         <p className="mt-3 font-display text-[1.0625rem] leading-snug text-o-700">
                           {product.line}
                         </p>
-                        <p className="mt-3 max-w-[52ch] text-[0.9375rem] leading-relaxed text-body">
+                        <p className="mt-3 w-full text-[0.9375rem] leading-relaxed text-body">
                           {product.body}
+                        </p>
+                        <p className="mt-4 text-[0.8125rem] leading-relaxed text-muted">
+                          {product.audience}
                         </p>
 
                         <div className="mt-6 flex flex-wrap items-center gap-2">
@@ -467,10 +449,7 @@ export default function HomePage() {
                           ))}
                         </div>
 
-                        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-5">
-                          <span className="font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-muted">
-                            {product.who}
-                          </span>
+                        <div className="mt-6 flex items-center border-t border-rule pt-5">
                           <TextLink href={href(product.key)}>
                             Open {product.name}
                           </TextLink>
@@ -495,7 +474,7 @@ export default function HomePage() {
               <SectionHead
                 eyebrow="Industries"
                 title="Where the work concentrates"
-                lead="Regulated, reported on, and short of the people needed to move data by hand. Depth in approval heavy environments is what the practice has, and it does not transfer evenly to every sector."
+                lead="We work where things are regulated, heavily reported and short on people to move data by hand. Our strength is in approval heavy environments, and we are honest that it does not carry over equally to every sector."
               />
             </Reveal>
 
@@ -505,16 +484,16 @@ export default function HomePage() {
                   <Link
                     data-interactive-card=""
                     href={href(industry.key) as Route}
-                    className="group flex h-full flex-col rounded-lg bg-surface p-7 shadow-[var(--shadow-soft)] ring-1 ring-rule transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] hover:ring-o-200 lg:p-8"
+                    className="group flex h-full flex-col rounded-lg bg-surface px-5 py-7 shadow-[var(--shadow-soft)] ring-1 ring-rule transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] hover:ring-o-200 lg:py-8"
                   >
                     <span className="inline-flex w-fit items-center gap-2 rounded-pill bg-o-50 px-3 py-1.5 text-[0.6875rem] font-medium uppercase tracking-[0.1em] text-o-700">
                       {industry.region}
                     </span>
                     <h3 className="mt-5 text-d3">{industry.name}</h3>
-                    <p className="mt-3 font-display text-[1.0625rem] leading-snug text-ink-2">
+                    <p className="mt-3 w-full max-w-none font-display text-[1.0625rem] leading-snug text-ink-2 [text-wrap:wrap]">
                       {industry.line}
                     </p>
-                    <p className="mt-4 text-[0.9375rem] leading-relaxed">
+                    <p className="mt-4 w-full max-w-none text-[0.9375rem] leading-relaxed [text-wrap:wrap]">
                       {industry.body}
                     </p>
                     <span className="mt-auto flex items-center justify-between gap-4 border-t border-rule pt-6 mt-7">
@@ -530,11 +509,11 @@ export default function HomePage() {
 
             <Reveal delay={220} className="mt-8">
               <p className="text-[0.9375rem] text-muted">
-                Energy work, and anything outside these four, runs through the{" "}
+                Energy projects, and anything outside these four sectors, go through our{" "}
                 <TextLink href={href("services")}>delivery practice</TextLink>{" "}
-                and through{" "}
+                and our{" "}
                 <TextLink href={href("staffAug")}>placed consultants</TextLink>.
-                The full list of organisations is on the{" "}
+                You can see every organisation we have worked with on the{" "}
                 <TextLink href={href("clients")}>clients page</TextLink>.
               </p>
             </Reveal>
@@ -553,7 +532,7 @@ export default function HomePage() {
                 eyebrow="In their words"
                 align="center"
                 title="What the work produced"
-                lead="Named people, named organisations, and the change they measured."
+                lead="Real people, real organisations, and the results they measured."
                 className="mx-auto max-w-[40rem]"
               />
             </Reveal>
@@ -569,7 +548,7 @@ export default function HomePage() {
                     >
                       <path d="M13 24V13.5C13 6 8.5 1 0 0v5c4.5 1 7 4 7 8.5H0V24h13Zm19 0V13.5C32 6 27.5 1 19 0v5c4.5 1 7 4 7 8.5h-7V24h13Z" />
                     </svg>
-                    <blockquote className="mt-5 font-display text-[1.0625rem] leading-relaxed text-ink lg:text-[1.125rem]">
+                    <blockquote className="mt-5 w-full max-w-none font-display text-[1.0625rem] leading-relaxed text-ink [text-wrap:wrap] lg:text-[1.125rem]">
                       {item.quote}
                     </blockquote>
                     <div className="mt-auto flex items-center gap-3 border-t border-rule pt-6 mt-7">
@@ -631,10 +610,9 @@ export default function HomePage() {
                       Start from the estate you already run.
                     </h2>
                     <Lead className="mt-6">
-                      Almost every conversation begins with a Microsoft estate
-                      somebody inherited and nobody is entirely happy with. Show
-                      us that, and we will tell you what is worth fixing, what is
-                      worth replacing, and what is already fine.
+                      Most conversations start with a Microsoft setup that someone
+                      inherited and nobody loves. Show us yours. We will tell you
+                      what to fix, what to replace, and what is already working fine.
                     </Lead>
                   </div>
 
@@ -651,15 +629,13 @@ export default function HomePage() {
                       <ArrowRight />
                     </Action>
                     <p className="mt-2 text-[0.875rem] leading-relaxed text-muted">
-                      {site.name} publishes{" "}
+                      Prefer to read first? We publish{" "}
                       <Link
                         href={href("resources") as Route}
                         className="font-medium text-o-700 underline underline-offset-4"
                       >
                         six white papers
-                      </Link>{" "}
-                      with no form in front of them, if you would rather read
-                      first.
+                      </Link>, and none of them sit behind a form.
                     </p>
                   </div>
                 </div>

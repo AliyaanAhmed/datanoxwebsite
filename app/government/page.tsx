@@ -72,6 +72,7 @@ const segments: Segment[] = [
   },
   {
     tag: "Citizen and business services",
+    layout: "feature-grid",
     title: "Public facing services that do not need a new stack",
     intro:
       "A permit application, a licence renewal, a complaint, a registration, a grant submission. Each of these tends to arrive as its own procurement, its own portal and its own database, and an entity ends up running nine of them with nine sets of credentials for the same citizen.",
@@ -120,6 +121,7 @@ const segments: Segment[] = [
   },
   {
     tag: "Correspondence and case work",
+    layout: "feature-grid",
     title: "The work that arrives without a form",
     intro:
       "Ministerial correspondence, inter entity requests, escalations and anything else that starts as a letter or a phone call. This is the category most likely to still be tracked in a shared mailbox and a register that somebody updates by hand.",
@@ -237,21 +239,16 @@ export default function GovernmentPage() {
 
       <PageHero
         eyebrow="Government and public sector"
+        titleClassName="!max-w-none max-sm:!text-[clamp(1.625rem,7.6vw,2rem)] lg:!text-[clamp(2.5rem,4.1vw,3.75rem)]"
+        wideTextColumn
         trail={[
           { name: "Home", path: "/" },
           { name: "Government", path: PATH },
         ]}
         title={
           <>
-            <span>
-              <span>Explain how</span>
-            </span>
-            <span>
-              <span>the number was</span>
-            </span>
-            <span>
-              <span>reached.</span>
-            </span>
+            <span className="block">Explain how the</span>
+            <span className="block">number was reached.</span>
           </>
         }
         lead="Public entities are not judged on whether they have a dashboard. They are judged on whether the figure on it can be traced back to a decision, an approval and a record, months after the person who produced it has moved on. That is a data model problem before it is a reporting problem, and it is the one we solve."

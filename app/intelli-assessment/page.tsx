@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import { MarkIntelliAssessment } from "@/components/figures/product-marks";
 import { FigScoringChain } from "@/components/figures/scoring-chain";
 import { Reveal } from "@/components/ui/reveal";
 import {
@@ -191,6 +190,7 @@ export default function IntelliAssessmentPage() {
 
       <PageHero
         eyebrow="Intelli Assessment"
+        titleClassName="!max-w-none"
         trail={[
           { name: "Home", path: "/" },
           { name: "Intelli Assessment", path: PATH },
@@ -216,14 +216,13 @@ export default function IntelliAssessmentPage() {
           items: ["Admissions", "Eligibility", "Certification", "Membership"],
         }}
         figure={
-          <div
-            data-fig=""
-            data-reveal=""
-            suppressHydrationWarning
-            className="overflow-hidden rounded-xl shadow-[var(--shadow-lift)] ring-1 ring-o-100"
-          >
-            <MarkIntelliAssessment />
-          </div>
+          <img
+            src="/Intelli_assessment.svg"
+            width={332}
+            height={287}
+            alt="Intelli Assessment product illustration"
+            className="mx-auto block h-auto w-full max-w-[28rem] object-contain"
+          />
         }
       />
 
@@ -353,6 +352,7 @@ export default function IntelliAssessmentPage() {
               <SectionHead
                 eyebrow="Machine assistance"
                 title="The weeks usually spent transcribing policy into a system"
+                titleClassName="!max-w-[32ch]"
                 lead="Two narrow jobs, both of which a person confirms before anything takes effect."
               />
             </Reveal>

@@ -215,6 +215,7 @@ export default function ComparePage() {
 
       <PageHero
         eyebrow="Comparison"
+        titleClassName="!max-w-none"
         trail={[
           { name: "Home", path: "/" },
           { name: "Power Pages vs Jotform, Formstack and Kissflow", path: PATH },
@@ -225,10 +226,7 @@ export default function ComparePage() {
               <span>Power Pages against</span>
             </span>
             <span>
-              <span>the standalone</span>
-            </span>
-            <span>
-              <span>form tools.</span>
+              <span>the standalone form tools.</span>
             </span>
           </>
         }

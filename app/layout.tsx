@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Inter_Tight, IBM_Plex_Mono } from "next/font/google";
+import { Inter_Tight } from "next/font/google";
 import "./globals.css";
 
 import { Header } from "@/components/chrome/header";
@@ -9,40 +9,9 @@ import { Analytics } from "@/components/chrome/analytics";
 import { SITE_URL, site } from "@/content/site";
 import { graph, organization, website } from "@/lib/schema";
 
-/**
- * Three faces, three roles.
- *
- * Plus Jakarta Sans carries the display voice. It replaced Bricolage
- * Grotesque, which had real character but read as editorial rather than
- * enterprise: the buyers here are government procurement leads, university
- * registrars and insurance operations directors, and the headline face has
- * to look like a company they can put on a tender document. Jakarta is
- * geometric and confident with a slight warmth in the round letterforms,
- * which keeps it from going cold against the orange palette.
- *
- * Inter Tight stays as the body face, which preserves continuity with the
- * existing brand. IBM Plex Mono handles eyebrows, labels and data.
- * All self hosted, so there is no render blocking request and no layout shift.
- */
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  // Variable across 200 to 800, so the weight axis is continuous and the
-  // display scale can sit at 620 without snapping to a static cut.
-  variable: "--font-jakarta",
-  display: "swap",
-});
-
 const interTight = Inter_Tight({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   variable: "--font-inter-tight",
-  display: "swap",
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-mono",
   display: "swap",
 });
 
@@ -75,9 +44,9 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${jakarta.variable} ${interTight.variable} ${plexMono.variable}`}
+      className={interTight.variable}
     >
-      <head>
+      <body>
         {/* Organization and WebSite ship once, sitewide, from typed builders.
             Nothing is inherited from a plugin, so the homepage cannot end up
             typed as an Article authored by a Person called admin. */}
@@ -99,8 +68,6 @@ export default function RootLayout({
 [data-converge] [data-rail]::after{opacity:1!important}`}</style>
         </noscript>
         <RevealScript />
-      </head>
-      <body>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-flame focus:px-4 focus:py-2.5 focus:text-white"

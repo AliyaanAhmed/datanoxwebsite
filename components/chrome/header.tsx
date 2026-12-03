@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Route } from "next";
 
-import { Logo } from "@/components/brand/logo";
 import { nav, routes, href, type NavIcon, type RouteKey } from "@/lib/routes";
 import { Action, ArrowRight } from "@/components/ui/primitives";
 import {
@@ -56,6 +55,12 @@ const icons: Record<NavIcon, (p: { className?: string }) => React.ReactElement> 
   migration: IconMigration,
 };
 
+const optionBackgrounds: Partial<Record<NavIcon, { active: string; hover: string; arrow: string }>> = {
+  d365: { active: "bg-[#eeebfc]", hover: "hover:bg-[#eeebfc] focus-visible:bg-[#eeebfc]", arrow: "text-[#6550a6]" },
+  platform: { active: "bg-[#e6f5f2]", hover: "hover:bg-[#e6f5f2] focus-visible:bg-[#e6f5f2]", arrow: "text-[#007a84]" },
+  ai: { active: "bg-[#e7f5fe]", hover: "hover:bg-[#e7f5fe] focus-visible:bg-[#e7f5fe]", arrow: "text-[#087ab5]" },
+};
+
 /**
  * Every navigation parent resolves to a real page. There is no href of "#"
  * anywhere in this build, which the guards enforce.
@@ -84,7 +89,7 @@ export function Header() {
   }
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 6);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -134,10 +139,10 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300 ${
+      className={`sticky z-50 mx-auto w-full transition-[top,max-width,border-radius,background-color,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
         scrolled
-          ? "border-b border-rule bg-canvas/80 shadow-[0_1px_24px_-12px_rgba(122,62,12,0.25)] backdrop-blur-xl"
-          : "border-b border-transparent bg-canvas"
+          ? "top-3 max-w-[calc(100%-1.5rem)] rounded-[1.25rem] border border-rule bg-canvas/70 shadow-[0_18px_50px_-22px_rgba(80,45,18,0.35)] backdrop-blur-2xl backdrop-saturate-150 sm:max-w-[calc(100%-2.5rem)] lg:max-w-[88rem]"
+          : "top-0 max-w-full rounded-none border-b border-transparent bg-canvas"
       }`}
     >
       <div
@@ -149,7 +154,13 @@ export function Header() {
           className="shrink-0 text-ink transition-opacity hover:opacity-70"
           aria-label="Datanox home"
         >
-          <Logo className="h-5 w-auto" />
+          <img
+            src="/logos/datanox-navbar.svg"
+            alt="Datanox"
+            width={2000}
+            height={388}
+            className="h-5 w-auto"
+          />
         </Link>
 
         {/* ---------------- Desktop ---------------- */}
@@ -240,14 +251,18 @@ export function Header() {
                                 href={href(child.key) as Route}
                                 aria-current={current ? "page" : undefined}
                                 className={`group flex items-start gap-3.5 rounded-lg p-3 transition-colors ${
-                                  current ? "bg-o-50" : "hover:bg-o-50"
+                                  current
+                                    ? optionBackgrounds[child.icon]?.active ?? "bg-o-50"
+                                    : optionBackgrounds[child.icon]?.hover ?? "hover:bg-o-50"
                                 }`}
                               >
                                 <Icon />
                                 <span className="min-w-0">
                                   <span className="flex items-center gap-1.5 font-display text-[0.9375rem] font-semibold text-ink">
                                     {routes[child.key].label}
-                                    <ArrowRight className="text-o-600 opacity-0 transition-opacity group-hover:opacity-100" />
+                                    <ArrowRight className={`opacity-0 transition-opacity group-hover:opacity-100 ${
+                                      optionBackgrounds[child.icon]?.arrow ?? "text-o-600"
+                                    }`} />
                                   </span>
                                   <span className="mt-1 block text-[0.8125rem] leading-snug text-muted">
                                     {child.blurb}
@@ -326,7 +341,9 @@ export function Header() {
       <div
         id="mobile-nav"
         hidden={!mobileOpen}
-        className="max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-t border-rule bg-canvas lg:hidden"
+        className={`max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-t border-rule bg-canvas lg:hidden ${
+          scrolled ? "rounded-b-[1.25rem]" : ""
+        }`}
       >
         <nav aria-label="Main, mobile" className="px-5 pb-8 pt-4 sm:px-8">
           <ul className="flex flex-col">
@@ -391,7 +408,9 @@ export function Header() {
                           <Link
                             href={href(child.key) as Route}
                             aria-current={isCurrent(child.key) ? "page" : undefined}
-                            className="flex items-start gap-3.5 rounded-lg p-3 transition-colors hover:bg-o-50"
+                            className={`flex items-start gap-3.5 rounded-lg p-3 transition-colors ${
+                              optionBackgrounds[child.icon]?.hover ?? "hover:bg-o-50"
+                            }`}
                           >
                             <Icon />
                             <span>

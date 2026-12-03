@@ -193,6 +193,8 @@ export function SectionHead({
   align = "left",
   tone = "light",
   className = "",
+  titleClassName = "",
+  leadClassName = "",
 }: {
   eyebrow: string;
   title: ReactNode;
@@ -200,6 +202,8 @@ export function SectionHead({
   align?: "left" | "center";
   tone?: "light" | "dark";
   className?: string;
+  titleClassName?: string;
+  leadClassName?: string;
 }) {
   return (
     <div
@@ -209,7 +213,7 @@ export function SectionHead({
     >
       <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
       <h2
-        className={`text-d2 max-w-[20ch] ${tone === "dark" ? "!text-white" : ""}`}
+        className={`text-d2 max-w-[20ch] ${titleClassName} ${tone === "dark" ? "!text-white" : ""}`}
       >
         {title}
       </h2>
@@ -217,7 +221,7 @@ export function SectionHead({
         <Lead
           className={`${align === "center" ? "mx-auto" : ""} ${
             tone === "dark" ? "text-o-100/80" : ""
-          }`}
+          } ${leadClassName}`}
         >
           {lead}
         </Lead>

@@ -46,7 +46,6 @@ export const clients: Client[] = [
   { name: "Transport for NSW", slug: "transport-for-nsw", sector: "Government and public sector", w: 360, h: 132 },
 
   { name: "UNSW Sydney", slug: "unsw", sector: "Education", w: 315, h: 132 },
-  { name: "Melbourne Business School", slug: "melbourne-business-school", sector: "Education", w: 264, h: 132 },
 
   { name: "Chevron", slug: "chevron", sector: "Energy", w: 118, h: 132 },
   { name: "APR Energy", slug: "apr-energy", sector: "Energy", w: 380, h: 115 },

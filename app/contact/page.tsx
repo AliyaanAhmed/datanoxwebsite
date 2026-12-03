@@ -116,18 +116,13 @@ export default function ContactPage() {
             />
           </div>
 
-          <div className="grid gap-12 pb-band lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          <div className="grid gap-12 pb-band lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
             <div>
               <Reveal>
                 <Eyebrow>Book a demo</Eyebrow>
               </Reveal>
               <Reveal as="h1" mask delay={90} className="mt-6 text-d1">
-                <span>
-                  <span>Show us one</span>
-                </span>
-                <span>
-                  <span>real process.</span>
-                </span>
+                Show us one real process.
               </Reveal>
               <Reveal delay={320} className="mt-6">
                 <Lead>

@@ -51,18 +51,24 @@ const CAPABILITIES: {
   body: string;
   detail: string;
   icon: IconName;
+  brandIconSrc?: string;
+  brandIconClassName?: string;
 }[] = [
   {
     name: "Copilot Studio",
     body: "Custom copilots and conversational agents grounded in Dataverse and your own knowledge sources, so an answer comes from your records under your permissions rather than from a general model guessing.",
     detail: "Grounded in your data",
     icon: "remote",
+    brandIconSrc: "/icons/copilot.png",
+    brandIconClassName: "bg-[#e7f5fe] ring-[#cee8fa]",
   },
   {
     name: "Azure AI Foundry",
     body: "Model selection, prompt orchestration and evaluation for production workloads. Evaluation is the part most projects skip and the part that decides whether the thing is safe to leave running.",
     detail: "Evaluated, not assumed",
     icon: "target",
+    brandIconSrc: "/icons/azure.png",
+    brandIconClassName: "bg-[#e7f5fe] ring-[#cee8fa]",
   },
   {
     name: "Agents inside business process",
@@ -164,6 +170,7 @@ export default function AiPage() {
 
       <PageHero
         eyebrow="Services, AI and Copilot"
+        titleClassName="!max-w-none"
         trail={[
           { name: "Home", path: "/" },
           { name: "Services", path: href("services") },
@@ -199,59 +206,57 @@ export default function AiPage() {
       <Band tone="warmer" block="rule">
         <Container wide>
           <div className="py-band">
-            <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-16">
-              <Reveal from="scale">
-                <InsightPanel
-                  eyebrow="The rule"
-                  title="It advises. A person decides."
-                  icon="shield"
-                  side={
-                    <div className="flex flex-wrap items-center gap-3 rounded-lg border border-o-100 bg-gradient-to-br from-white to-o-50 p-5 shadow-[var(--shadow-soft)]">
-                      {[
-                        "AI drafts and flags",
-                        "A person approves",
-                        "Logged in the audit trail",
-                      ].map((step, index) => (
-                        <span key={step} className="flex items-center gap-3">
-                          <span className="rounded-pill bg-surface px-4 py-2 text-[0.8125rem] font-medium text-ink-2 shadow-[0_10px_24px_rgba(122,62,12,0.08)] ring-1 ring-o-200">
-                            {step}
-                          </span>
-                          {index < 2 ? <ArrowRight className="text-o-400" /> : null}
+            <Reveal from="scale">
+              <InsightPanel
+                eyebrow="The rule"
+                title="It advises. A person decides."
+                icon="shield"
+                side={
+                  <div className="flex flex-wrap items-center gap-3 rounded-lg border border-o-100 bg-gradient-to-br from-white to-o-50 p-5 shadow-[var(--shadow-soft)]">
+                    {[
+                      "AI drafts and flags",
+                      "A person approves",
+                      "Logged in the audit trail",
+                    ].map((step, index) => (
+                      <span key={step} className="flex items-center gap-3">
+                        <span className="rounded-pill bg-surface px-4 py-2 text-[0.8125rem] font-medium text-ink-2 shadow-[0_10px_24px_rgba(122,62,12,0.08)] ring-1 ring-o-200">
+                          {step}
                         </span>
-                      ))}
-                    </div>
-                  }
-                >
-                  <p>
-                    Simple, absolute, and applied to our own products as well as
-                    to client work. Nothing is approved, rejected or published by
-                    a model on its own. In government, banking, insurance and
-                    higher education this is not a limitation, it is the reason
-                    a project clears review.
-                  </p>
-                </InsightPanel>
-              </Reveal>
+                        {index < 2 ? <ArrowRight className="text-o-400" /> : null}
+                      </span>
+                    ))}
+                  </div>
+                }
+              >
+                <p>
+                  Simple, absolute, and applied to our own products as well as
+                  to client work. Nothing is approved, rejected or published by
+                  a model on its own. In government, banking, insurance and
+                  higher education this is not a limitation, it is the reason
+                  a project clears review.
+                </p>
+              </InsightPanel>
+            </Reveal>
 
-              <Reveal delay={140}>
-                <dl className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-                  {POSITION.map((item) => (
-                    <div
-                      key={item.t}
-                      data-interactive-card=""
-                      data-rich-card=""
-                      className="rounded-lg bg-surface p-5 shadow-[var(--shadow-soft)] ring-1 ring-rule"
-                    >
-                      <dt data-card-float="" className="font-display text-[1.0625rem] font-semibold text-ink">
-                        {item.t}
-                      </dt>
-                      <dd className="mt-1.5 text-[0.9375rem] leading-relaxed text-body">
-                        {item.b}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </Reveal>
-            </div>
+            <Reveal delay={140} className="mt-6">
+              <dl className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                {POSITION.map((item) => (
+                  <div
+                    key={item.t}
+                    data-interactive-card=""
+                    data-rich-card=""
+                    className="rounded-lg bg-surface p-5 shadow-[var(--shadow-soft)] ring-1 ring-rule"
+                  >
+                    <dt data-card-float="" className="font-display text-[1.0625rem] font-semibold text-ink">
+                      {item.t}
+                    </dt>
+                    <dd className="mt-1.5 text-[0.9375rem] leading-relaxed text-body">
+                      {item.b}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
           </div>
         </Container>
       </Band>

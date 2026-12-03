@@ -9,6 +9,8 @@ export type Segment = {
   title: string;
   intro: string;
   blocks: { heading: string; body: string }[];
+  /** Use a full-width card grid when the content needs equal visual weight. */
+  layout?: "feature-grid";
   /** An optional named proof point, only where one is real. */
   proof?: { label: string; body: string };
   figure?: ReactNode;
@@ -56,6 +58,97 @@ export function Segments({
         const hasFigure = Boolean(segment.figure);
         const variant = index % 3;
         const [firstBlock, ...restBlocks] = segment.blocks;
+
+        if (segment.layout === "feature-grid") {
+          return (
+            <Band
+              key={segment.tag}
+              tone={index % 2 === 0 ? "canvas" : "warm"}
+              block="segment"
+              className="overflow-hidden"
+            >
+              <Container wide>
+                <div className="py-14 lg:py-20">
+                  <div className="grid gap-7 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-end lg:gap-14">
+                    <Reveal from="left">
+                      <div className="border-l border-o-500 pl-6">
+                        <span className="inline-flex w-fit items-center rounded-pill bg-o-50 px-3 py-1.5 text-[0.8125rem] font-medium tracking-[0.02em] text-o-700 ring-1 ring-o-100">
+                          {segment.tag}
+                        </span>
+                        <h3 className="mt-5 text-d3">{segment.title}</h3>
+                      </div>
+                    </Reveal>
+                    <Reveal from="right">
+                      <p className="text-[1.0625rem] leading-relaxed text-body">
+                        {segment.intro}
+                      </p>
+                    </Reveal>
+                  </div>
+
+                  <div className="mt-10 grid gap-5 md:grid-cols-2">
+                    {segment.blocks.map((block, blockIndex) => {
+                      const featured = blockIndex === 0;
+                      return (
+                        <Reveal key={block.heading} delay={blockIndex * 70} from="scale">
+                          <div
+                            data-interactive-card=""
+                            data-rich-card={featured ? undefined : ""}
+                            className={`h-full rounded-xl p-6 shadow-[var(--shadow-soft)] sm:p-8 ${
+                              featured
+                                ? "bg-gradient-to-br from-o-500 to-o-700 text-white"
+                                : "bg-surface text-ink ring-1 ring-rule"
+                            }`}
+                          >
+                            <span
+                              className={`font-mono text-[0.8125rem] font-semibold ${
+                                featured ? "text-white/80" : "text-o-600"
+                              }`}
+                            >
+                              {String(blockIndex + 1).padStart(2, "0")}
+                            </span>
+                            <h4
+                              className={`mt-4 font-display text-[1.375rem] font-semibold leading-tight ${
+                                featured ? "!text-white" : "text-ink"
+                              }`}
+                            >
+                              {block.heading}
+                            </h4>
+                            <p
+                              className={`mt-3 text-[0.9375rem] leading-relaxed ${
+                                featured ? "text-white/85" : "text-body"
+                              }`}
+                            >
+                              {block.body}
+                            </p>
+                          </div>
+                        </Reveal>
+                      );
+                    })}
+                  </div>
+                  {segment.proof ? (
+                    <Reveal delay={280}>
+                      <div
+                        data-interactive-card=""
+                        className="relative mt-5 grid gap-3 overflow-hidden rounded-lg bg-gradient-to-br from-o-50 to-peach p-6 ring-1 ring-o-200 md:grid-cols-[minmax(0,0.28fr)_minmax(0,0.72fr)] md:items-center sm:p-8"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute right-[-2.5rem] top-[-2.5rem] h-32 w-32 rounded-full bg-[radial-gradient(circle,var(--color-o-200)_0%,transparent_70%)] opacity-70"
+                        />
+                        <p className="relative text-[0.8125rem] font-semibold tracking-[0.01em] text-o-700">
+                          {segment.proof.label}
+                        </p>
+                        <p className="relative text-[0.9375rem] leading-relaxed text-ink-2">
+                          {segment.proof.body}
+                        </p>
+                      </div>
+                    </Reveal>
+                  ) : null}
+                </div>
+              </Container>
+            </Band>
+          );
+        }
 
         return (
         <Band

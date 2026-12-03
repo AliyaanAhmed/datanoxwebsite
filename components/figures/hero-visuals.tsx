@@ -318,21 +318,21 @@ export function FigCompanyHero() {
   const id = "hco";
   return (
     <Shell id={id} kind="company">
-      <rect x="72" y="84" width="220" height="132" rx="24" fill="#fff" stroke="var(--color-o-200)" data-pop="" style={{ "--d": 120 } as React.CSSProperties} />
-      <text x="104" y="126" className="fill-[var(--color-o-700)] font-sans" fontSize="12" fontWeight="700">
+      <rect x="72" y="166" width="220" height="132" rx="24" fill="#fff" stroke="var(--color-o-200)" data-pop="" style={{ "--d": 120 } as React.CSSProperties} />
+      <text x="104" y="208" className="fill-[var(--color-o-700)] font-sans" fontSize="12" fontWeight="700">
         Founded In 2024
       </text>
-      <text x="104" y="164" className="fill-[var(--color-ink)] font-display" fontSize="28" fontWeight="660">
+      <text x="104" y="246" className="fill-[var(--color-ink)] font-display" fontSize="28" fontWeight="660">
         20 Years
       </text>
-      <text x="104" y="190" className="fill-[var(--color-body)] font-sans" fontSize="12">
+      <text x="104" y="272" className="fill-[var(--color-body)] font-sans" fontSize="12">
         Business applications experience
       </text>
-      <rect x="328" y="88" width="216" height="260" rx="26" fill="#fff" stroke="var(--color-o-200)" data-pop="" style={{ "--d": 240 } as React.CSSProperties} />
+      <rect x="328" y="102" width="216" height="260" rx="26" fill="#fff" stroke="var(--color-o-200)" data-pop="" style={{ "--d": 240 } as React.CSSProperties} />
       {[
-        { label: "Products", y: 126, active: false },
-        { label: "Platform Services", y: 196, active: true },
-        { label: "People", y: 266, active: false },
+        { label: "Products", y: 140, active: false },
+        { label: "Platform Services", y: 210, active: true },
+        { label: "People", y: 280, active: false },
       ].map((item, index) => (
         <g key={item.label} data-pop="" style={{ "--d": 320 + index * 90 } as React.CSSProperties}>
           <rect
@@ -356,11 +356,7 @@ export function FigCompanyHero() {
           </text>
         </g>
       ))}
-      <Line d="M292 150h36M436 348v34H134" delay={620} />
-      <rect x="104" y="370" width="284" height="42" rx="14" fill="var(--color-o-50)" stroke="var(--color-o-200)" data-pop="" style={{ "--d": 700 } as React.CSSProperties} />
-      <text x="246" y="396" textAnchor="middle" className="fill-[var(--color-body)] font-sans" fontSize="12.5" fontWeight="600">
-        Fifty people, thirty five in delivery
-      </text>
+      <Line d="M292 232h36" delay={620} />
     </Shell>
   );
 }

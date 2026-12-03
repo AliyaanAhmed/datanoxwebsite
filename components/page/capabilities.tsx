@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { Reveal } from "@/components/ui/reveal";
 import { Band, Container, SectionHead } from "@/components/ui/primitives";
 import { Icon, IconChip, type IconName } from "@/components/ui/icons";
@@ -16,11 +18,14 @@ export type Capability = {
   body: string;
   detail?: string;
   icon: IconName;
+  brandIconSrc?: string;
+  brandIconClassName?: string;
 };
 
 type Props = {
   eyebrow: string;
   title: string;
+  titleClassName?: string;
   lead?: string;
   items: Capability[];
   tone?: "warm" | "canvas" | "warmer" | "peach";
@@ -31,6 +36,7 @@ type Props = {
 export function Capabilities({
   eyebrow,
   title,
+  titleClassName,
   lead,
   items,
   tone = "warm",
@@ -45,6 +51,7 @@ export function Capabilities({
             <SectionHead
               eyebrow={eyebrow}
               title={title}
+              titleClassName={titleClassName}
               lead={lead}
               align={align}
               className={align === "center" ? "mx-auto max-w-[46rem]" : ""}
@@ -75,7 +82,19 @@ function GridLayout({ items }: { items: Capability[] }) {
             data-rich-card=""
             className="group flex h-full flex-col rounded-lg bg-surface p-7 shadow-[var(--shadow-soft)] ring-1 ring-rule transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] hover:ring-o-200 lg:p-8"
           >
-            <IconChip name={item.icon} data-card-float="" />
+            {item.brandIconSrc ? (
+              <span aria-hidden="true" data-card-float="" className="grid h-11 w-11 shrink-0 place-items-center">
+                <Image
+                  src={item.brandIconSrc}
+                  alt=""
+                  width={40}
+                  height={40}
+                  className="h-10 w-10 object-contain"
+                />
+              </span>
+            ) : (
+              <IconChip name={item.icon} data-card-float="" />
+            )}
             <h3 data-card-float="" className="mt-5 text-d4">{item.name}</h3>
             <p className="mt-3 text-[0.9375rem] leading-relaxed">{item.body}</p>
             {item.detail ? (
@@ -145,9 +164,23 @@ function FeatureLayout({ items }: { items: Capability[] }) {
           />
           <span
             aria-hidden="true"
-            className="relative grid h-14 w-14 shrink-0 place-items-center rounded-md bg-white/20 p-3.5 text-white ring-1 ring-white/30"
+            className={`relative grid h-14 w-14 shrink-0 place-items-center rounded-md p-3.5 ring-1 ${
+              lead.brandIconSrc
+                ? lead.brandIconClassName ?? "bg-white/20 ring-white/30"
+                : "bg-white/20 text-white ring-white/30"
+            }`}
           >
-            <Icon name={lead.icon} className="h-full w-full" />
+            {lead.brandIconSrc ? (
+              <Image
+                src={lead.brandIconSrc}
+                alt=""
+                width={28}
+                height={28}
+                className="h-full w-full object-contain"
+              />
+            ) : (
+              <Icon name={lead.icon} className="h-full w-full" />
+            )}
           </span>
           <h3 className="relative mt-6 text-d3 !text-white">{lead.name}</h3>
           <p className="relative mt-4 text-[1rem] leading-relaxed text-white/85">
@@ -169,7 +202,23 @@ function FeatureLayout({ items }: { items: Capability[] }) {
               data-rich-card=""
               className="flex h-full flex-col rounded-lg bg-surface p-6 shadow-[var(--shadow-soft)] ring-1 ring-rule lg:p-7"
             >
-              <IconChip name={item.icon} size="sm" data-card-float="" />
+              {item.brandIconSrc ? (
+                <span
+                  aria-hidden="true"
+                  data-card-float=""
+                  className={`grid h-9 w-9 shrink-0 place-items-center rounded-md p-2 ring-1 ${item.brandIconClassName ?? "bg-o-50 ring-o-100"}`}
+                >
+                  <Image
+                    src={item.brandIconSrc}
+                    alt=""
+                    width={20}
+                    height={20}
+                    className="h-full w-full object-contain"
+                  />
+                </span>
+              ) : (
+                <IconChip name={item.icon} size="sm" data-card-float="" />
+              )}
               <h3 className="mt-4 font-display text-[1.0625rem] font-semibold leading-snug text-ink">
                 {item.name}
               </h3>
@@ -202,7 +251,23 @@ function LedgerLayout({ items }: { items: Capability[] }) {
             data-rich-card=""
             className="group flex h-full gap-5 rounded-lg bg-surface px-5 py-7 shadow-[var(--shadow-soft)] ring-1 ring-rule transition-colors hover:ring-o-100 lg:px-6"
           >
-            <IconChip name={item.icon} size="sm" className="mt-0.5" data-card-float="" />
+            {item.brandIconSrc ? (
+              <span
+                aria-hidden="true"
+                data-card-float=""
+                className={`mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-md p-2 ring-1 ${item.brandIconClassName ?? "bg-o-50 ring-o-100"}`}
+              >
+                <Image
+                  src={item.brandIconSrc}
+                  alt=""
+                  width={20}
+                  height={20}
+                  className="h-full w-full object-contain"
+                />
+              </span>
+            ) : (
+              <IconChip name={item.icon} size="sm" className="mt-0.5" data-card-float="" />
+            )}
             <div>
               <h3 className="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-display text-[1.125rem] font-semibold text-ink">
                 {item.name}

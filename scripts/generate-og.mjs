@@ -190,9 +190,7 @@ function card({ eyebrow, title }) {
 
 /* ------------------------------------------------------------------ */
 
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || "/opt/pw-browsers/chromium",
-});
+const browser = await chromium.launch();
 const context = await browser.newContext({
   viewport: { width: W, height: H },
   deviceScaleFactor: 1,

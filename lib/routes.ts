@@ -231,6 +231,7 @@ export const PRODUCT_KEYS = [
 export const INDUSTRY_KEYS = [
   "government",
   "financialServices",
+  "insurance",
   "notForProfit",
   "education",
 ] as const satisfies readonly RouteKey[];
@@ -375,6 +376,11 @@ export const nav: NavGroup[] = [
         key: "financialServices",
         icon: "insurance",
         blurb: "Banks, lenders, insurers and brokers in the Gulf and Australia",
+      },
+      {
+        key: "insurance",
+        icon: "insurance",
+        blurb: "InsureOS and BrokerOS connect insurers and brokers, system to system",
       },
       {
         key: "education",

@@ -22,7 +22,7 @@ export function FigBudgetCycle({ className = "" }: { className?: string }) {
   return (
     <figure data-fig="" data-reveal="" suppressHydrationWarning className={className}>
       <svg
-        viewBox="0 0 760 300"
+        viewBox="0 0 760 226"
         role="img"
         aria-labelledby={`${ID}-t ${ID}-d`}
         className="w-full"
@@ -84,10 +84,10 @@ export function FigBudgetCycle({ className = "" }: { className?: string }) {
           </g>
         ))}
 
-        {/* The referral loop, from approve back to submit */}
+        {/* The referral loop clears the step labels by arching above the circles. */}
         <g data-pop="" style={{ "--d": 780 } as React.CSSProperties}>
           <path
-            d="M356 122 C356 196 216 196 216 128"
+            d="M360 70 C360 8 216 8 216 70"
             fill="none"
             stroke="var(--color-o-600)"
             strokeWidth="2"
@@ -98,7 +98,7 @@ export function FigBudgetCycle({ className = "" }: { className?: string }) {
             style={{ "--len": 1, "--d": 820 } as React.CSSProperties}
           />
           <path
-            d="M210 134l6-8 6 8"
+            d="M210 62l6 8 6-8"
             fill="none"
             stroke="var(--color-o-600)"
             strokeWidth="2"
@@ -106,8 +106,8 @@ export function FigBudgetCycle({ className = "" }: { className?: string }) {
             strokeLinejoin="round"
           />
           <text
-            x="286"
-            y="212"
+            x="288"
+            y="16"
             textAnchor="middle"
             className="fill-[var(--color-o-800)] font-mono"
             fontSize="11"
@@ -121,7 +121,7 @@ export function FigBudgetCycle({ className = "" }: { className?: string }) {
         <g data-pop="" style={{ "--d": 980 } as React.CSSProperties}>
           <rect
             x="40"
-            y="240"
+            y="164"
             width="680"
             height="46"
             rx="16"
@@ -130,7 +130,7 @@ export function FigBudgetCycle({ className = "" }: { className?: string }) {
           />
           <text
             x="66"
-            y="268"
+            y="192"
             className="fill-[var(--color-ink-2)] font-sans"
             fontSize="14"
           >

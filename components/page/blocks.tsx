@@ -146,6 +146,7 @@ export function PageHero({
   secondaryCta,
   meta,
   titleClassName = "",
+  wideTextColumn = false,
 }: {
   eyebrow: string;
   title: ReactNode;
@@ -156,6 +157,7 @@ export function PageHero({
   secondaryCta?: { label: string; key: RouteKey };
   meta?: { label: string; items: string[] };
   titleClassName?: string;
+  wideTextColumn?: boolean;
 }) {
   return (
     <Band tone="canvas" block="hero" className="overflow-hidden">
@@ -169,7 +171,11 @@ export function PageHero({
         </div>
         <div
           className={`grid items-start gap-12 pb-14 lg:gap-14 lg:pb-20 ${
-            figure ? "lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)]" : ""
+            figure
+              ? wideTextColumn
+                ? "lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]"
+                : "lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)]"
+              : ""
           }`}
         >
           <div className={figure ? "" : "max-w-[46rem]"}>
@@ -180,7 +186,7 @@ export function PageHero({
               as="h1"
               mask
               delay={90}
-              className={`mt-6 max-w-[12ch] text-d1 ${titleClassName}`}
+              className={`mt-6 max-w-[12ch] text-page-title ${titleClassName}`}
             >
               {title}
             </Reveal>
@@ -305,11 +311,13 @@ export type Faq = { question: string; answer: string };
 export function FaqSection({
   items,
   title = "Questions people ask before a demo",
+  titleClassName,
   eyebrow = "Answers",
   tone = "warm",
 }: {
   items: Faq[];
   title?: string;
+  titleClassName?: string;
   eyebrow?: string;
   tone?: "warm" | "canvas" | "warmer";
 }) {
@@ -318,7 +326,13 @@ export function FaqSection({
       <Container>
         <div className="py-band">
           <Reveal>
-            <SectionHead eyebrow={eyebrow} title={title} />
+            <SectionHead
+              eyebrow={eyebrow}
+              title={title}
+              titleClassName={
+                titleClassName ?? (eyebrow === "Answers" ? "sm:max-w-[32ch]" : "")
+              }
+            />
           </Reveal>
           <ul className="mt-12 flex flex-col gap-3">
             {items.map((item, index) => (
@@ -344,9 +358,7 @@ export function FaqSection({
                     </span>
                   </summary>
                   <div className="disclosure-body">
-                    <p className="mt-4 max-w-[62ch] text-[0.9375rem] leading-relaxed">
-                      {item.answer}
-                    </p>
+                    <p className="mt-4 max-w-none text-[0.9375rem] leading-relaxed">{item.answer}</p>
                   </div>
                 </details>
               </Reveal>
@@ -465,11 +477,13 @@ export function ProofStrip({
   stats,
   eyebrow,
   title,
+  lead,
   tone = "warm",
 }: {
   stats: { figure: string; label: string; detail?: string }[];
   eyebrow?: string;
   title?: string;
+  lead?: string;
   tone?: "warm" | "canvas" | "warmer" | "peach";
 }) {
   return (
@@ -481,6 +495,7 @@ export function ProofStrip({
               <SectionHead
                 eyebrow={eyebrow ?? "By the numbers"}
                 title={title ?? "What the work produced"}
+                lead={lead}
               />
             </Reveal>
           ) : null}

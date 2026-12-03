@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import matter from "gray-matter";
+import { load as parseYaml } from "js-yaml";
 import { marked } from "marked";
 
 /**
@@ -62,6 +62,23 @@ function slugifyHeading(text: string) {
 
 let cache: Post[] | null = null;
 
+function parseFrontmatter(raw: string): {
+  data: Record<string, unknown>;
+  content: string;
+} {
+  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+  if (!match) return { data: {}, content: raw };
+
+  const parsed = parseYaml(match[1]);
+  return {
+    data:
+      parsed && typeof parsed === "object" && !Array.isArray(parsed)
+        ? (parsed as Record<string, unknown>)
+        : {},
+    content: raw.slice(match[0].length),
+  };
+}
+
 export function getAllPosts(): Post[] {
   if (cache) return cache;
 
@@ -71,7 +88,7 @@ export function getAllPosts(): Post[] {
 
   const posts = files.map((file): Post => {
     const raw = fs.readFileSync(path.join(DIR, file), "utf8");
-    const { data, content } = matter(raw);
+    const { data, content } = parseFrontmatter(raw);
 
     const headings: { id: string; text: string }[] = [];
     const renderer = new marked.Renderer();

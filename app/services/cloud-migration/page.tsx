@@ -196,6 +196,8 @@ export default function CloudMigrationPage() {
 
       <PageHero
         eyebrow="Services, cloud migration"
+        titleClassName="!max-w-none"
+        wideTextColumn
         trail={[
           { name: "Home", path: "/" },
           { name: "Services", path: href("services") },
@@ -204,13 +206,10 @@ export default function CloudMigrationPage() {
         title={
           <>
             <span>
-              <span>Know what is</span>
+              <span>Know what is in the</span>
             </span>
             <span>
-              <span>in the estate</span>
-            </span>
-            <span>
-              <span>before it moves.</span>
+              <span>estate before it moves.</span>
             </span>
           </>
         }
@@ -241,7 +240,7 @@ export default function CloudMigrationPage() {
                   </>
                 }
                 icon="shield"
-                titleClassName="text-d3"
+                 titleClassName="text-[1.5rem] !max-w-none sm:text-d3"
                 side={
                   <div className="rounded-lg border border-o-100 bg-gradient-to-br from-white to-o-50 p-5 shadow-[var(--shadow-soft)]">
                     <div className="grid gap-3">

@@ -22,44 +22,44 @@ const PATH = "/insurance-brokers-management-system/brokeros/";
 export const metadata: Metadata = pageMetadata({
   title: "BrokerOS, the Operating System for Insurance Brokers",
   description:
-    "BrokerOS runs a broker’s whole book: aggregator portal, tender management, and direct quoting against every connected insurer without an inbox in between.",
+    "BrokerOS runs a broker’s whole book: aggregator portal, tender management and direct quoting with every connected insurer, with no inbox in between.",
   path: PATH,
 });
 
 const capabilities = [
   {
     name: "Aggregator portal",
-    body: "A consumer facing portal where a client can compare and buy without a phone call, drawing live from the insurers you are connected to rather than from a rate sheet.",
+    body: "A customer facing portal where clients compare and buy without picking up the phone. Prices come live from your connected insurers, not from an old rate sheet.",
     detail: "Business to consumer",
     icon: "portal" as const,
   },
   {
     name: "Tender management",
-    body: "Run a corporate tender from brief through to placement in one place, with every insurer response held against the same submission rather than scattered across replies.",
+    body: "Run a corporate tender from brief to placement in one place. Every insurer response sits against the same submission instead of being scattered across email replies.",
     detail: "Business to business",
     icon: "tender" as const,
   },
   {
     name: "Quote and bind directly",
-    body: "Connect out to insurers and quote against their published products. What used to be an email and a wait becomes a request and an answer.",
+    body: "Connect to insurers and quote against their published products. What used to be an email and a wait is now a simple request and a quick answer.",
     detail: "Minutes, not days",
     icon: "link" as const,
   },
   {
     name: "Whole of book",
-    body: "Clients, policies, renewals and claims activity in one system, so the state of the book is something you can look at rather than something you assemble.",
+    body: "Clients, policies, renewals and claims activity all in one system. You can see the state of your book at a glance instead of piecing it together.",
     detail: "One system",
     icon: "book" as const,
   },
   {
     name: "No rekeying",
-    body: "Client detail entered once flows to the insurer as structured data. The single biggest source of error in placement disappears with the retyping that caused it.",
+    body: "Client details entered once go to the insurer as structured data. Retyping was the biggest source of errors in placement, and now it is gone.",
     detail: "Entered once",
     icon: "send" as const,
   },
   {
     name: "Renewals in sight",
-    body: "Renewal dates sit in the same system as the book they belong to, so a renewal is a scheduled piece of work rather than something remembered.",
+    body: "Renewal dates live in the same system as your book, so every renewal is planned work, not something someone has to remember.",
     detail: "Scheduled, not remembered",
     icon: "clock" as const,
   },
@@ -69,27 +69,27 @@ const faqs: Faq[] = [
   {
     question: "What is BrokerOS?",
     answer:
-      "BrokerOS is an end to end operating system for an insurance broker. It runs the whole book of business, provides an aggregator portal for consumers and tender management for corporate work, and connects out to insurers so quotes are requested and returned in the system rather than by email.",
+      "BrokerOS is a complete operating system for insurance brokers. It runs your whole book of business, gives you an aggregator portal for consumers and tender management for corporate clients, and connects you to insurers so quotes are sent and received in the system, not by email.",
   },
   {
     question: "Does BrokerOS replace our agency management system?",
     answer:
-      "No. The agency system you run stays in place. BrokerOS sits above it and covers the connection out to insurers, which is the part no agency system was built to do.",
+      "No. Your agency system stays where it is. BrokerOS sits on top of it and handles the connection to insurers, which is the one thing agency systems were never built to do.",
   },
   {
     question: "Do the insurers we work with have to adopt InsureOS first?",
     answer:
-      "An insurer running InsureOS connects out of the box. Any insurer exposing a governed API can be connected, so adoption does not have to happen in a fixed order across the market.",
+      "No. Insurers using InsureOS connect straight away, and any insurer with a governed API can be connected too. The market does not need to adopt anything in a set order.",
   },
   {
     question: "What changes about how long a quote takes?",
     answer:
-      "Today a quote typically means an email, a wait, a rekeyed submission and a reply. In BrokerOS the client detail is captured once and sent as structured data, the insurer's rating runs on receipt, and the quote returns with the reasoning attached. The waiting that dominates the current cycle is what is removed.",
+      "Today, a quote usually means an email, a wait, a retyped submission and then a reply. With BrokerOS, client details are entered once and sent as structured data, the insurer's rating runs the moment they arrive, and the quote comes back with the reasoning attached. The waiting is what disappears.",
   },
   {
     question: "What about direct premium collection?",
     answer:
-      "Regulation is pushing collection away from brokers, which is one of the reasons the broker and insurer relationship has to run system to system. When a quote is bound, a payment link is issued and premium flows directly, so the broker is out of the collection path by design rather than by workaround.",
+      "Regulation is moving premium collection away from brokers, which is one reason brokers and insurers now need to connect system to system. Once a quote is bound, a payment link is sent and premium flows directly. The broker is out of the collection path by design, not through a workaround.",
   },
 ];
 
@@ -126,6 +126,7 @@ export default function BrokerOsPage() {
 
       <PageHero
         eyebrow="BrokerOS, for brokers"
+        titleClassName="!max-w-none"
         trail={[
           { name: "Home", path: "/" },
           { name: "Insurance", path: href("insurance") },
@@ -141,7 +142,7 @@ export default function BrokerOsPage() {
             </span>
           </>
         }
-        lead="BrokerOS runs the whole book of business and connects out to every insurer you are joined to. Client detail is captured once and arrives as structured data, so the wait that dominates a placement today is the part that disappears."
+        lead="BrokerOS runs your whole book of business and connects you to every insurer you work with. Client details are entered once and sent as structured data, so the long wait that slows down every placement today simply goes away."
         secondaryCta={{ label: "See InsureOS", key: "insureos" }}
         meta={{
           label: "Built on",
@@ -165,12 +166,12 @@ export default function BrokerOsPage() {
           {
             figure: "One",
             label: "platform for the whole book",
-            detail: "rather than a system per line of business",
+            detail: "instead of a separate system for every line of business",
           },
           {
             figure: "Zero",
             label: "rekeying between client and insurer",
-            detail: "what is captured once arrives as structured data",
+            detail: "enter it once and it arrives as clean, structured data",
           },
         ]}
       />
@@ -190,7 +191,7 @@ export default function BrokerOsPage() {
               <SectionHead
                 eyebrow="The journey of a quote"
                 title="Where BrokerOS sits in the cycle"
-                lead="Two of these seven steps happen in BrokerOS, and the two marked handoffs are the moments that used to be an email and a wait."
+                lead="Two of the seven steps happen in BrokerOS. The two marked handoffs are the moments that used to mean an email and a long wait."
               />
             </Reveal>
             <div
@@ -231,7 +232,7 @@ export default function BrokerOsPage() {
 
       <ClosingCta
         title="Bring the placement that currently takes four emails."
-        lead="Take one placement you made last month and count the emails it took. That number is the argument, and it is usually larger than anybody in the office would guess."
+        lead="Pick one placement from last month and count how many emails it took. That number makes the case for us, and it is usually bigger than anyone in the office expects."
       />
     </>
   );

@@ -145,23 +145,13 @@ export default function ClientsPage() {
 
       <PageHero
         eyebrow="Clients"
+        titleClassName="!max-w-none"
+        wideTextColumn
         trail={[
           { name: "Home", path: "/" },
           { name: "Clients", path: PATH },
         ]}
-        title={
-          <>
-            <span>
-              <span>Look for an</span>
-            </span>
-            <span>
-              <span>organisation that</span>
-            </span>
-            <span>
-              <span>resembles yours.</span>
-            </span>
-          </>
-        }
+        title="Look for an organisation that resembles yours."
         lead="Charities, universities, insurers, lenders, energy operators and government entities, grouped by the sector they work in rather than by the product they bought. Names only. What each engagement achieved belongs to the client to publish, not to us."
         figure={<FigSectorSpread />}
         primaryCta={{ label: "Talk to the delivery team", key: "contact" }}

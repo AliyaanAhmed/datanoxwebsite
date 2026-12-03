@@ -24,14 +24,14 @@ const COLUMNS = [
   {
     x: 20,
     eyebrow: "Products",
-    title: "License it",
+    title: "We accelerate you",
     sub: "Five, each sold on its own",
     /** Five bars, because five is the count and three read as a trinity. */
     motif: "bars" as const,
   },
   {
     x: 236,
-    eyebrow: "Services",
+    eyebrow: "Platform Services",
     title: "We build it",
     sub: "Projects we design and build",
     motif: "layers" as const,
@@ -144,8 +144,9 @@ export function FigThreeWays({ className = "" }: { className?: string }) {
           practice
         </title>
         <desc id={`${ID}-d`}>
-          Three columns sit side by side. The first is products, five pieces of
-          software licensed separately. The second is services, Dynamics 365 and
+          Three columns sit side by side. The first is products, labelled
+          "We accelerate you", five pieces of software developed separately.
+          The second is platform services, Dynamics 365 and
           Power Platform projects designed and delivered by Datanox. The third
           is people, Datanox consultants placed inside a client team. All three
           rest on one foundation, a single engineering practice working across
@@ -179,7 +180,7 @@ export function FigThreeWays({ className = "" }: { className?: string }) {
                 x={column.x + 26}
                 y="120"
                 className="fill-[var(--color-ink)] font-display"
-                fontSize="24"
+                fontSize="16"
                 fontWeight="660"
               >
                 {column.title}
@@ -255,14 +256,6 @@ export function FigThreeWays({ className = "" }: { className?: string }) {
             fontWeight="660"
           >
             Dataverse and Copilot
-          </text>
-          <text
-            x="380"
-            y="438"
-            className="fill-[var(--color-body)] font-sans"
-            fontSize="12"
-          >
-            Fifty people. Thirty five in delivery.
           </text>
         </g>
 

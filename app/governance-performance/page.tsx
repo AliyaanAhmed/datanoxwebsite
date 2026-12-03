@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 
 import { FigBudgetCycle } from "@/components/figures/budget-cycle";
 import { FigMaturityIndex } from "@/components/figures/maturity-index";
-import { MarkGovernance } from "@/components/figures/product-marks";
 import { Reveal } from "@/components/ui/reveal";
 import {
   ArrowRight,
@@ -37,7 +36,7 @@ const PATH = "/governance-performance/";
 export const metadata: Metadata = pageMetadata({
   title: "Budgeting and Governance Software on Power BI",
   description:
-    "Budgeting, project execution and KPI management in one governed system. It sits above your ERP and answers whether a given spend achieved anything.",
+    "Budgeting, project delivery and KPI tracking in one governed system. It sits on top of your ERP and shows whether your spending actually achieved anything.",
   path: PATH,
 });
 
@@ -59,7 +58,7 @@ const CHAIN = [
   {
     stage: "01",
     name: "Budgeting",
-    body: "Turns requests into approved allocations against strategic priorities.",
+    body: "Turns budget requests into approved allocations, tied to your strategic priorities.",
     delivers: [
       "Allocated budgets",
       "General ledger coded lines",
@@ -71,7 +70,7 @@ const CHAIN = [
   {
     stage: "02",
     name: "Project planning and execution",
-    body: "Turns approved budgets into scheduled, resourced, tracked work.",
+    body: "Turns approved budgets into work that is scheduled, staffed and tracked.",
     delivers: [
       "Project plans",
       "Milestones and schedules",
@@ -84,7 +83,7 @@ const CHAIN = [
   {
     stage: "03",
     name: "KPI and performance management",
-    body: "Links delivered work to the indicators it was meant to move.",
+    body: "Connects finished work to the results it was supposed to deliver.",
     delivers: [
       "KPI results with evidence",
       "Targets against actuals",
@@ -98,37 +97,37 @@ const CHAIN = [
 const capabilities = [
   {
     name: "Multi entity governance",
-    body: "Report a group and each entity inside it from the same model, with permissions deciding who sees which entity rather than which file they were emailed. Built for organisations coordinating dozens of bodies rather than one.",
+    body: "Report on the whole group and every entity inside it from one model. Permissions decide who sees what, not whichever file someone happened to email. Built for organisations coordinating dozens of bodies, not just one.",
     detail: "Group and entity",
     icon: "layers" as const,
   },
   {
     name: "Routed, digitised approval",
-    body: "Submission, review and approval run inside the system with role based workflows spanning entities, reviewers and regulators. Nobody chases a signature by email, and every decision is timestamped where it happened.",
+    body: "Submission, review and approval all happen inside the system, with role based workflows across entities, reviewers and regulators. No more chasing signatures by email, and every decision is timestamped where it was made.",
     detail: "Controls without delay",
     icon: "check" as const,
   },
   {
     name: "Maturity assessment",
-    body: "Score the organisation against a defined scale on each dimension that matters, keep the evidence attached to the score, and show movement between cycles rather than a single snapshot.",
+    body: "Score your organisation on every dimension that matters, against a clear scale. The evidence stays attached to the score, and you can see progress from one cycle to the next instead of a single snapshot.",
     detail: "Scored, evidenced, tracked",
     icon: "target" as const,
   },
   {
     name: "Annual operating plans",
-    body: "Hold the plan, the budget behind it and the measures that prove it in one place, so the operating plan stops being a document that goes stale the week after it is signed.",
+    body: "Keep the plan, the budget behind it and the measures that prove it in one place. Your operating plan stops going stale the week after it is signed.",
     detail: "Plan and proof together",
     icon: "plan" as const,
   },
   {
     name: "Live executive reporting",
-    body: "Power BI reports read directly from the tables the budget is entered into. There is no export, no scheduled copy and no separate reporting database, so a figure changed at source is the figure leadership sees.",
+    body: "Power BI reports read straight from the tables where the budget is entered. No exports, no scheduled copies, no separate reporting database. Change a figure at the source and leadership sees that same figure.",
     detail: "No export step",
     icon: "chart" as const,
   },
   {
     name: "Tamper resistant audit trail",
-    body: "Every dollar, task and result carries a visible line back to the decision that started it. Internal controls and external regulatory review read the same record, and an audit that took weeks takes hours.",
+    body: "Every dollar, task and result has a clear line back to the decision that started it. Internal controls and external regulators read the same record, so an audit that used to take weeks now takes hours.",
     detail: "Weeks to hours",
     icon: "record" as const,
   },
@@ -138,19 +137,19 @@ const capabilities = [
 const QUESTIONS = [
   {
     q: "Does it connect everything?",
-    a: "Can budgets, plans, execution and KPIs be seen together, with a traceable line between them?",
+    a: "Can you see budgets, plans, delivery and KPIs together, with a clear line connecting them?",
   },
   {
     q: "Does it make approvals easier?",
-    a: "Can it enforce controls without adding delay? Governance that slows an organisation down gets routed around.",
+    a: "Can it enforce controls without slowing things down? Governance that gets in the way simply gets bypassed.",
   },
   {
     q: "Does it improve performance over time?",
-    a: "Does it support continuous, measurable improvement, or only produce an annual report?",
+    a: "Does it help you improve steadily and measurably, or does it just produce an annual report?",
   },
   {
     q: "Does it help leaders decide faster?",
-    a: "Does it deliver insight that changes a decision, or a dashboard that only confirms what already happened?",
+    a: "Does it give you insight that changes a decision, or a dashboard that only tells you what already happened?",
   },
 ];
 
@@ -158,25 +157,25 @@ const useCases = [
   {
     who: "Government portals",
     problem:
-      "Budget submissions arrive from every department in a different spreadsheet layout, and consolidation is a manual rebuild every cycle.",
+      "Every department sends its budget in a different spreadsheet layout, and someone has to rebuild it all by hand every cycle.",
     outcome:
-      "Departments submit into one structured model. Consolidation happens as they submit, not after.",
+      "Departments submit into one shared model, so consolidation happens as they submit, not afterwards.",
     icon: "portal" as const,
   },
   {
     who: "Not for profit",
     problem:
-      "Restricted funds, grant reporting and the operating budget live in separate places, so acquitting a grant means rebuilding the numbers by hand.",
+      "Restricted funds, grant reporting and the operating budget all live in different places, so acquitting a grant means rebuilding the numbers by hand.",
     outcome:
-      "Fund, grant and operating budget sit in one model, and the acquittal report reads from it directly.",
+      "Funds, grants and the operating budget sit in one model, and the acquittal report pulls straight from it.",
     icon: "handshake" as const,
   },
   {
     who: "Capital programmes",
     problem:
-      "Infrastructure programmes run for years and outlast the leadership that approved them, so the original rationale is lost by the time results arrive.",
+      "Infrastructure programmes run for years and often outlast the leaders who approved them. By the time results arrive, the original reasoning has been lost.",
     outcome:
-      "The approval, the plan and the measures stay attached to the programme, and survive a change of sponsor intact.",
+      "The approval, the plan and the measures stay attached to the programme, and remain intact even when the sponsor changes.",
     icon: "clock" as const,
   },
 ];
@@ -185,32 +184,32 @@ const faqs: Faq[] = [
   {
     question: "We already have an ERP. Why would we need this as well?",
     answer:
-      "An ERP is very good at recording transactions: invoices, ledgers, payments, records. It is poor at linking those transactions to the decisions and outcomes behind them. This platform sits on top of the ERP rather than beside it, and governs the decision while the ERP governs the transaction. Nothing in your core finance system is replaced.",
+      "Your ERP is excellent at recording transactions like invoices, ledgers and payments. It is not built to link those transactions to the decisions and outcomes behind them. This platform sits on top of your ERP. The ERP handles the transaction, and this handles the decision. Nothing in your core finance system gets replaced.",
   },
   {
     question: "What does it actually connect?",
     answer:
-      "Budgeting, project planning and execution, and KPI management. Any one of the three can be bought separately from any number of vendors. What cannot be bought separately is the line running through them, which is what makes the question of whether a given spend achieved anything answerable in seconds rather than weeks.",
+      "Budgeting, project planning and delivery, and KPI management. You could buy any one of these from many vendors. What you cannot buy separately is the link between them, and that link is what lets you see whether a piece of spending worked in seconds, not weeks.",
   },
   {
     question: "How does the AI work, and who approves what?",
     answer:
-      "It advises and it never decides. It drafts budget ranges and targets from history, cross checks entries against source data and reconciles figures, flags anomalies and spend drifting from its stated objective, and answers plain language questions from live governed data. It does not approve, reject or publish anything on its own. Every output is labelled as machine generated, approved by a person before it takes effect, and preserved in the audit trail.",
+      "It advises, and it never decides. It drafts budget ranges and targets from past data, cross checks entries and reconciles figures, flags anomalies and spending that drifts from its goal, and answers plain language questions using live, governed data. It never approves, rejects or publishes anything on its own. Every output is labelled as machine generated, must be approved by a person before it takes effect, and is kept in the audit trail.",
   },
   {
     question: "What does the maturity index measure?",
     answer:
-      "You define the dimensions and the level descriptions that matter to your organisation. Each dimension is scored against that scale, the evidence for the score is attached to it, and the target level is recorded on the same axis. The output is a scored position with a documented gap rather than an opinion in a slide.",
+      "You choose the dimensions and define what each level means for your organisation. Every dimension is scored on that scale, with the evidence attached and the target level shown alongside it. What you get is a clear score with a documented gap, not an opinion on a slide.",
   },
   {
     question: "Can it replace spreadsheet based budgeting?",
     answer:
-      "That is the usual reason organisations adopt it. The parts a spreadsheet cannot do are the parts that hurt: routed approval, version history, permissions per entity, and reporting that cannot drift from its source. Familiar grid entry stays, so the change is in the plumbing rather than in the daily habit.",
+      "That is the most common reason organisations adopt it. Spreadsheets fall short exactly where it hurts most: routed approvals, version history, permissions by entity, and reports that always match their source. You still enter data in a familiar grid, so the daily habit stays the same while everything underneath gets stronger.",
   },
   {
     question: "Which industries is it built for?",
     answer:
-      "Public administration was the proving ground, and the same gap appears anywhere spending, delivery and performance face close scrutiny. Banking and financial services, healthcare systems, insurance, energy and utilities, and higher education all run the pattern of a documented line from budget to outcome.",
+      "It was first proven in public administration, but the same gap shows up anywhere spending, delivery and performance are closely watched. Banking and financial services, healthcare, insurance, energy and utilities, and higher education all need a documented line from budget to outcome.",
   },
 ];
 
@@ -246,6 +245,7 @@ export default function GovernancePage() {
 
       <PageHero
         eyebrow="Governance and Performance"
+        titleClassName="!max-w-none !text-[clamp(1.875rem,9vw,2.5rem)] sm:!text-page-title lg:!text-[clamp(2.75rem,4.2vw,3.75rem)]"
         trail={[
           { name: "Home", path: "/" },
           { name: "Governance and Performance", path: PATH },
@@ -253,17 +253,17 @@ export default function GovernancePage() {
         title={
           <>
             <span>
-              <span>Close the gap between</span>
+              <span>Close the gap</span>
             </span>
             <span>
-              <span>the budget and</span>
+              <span>between the budget</span>
             </span>
             <span>
-              <span>the result.</span>
+              <span>and the result.</span>
             </span>
           </>
         }
-        lead="You approved the strategy and signed the budget. Somewhere after that, where money turns into work and work is supposed to turn into results, the trail goes cold. This platform holds budgeting, delivery and KPI management in one governed system, so the question a leader most wants answered is answerable from live data."
+        lead="You approved the strategy. You signed off the budget. Then, somewhere between money becoming work and work becoming results, the trail goes cold. This platform keeps budgeting, delivery and KPIs in one governed system, so the question leaders care about most can be answered from live data."
         primaryCta={{ label: "See it on your own budget cycle", key: "contact" }}
         secondaryCta={{ label: "Read the white paper", key: "resources" }}
         meta={{
@@ -271,14 +271,13 @@ export default function GovernancePage() {
           items: ["Power BI", "Power Apps", "Dataverse", "Power Automate"],
         }}
         figure={
-          <div
-            data-fig=""
-            data-reveal=""
-            suppressHydrationWarning
-            className="overflow-hidden rounded-xl shadow-[var(--shadow-lift)] ring-1 ring-o-100"
-          >
-            <MarkGovernance />
-          </div>
+          <img
+            src="/GPP.svg"
+            width={452}
+            height={458}
+            alt="Governance and Performance product illustration"
+            className="mx-auto block h-auto w-full max-w-[28rem] object-contain"
+          />
         }
       />
 
@@ -289,7 +288,7 @@ export default function GovernancePage() {
       <ProofStrip
         tone="peach"
         eyebrow="What the gap costs"
-        title="Every one of these is the same failure showing up on the profit and loss"
+        title="Different numbers, same problem, and it always lands on the bottom line"
         stats={[
           {
             figure: "67 to 90%",
@@ -319,7 +318,7 @@ export default function GovernancePage() {
               <SectionHead
                 eyebrow="What it holds"
                 title="Money, work and results finally share one record"
-                lead="Three stages, each a complete capability. Any one of them can be bought separately from any number of vendors. The line running through them cannot."
+                lead="Three stages, each one complete on its own. You can buy any of them from plenty of vendors. What you cannot buy anywhere else is the thread that connects all three."
               />
             </Reveal>
 
@@ -382,8 +381,8 @@ export default function GovernancePage() {
                         Governs the decision
                       </p>
                       <p className="mt-2 text-[0.9375rem] leading-relaxed text-body">
-                        Budget, plan, delivery, KPI. The layer most
-                        organisations have nothing at all in.
+                        Budget, plan, delivery and KPI. The layer most
+                        organisations have nothing in at all.
                       </p>
                     </div>
                     <div className="relative rounded-lg border border-dashed border-rule-strong bg-white/52 p-6">
@@ -398,19 +397,19 @@ export default function GovernancePage() {
                         Governs the transaction
                       </p>
                       <p className="mt-2 text-[0.9375rem] leading-relaxed text-body">
-                        Invoices, ledgers, payments, records. Untouched, and
-                        still the system of record for all of it.
+                        Invoices, ledgers, payments and records. Left untouched,
+                        and still your system of record for all of it.
                       </p>
                     </div>
                   </div>
                 }
               >
                 <p>
-                  Enterprise resource planning systems excel at recording
-                  transactions and struggle to link those transactions to
-                  strategic outcomes. That missing layer is where accountability
-                  disappears, and it is the only place this platform operates.
-                  There is no need to replace a core system to install it.
+                  ERP systems are great at recording transactions. They are
+                  much weaker at connecting those transactions to strategic
+                  outcomes. That missing layer is where accountability gets
+                  lost, and it is exactly where this platform works. You do not
+                  need to replace any core system to use it.
                 </p>
               </ProductInsightPanel>
             </Reveal>
@@ -427,8 +426,8 @@ export default function GovernancePage() {
             <Reveal>
               <SectionHead
                 eyebrow="How a budget moves"
-                title="The cycle, including the part everyone forgets"
-                lead="Most budgeting tools draw a straight line from plan to report. The time is actually lost in the loop back, when something is sent for revision and the trail of who changed what goes missing."
+                title="The budget cycle, including the part everyone forgets"
+                lead="Most budgeting tools draw a straight line from plan to report. But the real time is lost in the loop back, when something is sent for revision and nobody can say who changed what."
               />
             </Reveal>
             <Reveal delay={140} className="mt-12">
@@ -459,7 +458,7 @@ export default function GovernancePage() {
                 <SectionHead
                   eyebrow="Artificial intelligence"
                   title="It advises. It never decides."
-                  lead="AI runs across the platform under one absolute rule. It drafts, checks, flags and explains. It does not approve, reject or publish anything on its own."
+                  lead="AI works across the whole platform under one strict rule. It can draft, check, flag and explain. It never approves, rejects or publishes anything by itself."
                 />
                 <div className="mt-8 flex flex-wrap items-center gap-3">
                   {["AI drafts and flags", "A person approves", "Logged in the audit trail"].map(
@@ -480,19 +479,19 @@ export default function GovernancePage() {
                   {[
                     {
                       t: "Draft and assist",
-                      b: "Suggesting budget ranges and targets from history, and preparing first pass analysis.",
+                      b: "Suggests budget ranges and targets based on past data, and prepares a first round of analysis.",
                     },
                     {
                       t: "Check and validate",
-                      b: "Cross checking entries against source data, reconciling figures and catching mismatches before approval.",
+                      b: "Cross checks entries against source data, reconciles figures and catches mismatches before anything is approved.",
                     },
                     {
                       t: "Flag risk",
-                      b: "Watching for anomalies, duplicate entries and spend drifting off its stated objective.",
+                      b: "Watches for anomalies, duplicate entries and spending that drifts away from its stated goal.",
                     },
                     {
                       t: "Ask in plain language",
-                      b: "Letting executives query the platform and get answers from live, governed data.",
+                      b: "Lets executives ask questions in everyday language and get answers from live, governed data.",
                     },
                   ].map((item) => (
                     <div key={item.t}>
@@ -506,10 +505,10 @@ export default function GovernancePage() {
                   ))}
                 </dl>
                 <p className="mt-7 border-t border-rule pt-6 text-[0.875rem] leading-relaxed text-muted">
-                  Human oversight sits at the centre of the European Union AI
-                  Act, the principles published by the Organisation for Economic
-                  Cooperation and Development, and the UNESCO recommendation on
-                  AI ethics. Every output here is built to satisfy all three.
+                  Human oversight is central to the European Union AI Act, the
+                  AI principles of the Organisation for Economic Cooperation
+                  and Development, and the UNESCO recommendation on AI ethics.
+                  Everything here is built to meet all three.
                 </p>
               </Reveal>
             </div>
@@ -526,7 +525,7 @@ export default function GovernancePage() {
                 <SectionHead
                   eyebrow="Maturity index"
                   title="A score with the evidence still attached"
-                  lead="Most maturity assessments end as a slide. This one is a record: each dimension scored against a defined level, the evidence stored with the score, and the target the board agreed sitting on the same axis so the gap is visible rather than described."
+                  lead="Most maturity assessments end up as a slide. This one is a living record. Each dimension is scored against a defined level, the evidence sits with the score, and the target the board agreed is shown on the same scale. The gap is right there to see, not just described."
                 />
               </Reveal>
               <Reveal delay={140}>
@@ -557,7 +556,7 @@ export default function GovernancePage() {
               <SectionHead
                 eyebrow="Before you buy anything"
                 title="Four questions to ask any vendor, including us"
-                lead="If a platform cannot answer all four, it is a reporting tool with a governance label on it."
+                lead="If a platform cannot answer all four, it is just a reporting tool with a governance label stuck on it."
               />
             </Reveal>
             <ol className="mt-12 flex flex-col gap-4">
@@ -581,11 +580,11 @@ export default function GovernancePage() {
             </ol>
             <Reveal delay={340} className="mt-8">
               <p className="text-[0.9375rem] text-muted">
-                The same four questions are worked through in full in the{" "}
+                We cover all four questions in depth in our{" "}
                 <TextLink href={href("resources")}>
                   governance white paper
                 </TextLink>
-                , which is open and needs no form.
+                , which is free to read with no form to fill in.
               </p>
             </Reveal>
           </div>
@@ -605,24 +604,24 @@ export default function GovernancePage() {
           {
             key: "government",
             blurb:
-              "The sector this product was designed against, and where the audit argument lands hardest.",
+              "The sector this product was designed for, and where the audit case is strongest.",
           },
           {
             key: "services",
             blurb:
-              "The delivery practice that implements this and the rest of your Microsoft estate.",
+              "The delivery team that implements this, and the rest of your Microsoft setup.",
           },
           {
             key: "caseStudies",
             blurb:
-              "What the governance work produced in practice, named and dated.",
+              "Real results from our governance work, with names and dates.",
           },
         ]}
       />
 
       <ClosingCta
         title="Ask us the question your current reporting cannot answer."
-        lead="Pick one programme, one budget line, one decision from last year. If we cannot show you how the line from that decision to its result would be visible in seconds, the platform is not for you and we will say so."
+        lead="Pick one programme, one budget line or one decision from last year. If we cannot show you how to trace that decision to its result in seconds, the platform is not for you, and we will tell you so."
         primary={{ label: "See it on your own budget cycle", key: "contact" }}
         secondary={{ label: "Read the white paper", key: "resources" }}
       />

@@ -47,54 +47,63 @@ const AREAS: {
   body: string;
   detail: string;
   icon: IconName;
+  brandIconSrc: string;
 }[] = [
   {
     name: "Power Pages",
     body: "External facing portals with authentication, role based access and direct Dataverse binding. The hard part is almost never the pages, it is the security model deciding who may see which record.",
     detail: "Public facing, governed",
     icon: "portal",
+    brandIconSrc: "/icons/power-platform/PowerPages.svg",
   },
   {
     name: "Model driven apps",
     body: "Data first internal applications with business process flows and complex security models, for the cases where the shape of the data should drive the shape of the screen.",
     detail: "Data first",
     icon: "database",
+    brandIconSrc: "/icons/power-platform/ModelDrivenApps.png",
   },
   {
     name: "Canvas apps",
     body: "Task specific, mobile first applications with a tailored interface, for the field work and single purpose jobs a model driven app makes unnecessarily heavy.",
     detail: "Task specific",
     icon: "remote",
+    brandIconSrc: "/icons/power-platform/ModelDrivenApps.png",
   },
   {
     name: "Code apps",
     body: "Pro code applications running on Power Platform for the cases where low code hits its ceiling, keeping the data, identity and governance rather than starting a separate stack.",
     detail: "Past the ceiling",
     icon: "api",
+    brandIconSrc: "/icons/power-platform/ModelDrivenApps.png",
   },
   {
     name: "Power Automate",
     body: "Approval chains, integrations, scheduled processing and document generation. Most of the value is in the approval design rather than the connectors.",
     detail: "Approvals and integration",
     icon: "rules",
+    brandIconSrc: "/icons/power-platform/PowerAutomate.svg",
   },
   {
     name: "Dataverse",
     body: "Data modelling, security roles, business rules and solution architecture. This is the layer that decides whether the estate is still maintainable in three years.",
     detail: "The layer that decides",
     icon: "layers",
+    brandIconSrc: "/icons/power-platform/Dataverse.svg",
   },
   {
     name: "Power BI",
     body: "Executive dashboards, embedded analytics and dataset modelling, reading from the tables the work is recorded in rather than from a copy that has to be kept in step.",
     detail: "No second copy",
     icon: "chart",
+    brandIconSrc: "/icons/power-platform/PowerBI.svg",
   },
   {
     name: "Application lifecycle and governance",
     body: "Solution management, environment strategy and deployment pipelines, so a change reaches production the same way every time and an estate stays maintainable as it grows.",
     detail: "Repeatable releases",
     icon: "check",
+    brandIconSrc: "/icons/power-platform/PowerPlatform.svg",
   },
 ];
 
@@ -169,6 +178,8 @@ export default function PowerPlatformPage() {
 
       <PageHero
         eyebrow="Services, Power Platform"
+        titleClassName="!max-w-none"
+        wideTextColumn
         trail={[
           { name: "Home", path: "/" },
           { name: "Services", path: href("services") },
@@ -180,10 +191,10 @@ export default function PowerPlatformPage() {
               <span>We know where this</span>
             </span>
             <span>
-              <span>platform stops, because</span>
+              <span>platform stops,</span>
             </span>
             <span>
-              <span>we ship on it.</span>
+              <span>because we ship on it.</span>
             </span>
           </>
         }
@@ -208,7 +219,7 @@ export default function PowerPlatformPage() {
                 eyebrow="Why that matters"
                 title="Our own software is the reference implementation."
                 icon="layers"
-                titleClassName="text-d3"
+                titleClassName="text-d3 sm:max-w-[28ch]"
                 side={
                   <div className="rounded-lg border border-o-100 bg-gradient-to-br from-white to-o-50 p-5 shadow-[var(--shadow-soft)]">
                     <div className="space-y-3">
@@ -245,6 +256,7 @@ export default function PowerPlatformPage() {
       <Capabilities
         eyebrow="Coverage"
         title="Eight areas, and one of them decides the other seven"
+        titleClassName="sm:max-w-[32ch]"
         lead="Dataverse architecture is the layer that determines whether the estate is still maintainable in three years, which is why it is not last on this list by accident."
         items={AREAS}
         variant="grid"
@@ -261,6 +273,7 @@ export default function PowerPlatformPage() {
               <SectionHead
                 eyebrow="Estate remediation"
                 title="Three things we find in almost every estate that grew on its own"
+                titleClassName="sm:max-w-[34ch]"
                 lead="Power Platform is easy to start with, which is its great strength and the source of nearly all of its trouble. None of this is a criticism of the teams involved."
               />
             </Reveal>

@@ -6,7 +6,6 @@ import {
   Container,
   Eyebrow,
   SectionHead,
-  TextLink,
 } from "@/components/ui/primitives";
 import { Icon, IconChip } from "@/components/ui/icons";
 import {
@@ -14,10 +13,7 @@ import {
   InsightPanel,
   PageHero,
   ProofStrip,
-  RelatedPages,
 } from "@/components/page/blocks";
-import { PartnerLogos } from "@/components/page/logo-wall";
-import { FigCompanyHero } from "@/components/figures/hero-visuals";
 import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { SITE_URL, site } from "@/content/site";
@@ -29,7 +25,7 @@ const PATH = "/company/";
 export const metadata: Metadata = pageMetadata({
   title: "About Datanox, Our Story and Team",
   description:
-    "Founded in 2024 on twenty years of Microsoft business application delivery. Fifty people, thirty five in delivery, working across four regions.",
+    "Founded in 2024 on twenty years of Microsoft business application delivery. Learn about our vision, leadership team and delivery practice.",
   path: PATH,
 });
 
@@ -146,31 +142,29 @@ export default function CompanyPage() {
 
       <PageHero
         eyebrow="Our story"
+        titleClassName="!max-w-none"
+        wideTextColumn
         trail={[
           { name: "Home", path: "/" },
           { name: "About", path: PATH },
         ]}
-        title={
-          <>
-            <span>
-              <span>We did not start</span>
-            </span>
-            <span>
-              <span>with a product. We</span>
-            </span>
-            <span>
-              <span>started with a vision.</span>
-            </span>
-          </>
-        }
-        lead="Across governments and large enterprises we kept building the same kind of system: forms, approvals, eligibility rules, thousands of applications. New clients, new industries, one recurring problem. Founded in 2024, carrying twenty years of experience in business applications, and now fifty people with thirty five of them in delivery."
+        title="We did not start with a product. We started with a vision."
+        lead="Across governments and large enterprises we kept building the same kind of system: forms, approvals, eligibility rules, thousands of applications. New clients, new industries, one recurring problem. Founded in 2024, carrying twenty years of experience in business applications."
         primaryCta={{ label: "Talk to the team", key: "contact" }}
         secondaryCta={{ label: "What the practice delivers", key: "services" }}
         meta={{
           label: "Working across",
           items: ["Australia", "United Arab Emirates", "Saudi Arabia", "United States"],
         }}
-        figure={<FigCompanyHero />}
+        figure={
+          <img
+            src="/our_story.svg"
+            width={154}
+            height={154}
+            alt="Datanox our story illustration"
+            className="mx-auto block h-auto w-[87.5%] max-w-[24.5rem] object-contain"
+          />
+        }
       />
 
       {/* ---------------------------------------------------------------
@@ -529,31 +523,6 @@ export default function CompanyPage() {
         </Container>
       </Band>
 
-      {/* ---------------------------------------------------------------
-          The partners, named here as well as on their own page.
-          --------------------------------------------------------------- */}
-      <Band tone="warm" block="partnerband">
-        <Container wide>
-          <div className="py-band">
-            <Reveal>
-              <SectionHead
-                eyebrow="Who we work with"
-                title="Four partner companies, in four markets"
-                lead="One engineering practice, with local presence wherever the buyer is. Each partner holds the commercial relationship in its own region."
-              />
-            </Reveal>
-            <div className="mt-12">
-              <PartnerLogos compact />
-            </div>
-            <Reveal delay={400} className="mt-8">
-              <TextLink href={href("partners")}>
-                How the partner model actually works
-              </TextLink>
-            </Reveal>
-          </div>
-        </Container>
-      </Band>
-
       {/* CSR */}
       <ProofStrip
         tone="peach"
@@ -602,27 +571,6 @@ export default function CompanyPage() {
           </div>
         </Container>
       </Band>
-
-      <RelatedPages
-        title="More about the work"
-        items={[
-          {
-            key: "services",
-            blurb:
-              "What the delivery practice actually builds, across four areas.",
-          },
-          {
-            key: "clients",
-            blurb:
-              "Who the practice has delivered for, and the partners it delivers with.",
-          },
-          {
-            key: "staffAug",
-            blurb:
-              "How these people are placed inside client teams, and on what terms.",
-          },
-        ]}
-      />
 
       <ClosingCta
         title="Tell us the problem you keep solving one off."

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
 import { FigFormToRecord } from "@/components/figures/form-to-record";
-import { MarkIntelliForm } from "@/components/figures/product-marks";
 import { Reveal } from "@/components/ui/reveal";
 import {
   Band,
@@ -207,6 +206,7 @@ export default function IntelliFormPage() {
 
       <PageHero
         eyebrow="Intelli Form"
+        titleClassName="!max-w-none"
         trail={[
           { name: "Home", path: "/" },
           { name: "Intelli Form", path: PATH },
@@ -232,14 +232,13 @@ export default function IntelliFormPage() {
           items: ["Transcript requests", "Certifications", "Applications", "Registrations"],
         }}
         figure={
-          <div
-            data-fig=""
-            data-reveal=""
-            suppressHydrationWarning
-            className="overflow-hidden rounded-xl shadow-[var(--shadow-lift)] ring-1 ring-o-100"
-          >
-            <MarkIntelliForm />
-          </div>
+          <img
+            src="/Intelli_form.svg"
+            width={450}
+            height={354}
+            alt="Intelli Form product illustration"
+            className="mx-auto block h-auto w-full max-w-[28rem] object-contain"
+          />
         }
       />
 

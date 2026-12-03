@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Route } from "next";
-import { Logo } from "@/components/brand/logo";
 import { footerColumns, routes, href } from "@/lib/routes";
 import { site } from "@/content/site";
 
@@ -17,7 +16,13 @@ export function Footer() {
       <div className="mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-10">
         <div className="grid gap-12 py-16 lg:grid-cols-[1.4fr_2.6fr] lg:gap-16 lg:py-20">
           <div className="flex flex-col gap-6">
-            <Logo className="h-[1.15rem] w-auto text-white" />
+            <img
+              src="/logos/datanox-footer.svg"
+              alt="Datanox"
+              width={2000}
+              height={388}
+              className="self-start h-[1.15rem] w-auto"
+            />
             <p className="measure-tight text-[0.9375rem] leading-relaxed text-o-100/65">
               {site.shortDefinition}
             </p>

@@ -47,42 +47,56 @@ const MODULES: {
   body: string;
   detail: string;
   icon: IconName;
+  brandIconSrc?: string;
+  brandIconClassName?: string;
 }[] = [
   {
     name: "Sales",
     body: "Pipeline, forecasting, quoting and territory management. Most engagements start in configuration and end somewhere in custom business logic, because a real sales process rarely matches the out of the box one for long.",
     detail: "Pipeline to quote",
     icon: "chart",
+    brandIconSrc: "/icons/dynamics-365-sales.webp",
+    brandIconClassName: "bg-[#e7f5fe] ring-[#cee8fa]",
   },
   {
     name: "Customer Service",
     body: "Case management, service level agreements, entitlements, knowledge and omnichannel routing. The work that matters is usually the routing rules and the entitlement model rather than the case form.",
     detail: "Case to resolution",
     icon: "route",
+    brandIconSrc: "/icons/dynamics-365-customer-service.png",
+    brandIconClassName: "bg-[#f3ebfc] ring-[#e5d5f5]",
   },
   {
     name: "Customer Insights, Data",
     body: "Unified customer profiles built from the systems the data actually sits in, with ingestion, matching and enrichment. A single view is a data engineering job before it is a licensing decision.",
     detail: "One profile, many sources",
     icon: "database",
+    brandIconSrc: "/icons/dynamics-365-customer-insights-data.png",
+    brandIconClassName: "bg-[#e7f5fe] ring-[#cee8fa]",
   },
   {
     name: "Customer Insights, Journeys",
     body: "Real time and outbound journeys, segmentation, triggers and event based orchestration, so a customer action in the system of record can start a journey rather than wait for the next campaign.",
     detail: "Triggered, not scheduled",
     icon: "send",
+    brandIconSrc: "/icons/dynamics-365-customer-insights-data.png",
+    brandIconClassName: "bg-[#e7f5fe] ring-[#cee8fa]",
   },
   {
     name: "Contact Center",
     body: "Voice and digital channel deployment integrated with the service desk rather than bolted beside it, so an agent sees the same record whichever channel the customer used.",
     detail: "One record, every channel",
     icon: "remote",
+    brandIconSrc: "/icons/dynamics-365-contact-center.png",
+    brandIconClassName: "bg-[#e7f5fe] ring-[#cee8fa]",
   },
   {
     name: "Project Operations",
     body: "Resource management and scheduling inside the same system that originated the deal, so delivery teams are staffed and tracked against the opportunity that created the work.",
     detail: "Deal to delivery",
     icon: "plan",
+    brandIconSrc: "/icons/dynamics-365-project-operations.png",
+    brandIconClassName: "bg-[#fff0e5] ring-[#f9dcc5]",
   },
   {
     name: "Customisation and extension",
@@ -177,6 +191,8 @@ export default function DynamicsPage() {
 
       <PageHero
         eyebrow="Services, Dynamics 365"
+        titleClassName="!max-w-none"
+        wideTextColumn
         trail={[
           { name: "Home", path: "/" },
           { name: "Services", path: href("services") },
@@ -210,6 +226,7 @@ export default function DynamicsPage() {
       <Capabilities
         eyebrow="Coverage"
         title="Where the work concentrates inside the suite"
+        titleClassName="sm:max-w-[32ch]"
         lead="Eight areas, and the boundary between the first six and the seventh is the one that decides whether a project stalls."
         items={MODULES}
         variant="ledger"
@@ -310,6 +327,7 @@ export default function DynamicsPage() {
       <FaqSection
         eyebrow="Answers"
         title="What comes up before a Dynamics 365 engagement starts"
+        titleClassName="sm:max-w-[32ch]"
         items={faqs}
         tone="warm"
       />

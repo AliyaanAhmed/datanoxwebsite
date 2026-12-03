@@ -237,11 +237,11 @@ function StaffPracticeFigure() {
       </svg>
 
       <div className="relative flex items-start justify-between gap-4">
-        <div>
+        <div className="min-w-0 flex-1">
           <p className="font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-o-700">
             Borrowed practice
           </p>
-          <h2 className="mt-3 max-w-[14rem] font-display text-[1.75rem] font-semibold leading-tight text-ink sm:text-[2rem]">
+          <h2 className="mt-3 font-display text-[1.75rem] font-semibold leading-tight text-ink sm:text-[2rem]">
             One person in your team. A full practice behind them.
           </h2>
         </div>
@@ -511,6 +511,7 @@ export default function StaffAugmentationPage() {
               <SectionHead
                 eyebrow="Process"
                 title="From requirement to productive resource, inside three weeks"
+                titleClassName="!max-w-[36ch] max-sm:!text-[clamp(1.125rem,5.8vw,1.5rem)]"
               />
             </Reveal>
 

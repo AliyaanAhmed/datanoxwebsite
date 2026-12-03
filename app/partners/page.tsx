@@ -17,7 +17,6 @@ import {
   RelatedPages,
   type Faq,
 } from "@/components/page/blocks";
-import { FigPartnersHero } from "@/components/figures/hero-visuals";
 import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { SITE_URL, site } from "@/content/site";
@@ -127,23 +126,13 @@ export default function PartnersPage() {
 
       <PageHero
         eyebrow="Partners"
+        titleClassName="!max-w-none"
+        wideTextColumn
         trail={[
           { name: "Home", path: "/" },
           { name: "Partners", path: PATH },
         ]}
-        title={
-          <>
-            <span>
-              <span>Developed by one</span>
-            </span>
-            <span>
-              <span>practice. Supported</span>
-            </span>
-            <span>
-              <span>in four markets.</span>
-            </span>
-          </>
-        }
+        title="Developed by one practice. Supported in four markets."
         lead="The engineering is done in one place, to one set of standards, by people who work on the same projects every day. Four partner companies give that practice local presence, market knowledge and somebody the buyer can reach in their own time zone."
         primaryCta={{ label: "Talk to us in your region", key: "contact" }}
         secondaryCta={{ label: "See what the practice delivers", key: "services" }}
@@ -153,7 +142,15 @@ export default function PartnersPage() {
             region.replace(/^the /, ""),
           ),
         }}
-        figure={<FigPartnersHero />}
+        figure={
+          <img
+            src="/partners.svg"
+            width={391}
+            height={391}
+            alt="Datanox delivery partners illustration"
+            className="mx-auto block h-auto w-full max-w-[28rem] object-contain"
+          />
+        }
       />
 
       {/* ---------------------------------------------------------------

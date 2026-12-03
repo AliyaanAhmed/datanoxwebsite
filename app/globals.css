@@ -46,15 +46,18 @@
   --color-rule-strong: #e3d5c4;
 
   /* --- Type families --------------------------------------------------- */
-  --font-display: var(--font-jakarta), "Plus Jakarta Sans", system-ui,
-    sans-serif;
+  --font-display: var(--font-inter-tight), "Inter Tight", system-ui, sans-serif;
   --font-sans: var(--font-inter-tight), "Inter Tight", system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+  --font-mono: var(--font-inter-tight), "Inter Tight", system-ui, sans-serif;
 
   /* --- Fluid type scale ------------------------------------------------ */
   --text-d1: 4.75rem;
   --text-d1--line-height: 1.08;
   --text-d1--letter-spacing: 0;
+
+  --text-page-title: 3.75rem;
+  --text-page-title--line-height: 1.08;
+  --text-page-title--letter-spacing: 0;
 
   --text-d2: 3.125rem;
   --text-d2--line-height: 1.1;
@@ -107,6 +110,7 @@
 @media (max-width: 1023px) {
   :root {
     --text-d1: 3.75rem;
+    --text-page-title: 3.375rem;
     --text-d2: 2.625rem;
     --text-d3: 1.875rem;
     --text-d4: 1.3125rem;
@@ -118,6 +122,7 @@
 @media (max-width: 639px) {
   :root {
     --text-d1: 2.875rem;
+    --text-page-title: 2.5rem;
     --text-d2: 2.125rem;
     --text-d3: 1.625rem;
     --text-d4: 1.1875rem;
@@ -156,13 +161,10 @@
   h2,
   h3,
   h4,
+  h5,
+  h6,
   .font-display {
     font-family: var(--font-display);
-    /* Jakarta has no width or optical size axis, only weight. 680 gives the
-       same optical presence Bricolage had at 620, because Jakarta's strokes
-       are lighter at a matched numeric weight. Tested at 600, 640 and 680
-       against the homepage h1: 680 reads as extra bold at 76px, 600 goes
-       thin, 650 holds at both display and card heading sizes. */
     font-weight: 650;
     color: var(--color-ink);
     text-wrap: balance;
@@ -347,26 +349,24 @@
     isolation: isolate;
   }
 
-  [data-hero-interactive]::before {
+  [data-block="hero"] .hero-illustration::before {
     content: "";
     position: absolute;
-    inset: -3rem -4rem -2rem -2rem;
-    z-index: -1;
+    inset: -12%;
+    z-index: 0;
     pointer-events: none;
     border-radius: 999px;
-    background:
-      radial-gradient(
-        circle at var(--mx) var(--my),
-        rgba(245, 107, 31, 0.14),
-        transparent 38%
-      );
+    background: radial-gradient(
+      circle at var(--mx) var(--my),
+      rgba(245, 107, 31, 0.18),
+      transparent 46%
+    );
     opacity: 0;
-    transition:
-      opacity 420ms var(--ease-out-quart);
+    transition: opacity 420ms var(--ease-out-quart);
   }
 
-  [data-hero-interactive]:hover::before,
-  [data-hero-interactive]:focus-within::before {
+  [data-home-hero-grid]:hover .hero-illustration::before,
+  [data-home-hero-grid]:focus-within .hero-illustration::before {
     opacity: 1;
   }
 
@@ -378,7 +378,13 @@
     position: relative;
   }
 
+  .home-hero-title > span:nth-child(-n + 2) {
+    /* The orange lines need room for descenders in "Apps" and "Agents". */
+    padding-bottom: 0.16em;
+  }
+
   .home-hero-title > span > span {
+    line-height: 1.08;
     opacity: 0;
     transform: translate3d(0, 0.7em, 0) scale(0.985);
     filter: blur(10px);
@@ -419,6 +425,7 @@
   }
 
   .home-hero-title [data-home-gradient] {
+    line-height: 1.18;
     background-size: 180% 180%;
     animation: home-title-sheen 7s ease-in-out infinite alternate;
   }
@@ -700,10 +707,7 @@
     transform: scaleX(1);
   }
 
-  /* --- The decorative glow behind a hero -------------------------------
-     A very slow drift, far below the threshold at which motion is
-     distracting, so a static page still has something alive in it. */
-
+  /* The contact page still uses a drifting decorative orb. */
   [data-orb] {
     animation: orb-drift 26s ease-in-out infinite alternate;
     will-change: transform;
@@ -898,7 +902,7 @@
   .article blockquote {
     border-left: 2px solid var(--color-o-400);
     padding: 0.15em 0 0.15em 1.5rem;
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
     font-size: 1.1875rem;
     line-height: 1.55;
     color: var(--color-ink);

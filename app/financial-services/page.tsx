@@ -10,7 +10,6 @@ import {
   TextLink,
 } from "@/components/ui/primitives";
 import { IconChip, type IconName } from "@/components/ui/icons";
-import { FigFinancialHero } from "@/components/figures/hero-visuals";
 import { Segments, type Segment } from "@/components/page/segments";
 import {
   ClosingCta,
@@ -80,6 +79,7 @@ const segments: Segment[] = [
   },
   {
     tag: "Lending and asset finance",
+    layout: "feature-grid",
     title: "Origination from enquiry to settlement",
     intro:
       "Personal lending, automotive and equipment finance, and the broker and dealer channels that feed them. The recurring problem is not the credit decision, it is everything queued around it while somebody chases a missing document.",
@@ -132,6 +132,7 @@ const segments: Segment[] = [
   },
   {
     tag: "Advisory and professional firms",
+    layout: "feature-grid",
     title: "Practice management for firms that bill their time",
     intro:
       "Accounting, tax and advisory firms carry a client relationship, a compliance calendar and a delivery obligation at the same time, usually across three unconnected tools and one very important spreadsheet.",
@@ -261,7 +262,15 @@ export default function FinancialServicesPage() {
           label: "Working across",
           items: ["Banking", "Lending", "Insurance", "Advisory"],
         }}
-        figure={<FigFinancialHero />}
+        figure={
+          <img
+            src="/insurance.svg"
+            width={473}
+            height={473}
+            alt="Insurance and financial services illustration"
+            className="mx-auto block h-auto w-full max-w-[28rem] object-contain"
+          />
+        }
       />
 
       {/* ---------------------------------------------------------------
@@ -275,6 +284,7 @@ export default function FinancialServicesPage() {
               <InsightPanel
                 eyebrow="Where this is proven, and where it sells"
                 title="Built against Gulf regulation. Not limited by it."
+                titleClassName="text-d2 !max-w-none"
                 icon="globe"
                 side={
                   <div className="rounded-lg border border-o-100 bg-gradient-to-br from-white to-o-50 p-5 shadow-[var(--shadow-soft)]">
@@ -282,7 +292,7 @@ export default function FinancialServicesPage() {
                     Named in this sector
                   </p>
                   <div className="mt-6">
-                    <ClientGrid items={FS_CLIENTS} maxColumns={3} />
+                    <ClientGrid items={FS_CLIENTS} maxColumns={2} />
                   </div>
                   <p className="mt-6 border-t border-rule pt-5 text-[0.875rem] leading-relaxed text-muted">
                     A bank, an Islamic insurer, an automotive finance business, a
@@ -355,11 +365,11 @@ export default function FinancialServicesPage() {
             </div>
 
             <Reveal delay={420} className="mt-9">
-              <p className="measure flex items-start gap-2.5 text-[0.9375rem] leading-relaxed text-muted">
-                <ArrowRight className="mt-1 shrink-0 text-o-400" />
+              <p className="text-[0.9375rem] leading-relaxed text-muted">
+                <ArrowRight className="mr-2 inline-block align-[-0.2em] text-o-400" />
                 The full position on machine generated output, including what it
                 is allowed to do and what it never does, is on the{" "}
-                <TextLink href={href("servicesAi")}>
+                <TextLink href={href("servicesAi")} className="whitespace-nowrap">
                   AI and Copilot page
                 </TextLink>
                 .

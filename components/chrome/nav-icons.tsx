@@ -222,37 +222,57 @@ export function IconBrokerOs({ className }: IconProps) {
   );
 }
 
-/** The Dynamics 365 side: a customer record with a relationship line. */
+/** Owner-provided Dynamics 365 logo for the navigation dropdown. */
 export function IconD365({ className }: IconProps) {
   return (
-    <Shell className={className}>
-      <rect x="2.5" y="3.5" width="15" height="13" rx="2.6" stroke="currentColor" strokeWidth="1.5" />
-      <circle cx="7.2" cy="8.4" r="1.9" fill="currentColor" />
-      <path d="M4.4 13.4c0-1.5 1.3-2.5 2.8-2.5s2.8 1 2.8 2.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-      <path d="M12.4 8.2h3.1M12.4 11h3.1" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-    </Shell>
+    <span
+      className={`h-9 w-9 shrink-0 rounded-md bg-[#eeebfc] p-2 ring-1 ring-[#ddd6f7] transition-colors group-hover:bg-[#e4def9] ${className ?? ""}`}
+      aria-hidden="true"
+    >
+      <img
+        src="/icons/dynamics-365.webp"
+        width={780}
+        height={780}
+        alt=""
+        className="h-full w-full object-contain"
+      />
+    </span>
   );
 }
 
-/** Power Platform: four tiles on one base. */
+/** Owner-provided Power Platform logo for the navigation dropdown. */
 export function IconPlatform({ className }: IconProps) {
   return (
-    <Shell className={className}>
-      <rect x="2.6" y="2.6" width="6.2" height="6.2" rx="1.6" fill="currentColor" opacity="0.45" />
-      <rect x="11.2" y="2.6" width="6.2" height="6.2" rx="1.6" fill="currentColor" opacity="0.7" />
-      <rect x="2.6" y="11.2" width="6.2" height="6.2" rx="1.6" fill="currentColor" opacity="0.7" />
-      <rect x="11.2" y="11.2" width="6.2" height="6.2" rx="1.6" fill="currentColor" />
-    </Shell>
+    <span
+      className={`h-9 w-9 shrink-0 rounded-md bg-[#e6f5f2] p-2 ring-1 ring-[#cce9e3] transition-colors group-hover:bg-[#d8eee9] ${className ?? ""}`}
+      aria-hidden="true"
+    >
+      <img
+        src="/icons/power-platform-nav.svg"
+        width={18}
+        height={18}
+        alt=""
+        className="h-full w-full object-contain"
+      />
+    </span>
   );
 }
 
-/** AI: a spark inside a bounded process, never outside it. */
+/** Owner-provided Copilot logo for the navigation dropdown. */
 export function IconAi({ className }: IconProps) {
   return (
-    <Shell className={className}>
-      <rect x="2.6" y="2.6" width="14.8" height="14.8" rx="3.4" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 2.6" />
-      <path d="M10 5.6l1.35 2.9 2.9 1.35-2.9 1.35L10 14.1l-1.35-2.9-2.9-1.35 2.9-1.35Z" fill="currentColor" />
-    </Shell>
+    <span
+      className={`h-9 w-9 shrink-0 rounded-md bg-[#e7f5fe] p-2 ring-1 ring-[#cee8fa] transition-colors group-hover:bg-[#d9effd] ${className ?? ""}`}
+      aria-hidden="true"
+    >
+      <img
+        src="/icons/copilot.png"
+        width={1024}
+        height={960}
+        alt=""
+        className="h-full w-full object-contain"
+      />
+    </span>
   );
 }
 
