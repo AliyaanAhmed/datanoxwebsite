@@ -104,7 +104,7 @@ export function PaperLibrary({ papers }: { papers: Paper[] }) {
               type="button"
               onClick={() => setOpen(null)}
               aria-label="Close"
-              className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full text-muted transition-colors hover:bg-o-50 hover:text-ink"
+              className="absolute right-4 top-4 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-muted transition-colors hover:bg-o-50 hover:text-ink"
             >
               <svg
                 viewBox="0 0 16 16"
