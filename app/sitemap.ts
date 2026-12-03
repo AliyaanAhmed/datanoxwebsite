@@ -12,13 +12,10 @@ import { getAllPosts } from "@/lib/posts";
  * Utility pages are excluded here and marked noindex in their metadata.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-
   const pages = Object.values(routes)
     .filter((route) => !route.utility)
     .map((route) => ({
       url: `${SITE_URL}${route.path}`,
-      lastModified,
       changeFrequency: route.changeFrequency ?? ("monthly" as const),
       priority: route.priority ?? 0.5,
     }));

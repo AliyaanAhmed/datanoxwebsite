@@ -3,6 +3,9 @@ import { SITE_URL, site } from "@/content/site";
 
 export const OG_IMAGE_DEFAULT = "/og/default.png";
 
+/** Static exports need a separate build setting for staging and production. */
+export const SITE_INDEXABLE = process.env.SITE_INDEXABLE === "true";
+
 /**
  * Resolves a route to its own Open Graph card.
  *
@@ -89,7 +92,9 @@ export function pageMetadata({
     title,
     description,
     alternates: { canonical: url },
-    robots: noindex
+    robots: !SITE_INDEXABLE
+      ? { index: false, follow: false }
+      : noindex
       ? { index: false, follow: true }
       : {
           index: true,

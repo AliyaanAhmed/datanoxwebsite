@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 const PATH = "/privacy/";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Privacy Notice",
+  title: "Privacy Notice and Data Handling",
   description:
     "What Datanox collects when you contact us, what it is used for, and what it is not used for. Written to be read rather than to cover us.",
   path: PATH,

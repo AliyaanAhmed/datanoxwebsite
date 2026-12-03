@@ -6,11 +6,12 @@ Moving datanox.io from WordPress to this static build. Written to be followed in
 
 ## Before anything
 
-**Confirm these facts.** Each one is currently absent from the site because it was never verified, and each one has a single place to change.
+**Keep unconfirmed facts unpublished.** Confirmed company facts live in `content/site.ts`; only confirmed values are rendered into copy, structured data and `llms.txt`.
 
 | Fact | Where it goes | Status |
 |---|---|---|
-| Founding year | `content/site.ts` → `unconfirmed.foundingDate` | Not confirmed, rendered nowhere |
+| Founding year | `content/site.ts` → `foundingYear` | Confirmed 19 August 2026; published in schema and `llms.txt` |
+| Team size and delivery team | `content/site.ts` → `team` | Confirmed 19 August 2026; 50 people and 35 in delivery are published in copy and `llms.txt`; schema reports 50 employees |
 | Headquarters | `content/site.ts` → `unconfirmed.headquarters` | Not confirmed, rendered nowhere |
 | Additional office | `content/site.ts` → `unconfirmed.additionalOffice` | Not confirmed, rendered nowhere |
 | Company LinkedIn | `content/site.ts` → `unconfirmed.companyLinkedIn` | Not confirmed, absent from `sameAs` |
@@ -22,6 +23,8 @@ Moving datanox.io from WordPress to this static build. Written to be followed in
 Moving a value out of `unconfirmed` and into the main object publishes it to the Organization schema, `llms.txt`, the footer and the relevant page copy in one commit.
 
 **Point the forms somewhere.** Both the enquiry form and the white paper gate post to a Power Automate flow. Build the flow, then put its URL in `NEXT_PUBLIC_LEAD_ENDPOINT`. The full setup, including the Response action headers the forms depend on, is in `LEAD-CAPTURE.md`.
+
+**Set indexing for the build target.** Static export fixes robots metadata at build time. Staging builds default to noindex and `Disallow: /`. Set `SITE_INDEXABLE=true` only for the production build; leave it unset or set it to `false` for every preview or staging build.
 
 Until that is done the site still builds and deploys. Both forms simply tell a visitor the submission failed, which is the correct behaviour and better than a confirmation that is not true.
 
@@ -44,14 +47,16 @@ Output lands in `out/`. That directory is the whole site.
 
 ## 2. Redirects, the part that protects your rankings
 
-27 permanent redirects are generated from `content/redirects.ts` into four formats. Use the one your host wants.
+27 permanent redirects are generated from `content/redirects.ts` for each supported host. Use the files your host wants.
 
 | Host | File | Location |
 |---|---|---|
-| Netlify, Cloudflare Pages | `_redirects` | `out/_redirects` |
+| Netlify, Cloudflare Pages | `_redirects` and `_headers` | `out/_redirects` and `out/_headers` |
 | Vercel | `vercel.json` | repo root |
 | Apache, which datanox.io runs today | `.htaccess` | `out/.htaccess`, and `.htaccess.example` at the root |
 | Human readable | `REDIRECTS.md` | repo root |
+
+The Apache config enables gzip for text responses, revalidates HTML, and gives hashed Next.js assets a one year cache. Netlify and Cloudflare Pages receive equivalent cache rules in `_headers`. Vercel compresses text responses automatically and receives the same cache policy in `vercel.json`.
 
 **The four that matter most**, because each one currently points the wrong way:
 

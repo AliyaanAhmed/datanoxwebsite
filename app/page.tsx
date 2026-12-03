@@ -27,7 +27,7 @@ import { breadcrumbs, graph } from "@/lib/schema";
 export const metadata: Metadata = pageMetadata({
   title: "Datanox | Dynamics 365 and Power Platform Experts",
   description:
-    "We build Dynamics 365 and Power Platform systems, sell five products of our own, and place senior consultants inside your team. Working across Australia, the Gulf and the United States.",
+    "Dynamics 365 and Power Platform systems, five independent products, and senior consultants for Australia, the Gulf and the United States.",
   path: "/",
 });
 
@@ -165,37 +165,6 @@ const industries = [
   },
 ];
 
-const testimonials = [
-  {
-    quote:
-      "Datanox helped us automate our workflows and reduce manual processing time by 40 percent. Their solution is reliable, scalable and easy to use.",
-    name: "Ahmed Khan",
-    role: "Operations Manager",
-    org: "Community Work Australia",
-  },
-  {
-    quote:
-      "Their team understood our needs perfectly and delivered a solution that improved efficiency across our entire organisation.",
-    name: "Sarah Mitchell",
-    role: "Head of Digital Transformation",
-    org: "CHF Australia",
-  },
-  {
-    quote:
-      "We saw a significant improvement in productivity and accuracy after implementing the Datanox solution.",
-    name: "Michael Brown",
-    role: "IT Director",
-    org: "FYP Hub",
-  },
-  {
-    quote:
-      "Datanox transformed a complex manual process into a smooth, automated workflow. Our team now spends far less time on repetitive administrative tasks.",
-    name: "Daniel Wilson",
-    role: "Business Operations Lead",
-    org: null,
-  },
-];
-
 /* ==========================================================================
    Page
    ========================================================================== */
@@ -218,7 +187,7 @@ export default function HomePage() {
           <div data-home-hero-grid="" className="grid items-start gap-12 pb-16 pt-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-10 lg:pb-24 lg:pt-16">
             <div data-hero-interactive="" className="min-w-0">
               <Reveal>
-                <Eyebrow>Microsoft Ecosystem</Eyebrow>
+                <Eyebrow>Dynamics 365 and Power Platform</Eyebrow>
               </Reveal>
 
               <Reveal
@@ -226,7 +195,7 @@ export default function HomePage() {
                 mask
                 delay={90}
                 className="home-hero-title mt-7 w-full max-w-none text-d1"
-                aria-label="Enterprise Apps & Agents for Microsoft Ecosystem"
+                aria-label="Enterprise Apps & Agents for the Microsoft Ecosystem"
               >
                 <span className="pt-[0px] pb-[0px] mt-[6px]">
                   <span
@@ -242,16 +211,17 @@ export default function HomePage() {
                     style={{ width: "auto", whiteSpace: "normal" }}
                     className="text-[clamp(2.25rem,4.45vw,4rem)]"
                   >
-                    for Microsoft Ecosystem
+                    for the Microsoft Ecosystem
                   </span>
                 </span>
               </Reveal>
 
               <Reveal delay={340} className="home-hero-lead mt-7">
                 <Lead>
-                  Datanox designs, builds and runs Enterprise Apps and Agents
-                  for governments, universities, insurers and not for profit
-                  organisations to make smarter and informed decisions.
+                  Datanox designs, builds and runs enterprise apps and agents
+                  on Dynamics 365 and Power Platform for governments,
+                  universities, insurers and not for profit organisations,
+                  helping teams make smarter, better informed decisions.
                 </Lead>
               </Reveal>
 
@@ -529,48 +499,15 @@ export default function HomePage() {
           <div className="py-band">
             <Reveal>
               <SectionHead
-                eyebrow="In their words"
+                eyebrow="Case studies"
                 align="center"
                 title="What the work produced"
-                lead="Real people, real organisations, and the results they measured."
+                lead="Client work and measured outcomes published with permission."
                 className="mx-auto max-w-[40rem]"
               />
             </Reveal>
 
-            <ul className="mt-14 grid gap-6 sm:grid-cols-2">
-              {testimonials.map((item, index) => (
-                <Reveal as="li" key={item.name} delay={index * 80}>
-                  <Card className="flex h-full flex-col">
-                    <svg
-                      viewBox="0 0 32 24"
-                      aria-hidden="true"
-                      className="h-5 w-7 fill-o-300"
-                    >
-                      <path d="M13 24V13.5C13 6 8.5 1 0 0v5c4.5 1 7 4 7 8.5H0V24h13Zm19 0V13.5C32 6 27.5 1 19 0v5c4.5 1 7 4 7 8.5h-7V24h13Z" />
-                    </svg>
-                    <blockquote className="mt-5 w-full max-w-none font-display text-[1.0625rem] leading-relaxed text-ink [text-wrap:wrap] lg:text-[1.125rem]">
-                      {item.quote}
-                    </blockquote>
-                    <div className="mt-auto flex items-center gap-3 border-t border-rule pt-6 mt-7">
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-o-400 to-o-600 font-display text-[0.9375rem] font-semibold text-white">
-                        {item.name.charAt(0)}
-                      </span>
-                      <span>
-                        <span className="block text-[0.9375rem] font-medium text-ink">
-                          {item.name}
-                        </span>
-                        <span className="block text-[0.8125rem] text-muted">
-                          {item.role}
-                          {item.org ? `, ${item.org}` : ""}
-                        </span>
-                      </span>
-                    </div>
-                  </Card>
-                </Reveal>
-              ))}
-            </ul>
-
-            <Reveal delay={200} className="mt-6">
+            <Reveal delay={140} className="mt-10">
               <Link
                 data-interactive-card=""
                 href={href("caseStudies") as Route}

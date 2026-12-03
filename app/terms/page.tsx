@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 const PATH = "/terms/";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Terms of Use",
+  title: "Website Terms of Use and Conditions",
   description:
     "The terms covering use of the Datanox website. Terms for the products themselves are set out in the agreement that accompanies them.",
   path: PATH,

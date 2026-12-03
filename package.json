@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/generate-llms.mjs && next build && node scripts/generate-redirects.mjs && node scripts/guards.mjs",
+    "build": "node scripts/generate-llms.mjs && next build && node scripts/generate-llms-full.mjs && node scripts/generate-redirects.mjs && node scripts/guards.mjs",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",

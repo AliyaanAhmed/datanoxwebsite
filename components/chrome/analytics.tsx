@@ -17,6 +17,11 @@ import { GA_TAG_ID } from "@/content/site";
 
 const events = `
 (function(){
+  // Queue events before the deferred analytics loader runs, so a quick form
+  // submission is still recorded even on a fast connection.
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
+
   var send = function(name, params){
     if (typeof window.gtag !== 'function') return;
     window.gtag('event', name, params || {});
@@ -55,23 +60,22 @@ const events = `
 
   document.addEventListener('input', function(e){
     if (formStarted) return;
-    var el = e.target.closest ? e.target.closest('form[method="post"]') : null;
+    var el = e.target.closest ? e.target.closest('[data-lead-form]') : null;
     if (!el) return;
     formStarted = true;
     send('form_start', { page_path: location.pathname });
   }, { passive: true, capture: true });
 
-  document.addEventListener('submit', function(e){
-    var form = e.target;
-    if (!form || !form.matches || !form.matches('form[method="post"]')) return;
-    var get = function(n){ var f = form.elements.namedItem(n); return f ? f.value : ''; };
+  document.addEventListener('datanox:lead-success', function(e){
+    var detail = e.detail || {};
     send('form_submit_demo', {
-      product: get('product'),
-      sector: get('sector'),
-      role: get('role'),
+      kind: detail.kind || '',
+      product: detail.product || '',
+      sector: detail.sector || '',
+      role: detail.role || '',
       page_path: location.pathname
     });
-  }, { capture: true });
+  });
 
   // How far a long page is actually read
   var marks = { 50: false, 90: false };

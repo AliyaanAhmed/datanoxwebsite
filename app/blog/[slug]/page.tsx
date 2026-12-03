@@ -70,6 +70,7 @@ export default async function PostPage({
               datePublished: post.date,
               dateModified: post.updated,
               image: ogImageFor(path),
+              author: post.author,
             }),
             breadcrumbs([
               { name: "Home", path: "/" },
@@ -143,6 +144,11 @@ export default async function PostPage({
               <span className="font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-muted">
                 {post.wordCount.toLocaleString("en-GB")} words
               </span>
+              {post.author ? (
+                <span className="font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-muted">
+                  By {post.author}
+                </span>
+              ) : null}
             </Reveal>
           </div>
         </Container>

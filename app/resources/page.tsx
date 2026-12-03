@@ -16,7 +16,7 @@ import { breadcrumbs, graph } from "@/lib/schema";
 const PATH = "/resources/";
 
 export const metadata: Metadata = pageMetadata({
-  title: "White Papers",
+  title: "White Papers on Microsoft Business Applications",
   description:
     "Five product white papers covering Governance and Performance, Intelli Form, Intelli Assessment, InsureOS and BrokerOS, written for a technical buyer.",
   path: PATH,

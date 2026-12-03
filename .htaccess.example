@@ -7,10 +7,17 @@
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Cache-Control "public, max-age=0, must-revalidate" "expr=%{CONTENT_TYPE} == 'text/html'"
+  Header append Vary Accept-Encoding
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/xml image/svg+xml
 </IfModule>
 
 <IfModule mod_expires.c>
   ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
   ExpiresByType image/png "access plus 1 year"
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType text/css "access plus 1 year"
@@ -25,7 +32,7 @@
   RewriteRule ^insurance/?$ /insurance-brokers-management-system/ [R=301,L]
   RewriteRule ^home/?$ / [R=301,L]
   RewriteRule ^category/blog/?$ /blog/ [R=301,L]
-  RewriteRule ^highlights/?$ /blog/ [R=301,L]
+  RewriteRule ^highlights/?$ /case-studies/ [R=301,L]
   RewriteRule ^rs_elements/blogs-tab/?$ /blog/ [R=301,L]
   RewriteRule ^rs_elements/all-bogs-tab/?$ /blog/ [R=301,L]
   RewriteRule ^rs_elements/blogs-tab-highlights-page/?$ /blog/ [R=301,L]

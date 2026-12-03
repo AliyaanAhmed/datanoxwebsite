@@ -145,7 +145,7 @@ export function FigThreeWays({ className = "" }: { className?: string }) {
         </title>
         <desc id={`${ID}-d`}>
           Three columns sit side by side. The first is products, labelled
-          "We accelerate you", five pieces of software developed separately.
+          &quot;We accelerate you&quot;, five pieces of software developed separately.
           The second is platform services, Dynamics 365 and
           Power Platform projects designed and delivered by Datanox. The third
           is people, Datanox consultants placed inside a client team. All three

@@ -4,14 +4,13 @@ description: "The Microsoft ecosystem delivers real value when Dynamics 365, Pow
 seoTitle: "How Dynamics 365, Power Platform and AI Fit Together"
 date: "2026-04-06"
 updated: "2026-04-06"
+author: "Sheeza Khalid"
 ctaTitle: "Where is your architecture currently disagreeing with itself?"
 ctaLead: "Most Microsoft estates have one answer that arrived by decision and three that arrived by accident. Working out which is which is a short exercise and it changes what you build next."
 category: "Blog"
 ---
 
 ## How Dynamics 365, Power Platform, and AI Fit Together
-
-Author Name: Sheeza Khalid
 
 The Microsoft ecosystem is powerful and often misunderstood.
 

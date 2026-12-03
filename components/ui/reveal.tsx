@@ -53,7 +53,7 @@ export function Reveal({
       data-from={from === "up" ? undefined : from}
       suppressHydrationWarning
       className={`${mask ? "reveal-mask" : ""} ${className}`.trim()}
-      style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}
+      style={{ "--reveal-delay": `${Math.min(delay, 240)}ms` } as CSSProperties}
     >
       {children}
     </Tag>

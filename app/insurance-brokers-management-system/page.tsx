@@ -404,7 +404,7 @@ export default function InsurancePage() {
             <Reveal delay={120} className="mt-10">
               <p className="font-mono text-[0.8125rem] tracking-[0.02em] text-o-700">The platform</p>
               <p className="mt-3 max-w-[48rem] font-display text-[1.25rem] leading-snug text-ink">
-                Every manual handoff is slower, more error prone and harder to audit, and every broker request an insurer can't answer is business that goes somewhere else.
+                Every manual handoff is slower, more error prone and harder to audit, and every broker request an insurer cannot answer is business that goes somewhere else.
               </p>
             </Reveal>
           </div>

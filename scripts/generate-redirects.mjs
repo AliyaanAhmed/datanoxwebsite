@@ -46,6 +46,20 @@ writeFileSync(
   [stamp, ...redirects.map((r) => `${r.from}  ${r.to}  301!`), ""].join("\n"),
 );
 
+/* ---- Netlify and Cloudflare Pages response headers ------------------ */
+writeFileSync(
+  join(OUT, "_headers"),
+  [
+    stamp,
+    "/*",
+    "  Cache-Control: public, max-age=0, must-revalidate",
+    "",
+    "/_next/static/*",
+    "  Cache-Control: public, max-age=31536000, immutable",
+    "",
+  ].join("\n"),
+);
+
 /* ---- Vercel --------------------------------------------------------- */
 writeFileSync(
   join(ROOT, "vercel.json"),
@@ -63,6 +77,7 @@ writeFileSync(
         {
           source: "/(.*)",
           headers: [
+            { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
             { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
             { key: "X-Content-Type-Options", value: "nosniff" },
             { key: "X-Frame-Options", value: "SAMEORIGIN" },
@@ -92,10 +107,17 @@ const htaccess = [
   '  Header always set X-Frame-Options "SAMEORIGIN"',
   '  Header always set Referrer-Policy "strict-origin-when-cross-origin"',
   '  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"',
+  '  Header always set Cache-Control "public, max-age=0, must-revalidate" "expr=%{CONTENT_TYPE} == \'text/html\'"',
+  '  Header append Vary Accept-Encoding',
+  "</IfModule>",
+  "",
+  "<IfModule mod_deflate.c>",
+  "  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/xml image/svg+xml",
   "</IfModule>",
   "",
   "<IfModule mod_expires.c>",
   "  ExpiresActive On",
+  '  ExpiresByType text/html "access plus 0 seconds"',
   '  ExpiresByType image/png "access plus 1 year"',
   '  ExpiresByType font/woff2 "access plus 1 year"',
   '  ExpiresByType text/css "access plus 1 year"',

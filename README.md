@@ -60,12 +60,15 @@ Stop the server with `Ctrl` and `C`.
 npm run build
 ```
 
-This runs four things in order:
+This generates the site and then checks it:
 
 1. `generate-llms.mjs`, which writes `public/llms.txt` from `content/site.ts` and `lib/routes.ts`
 2. `next build`, which exports every route as static HTML into `out/`
-3. `generate-redirects.mjs`, which writes the redirect config in four formats
-4. `guards.mjs`, which fails the build if any of five checks fail
+3. `generate-llms-full.mjs`, which extracts readable text from the prerendered key pages
+4. `generate-redirects.mjs`, which writes redirect and cache configuration for each supported host
+5. `guards.mjs`, which fails the build if any check fails
+
+Static export decides whether pages may be indexed when the build runs. Staging builds default to `noindex, nofollow` and a robots disallow rule. Set `SITE_INDEXABLE=true` only when building the production site.
 
 **The build fails on a guard failure.** That is deliberate. The five guards are: no dash characters in visitor facing copy, no `href="#"`, exactly one `h1` per route, no image without alt text, and every internal link resolving to a real route.
 

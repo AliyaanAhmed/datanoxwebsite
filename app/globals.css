@@ -212,27 +212,25 @@
 @layer utilities {
   [data-reveal] {
     opacity: 0;
-    transform: translateY(18px);
-    filter: blur(10px);
+    transform: translateY(12px);
     transition:
-      opacity 700ms var(--ease-out-expo),
-      transform 700ms var(--ease-out-expo),
-      filter 700ms var(--ease-out-expo);
+      opacity 420ms var(--ease-out-expo),
+      transform 420ms var(--ease-out-expo);
     transition-delay: var(--reveal-delay, 0ms);
   }
 
   /* Direction variants. The transition is declared once above, so these only
      change the starting transform. */
   [data-reveal][data-from="left"] {
-    transform: translateX(-24px);
+    transform: translateX(-14px);
   }
 
   [data-reveal][data-from="right"] {
-    transform: translateX(24px);
+    transform: translateX(14px);
   }
 
   [data-reveal][data-from="scale"] {
-    transform: translateY(10px) scale(0.955);
+    transform: translateY(8px) scale(0.975);
   }
 
   [data-reveal][data-from="fade"] {
@@ -386,12 +384,10 @@
   .home-hero-title > span > span {
     line-height: 1.08;
     opacity: 0;
-    transform: translate3d(0, 0.7em, 0) scale(0.985);
-    filter: blur(10px);
+    transform: translate3d(0, 0.42em, 0) scale(0.99);
     transition:
-      transform 420ms var(--ease-out-quart),
-      text-shadow 420ms var(--ease-out-quart),
-      filter 420ms var(--ease-out-quart);
+      transform 320ms var(--ease-out-quart),
+      text-shadow 320ms var(--ease-out-quart);
   }
 
   @media (min-width: 640px) {
@@ -427,7 +423,7 @@
   .home-hero-title [data-home-gradient] {
     line-height: 1.18;
     background-size: 180% 180%;
-    animation: home-title-sheen 7s ease-in-out infinite alternate;
+    animation: home-title-sheen 7s ease-in-out 1 both;
   }
 
   .home-hero-lead {
@@ -501,16 +497,10 @@
   @keyframes home-title-rise {
     from {
       opacity: 0;
-      filter: blur(10px);
-      transform: translate3d(0, 0.7em, 0) scale(0.985);
-    }
-    62% {
-      opacity: 1;
-      filter: blur(0);
+      transform: translate3d(0, 0.42em, 0) scale(0.99);
     }
     to {
       opacity: 1;
-      filter: none;
       transform: none;
     }
   }
@@ -518,12 +508,10 @@
   @keyframes home-lead-compose {
     from {
       opacity: 0;
-      filter: blur(8px);
-      transform: translateY(14px);
+      transform: translateY(10px);
     }
     to {
       opacity: 1;
-      filter: none;
       transform: none;
     }
   }

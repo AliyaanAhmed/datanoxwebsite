@@ -159,7 +159,7 @@ export function PaperGate({
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-5">
+      <form data-lead-form="" onSubmit={onSubmit} className="flex flex-col gap-5">
       <div>
         <p className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-o-700">
           Before you download

@@ -141,7 +141,7 @@ export function Header() {
     <header
       className={`sticky z-50 mx-auto w-full transition-[top,max-width,border-radius,background-color,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
         scrolled
-          ? "top-3 max-w-[calc(100%-1.5rem)] rounded-[1.25rem] border border-rule bg-canvas/70 shadow-[0_18px_50px_-22px_rgba(80,45,18,0.35)] backdrop-blur-2xl backdrop-saturate-150 sm:max-w-[calc(100%-2.5rem)] lg:max-w-[88rem]"
+          ? "top-3 max-w-[calc(100%-1.5rem)] rounded-[1.25rem] border border-rule bg-canvas/95 shadow-[0_18px_50px_-22px_rgba(80,45,18,0.35)] sm:max-w-[calc(100%-2.5rem)] lg:max-w-[88rem]"
           : "top-0 max-w-full rounded-none border-b border-transparent bg-canvas"
       }`}
     >

@@ -12,7 +12,7 @@ import { breadcrumbs, graph } from "@/lib/schema";
 const PATH = "/case-studies/";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Case Studies",
+  title: "Case Studies and Client Results",
   description:
     "Named organisations, the problem they brought, and what changed. Community Work Australia and Melanoma Patients Australia, published with permission.",
   path: PATH,

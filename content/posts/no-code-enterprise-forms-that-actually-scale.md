@@ -3,14 +3,13 @@ title: "No Code Enterprise Forms That Actually Scale"
 description: "No code enterprise forms can speed digitization, but scale depends on governance, workflow, and data control across the Microsoft ecosystem."
 date: "2026-08-19"
 updated: "2026-08-19"
+author: "Muhammad Asimuddin"
 ctaTitle: "How many forms are live in your organisation right now?"
 ctaLead: "Almost nobody knows, and the number is always higher than the guess. That inventory is usually the first hour of work and it changes the shape of everything after it."
 category: "Blog"
 ---
 
 ## No Code Enterprise Forms That Actually Scale
-
-Author Name: Muhammad Asimuddin
 
 A form that works for one team is easy. A form that supports approvals, policy rules, auditability, reporting, and cross department visibility is where the real enterprise challenge begins. That is why no code enterprise forms have become a strategic conversation, not just a productivity upgrade.
 

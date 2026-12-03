@@ -34,6 +34,8 @@ export type Post = {
   date: string;
   updated: string;
   category: PostCategory;
+  /** Populated only when the source article names an author. */
+  author?: string;
   /**
    * The closing call to action, written per post.
    *
@@ -102,7 +104,9 @@ export function getAllPosts(): Post[] {
       return `<h${level} id="${id}">${text}</h${level}>\n`;
     };
 
-    const html = marked.parse(content, {
+    const author = data.author ? String(data.author).trim() : undefined;
+    const body = content.replace(/^Author Name:\s*[^\r\n]*\r?\n/m, "");
+    const html = marked.parse(body, {
       renderer,
       async: false,
       gfm: true,
@@ -118,6 +122,7 @@ export function getAllPosts(): Post[] {
       date: String(data.date ?? ""),
       updated: String(data.updated ?? data.date ?? ""),
       category: (data.category ?? "Blog") as PostCategory,
+      author,
       ctaTitle: data.ctaTitle ? String(data.ctaTitle) : undefined,
       ctaLead: data.ctaLead ? String(data.ctaLead) : undefined,
       html,

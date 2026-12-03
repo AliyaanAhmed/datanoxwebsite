@@ -3,14 +3,13 @@ title: "Choosing an Enterprise Planning App for Microsoft"
 description: "How to choose an enterprise planning app for Microsoft, with practical guidance on governance, budgeting, workflows, reporting, and adoption."
 date: "2026-04-07"
 updated: "2026-04-07"
+author: "Muhammad Asimuddin"
 ctaTitle: "Bring the planning cycle you are dreading."
 ctaLead: "The one that starts with a template being emailed around and ends with somebody reconciling twelve versions. That cycle is the requirement document, and it is more useful than one."
 category: "Blog"
 ---
 
 ## Choosing an Enterprise Planning App for Microsoft
-
-Author Name: Muhammad Asimuddin
 
 A planning process usually looks fine in a slide deck. Then budget owners start emailing versions, departments use different assumptions, approvals stall, and leadership gets a report that is already out of date. That is why the search for an enterprise planning app Microsoft organizations can trust is less about adding another tool and more about fixing how planning actually works.
 

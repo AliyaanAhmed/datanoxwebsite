@@ -3,14 +3,13 @@ title: "What Maturity Index Tracking Software Should Do"
 description: "See what maturity index tracking software should deliver across scoring, workflow, reporting, and governance for better enterprise decisions."
 date: "2026-04-09"
 updated: "2026-04-09"
+author: "Muhammad Basit Hussain"
 ctaTitle: "What did your last maturity assessment actually change?"
 ctaLead: "If the honest answer is a slide, the assessment was the product rather than the process. What it should have produced is a list of things somebody is now accountable for."
 category: "Blog"
 ---
 
 ## What Maturity Index Tracking Software Should Do
-
-Author Name: Muhammad Basit Hussain
 
 A maturity model usually starts as a sensible framework on paper, then turns into a reporting problem the moment multiple teams, assessors, and review cycles get involved. Spreadsheets multiply. Scoring logic drifts. Evidence lives in email, shared drives, and slide decks. By the time leadership asks for an enterprise view, confidence in the numbers is already under pressure. That is exactly where maturity index tracking software earns its place.
 

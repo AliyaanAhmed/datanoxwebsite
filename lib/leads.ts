@@ -95,6 +95,18 @@ export async function submitLead(payload: LeadPayload): Promise<SubmitResult> {
       body: JSON.stringify({ ...pageContext(), ...payload }),
     });
     if (!response.ok) return { ok: false, reason: "rejected" };
+    if (typeof window !== "undefined") {
+      document.dispatchEvent(
+        new CustomEvent("datanox:lead-success", {
+          detail: {
+            kind: payload.kind,
+            product: payload.product ?? "",
+            sector: payload.sector ?? "",
+            role: payload.role ?? "",
+          },
+        }),
+      );
+    }
     return { ok: true };
   } catch {
     // A CORS failure and a dropped connection are indistinguishable here.

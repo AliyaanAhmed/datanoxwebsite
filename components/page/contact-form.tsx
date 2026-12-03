@@ -123,7 +123,7 @@ export function ContactForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-5" noValidate={false}>
+    <form data-lead-form="" onSubmit={onSubmit} className="flex flex-col gap-5" noValidate={false}>
       <input type="hidden" name="intent" value={intent} />
 
       <Honeypot />

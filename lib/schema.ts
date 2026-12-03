@@ -77,7 +77,10 @@ export function organization(): Json {
       "@type": "QuantitativeValue",
       value: site.team.total,
     },
-    areaServed: site.regions.map((name) => ({ "@type": "Place", name })),
+    areaServed: site.regions.map((name) => ({
+      "@type": "Place",
+      name: name.replace(/^the /i, ""),
+    })),
     address: address.length ? address : null,
     sameAs: sameAs.length ? sameAs : null,
     contactPoint: {
@@ -188,9 +191,9 @@ export function blogPosting(input: {
     datePublished: input.datePublished,
     dateModified: input.dateModified,
     image: `${SITE_URL}${input.image}`,
-    author: input.author
-      ? { "@type": "Person", name: input.author }
-      : { "@id": ORG_ID },
+    ...(input.author
+      ? { author: { "@type": "Person", name: input.author } }
+      : {}),
     publisher: { "@id": ORG_ID },
     isPartOf: { "@id": SITE_ID },
     inLanguage: "en",

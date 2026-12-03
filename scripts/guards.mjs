@@ -135,6 +135,22 @@ for (const file of sources) {
 }
 
 /* ---------------------------------------------------------------------- */
+/* 2b. Internal content uses relative links                                */
+/* ---------------------------------------------------------------------- */
+
+console.log("Guard 2b: no hardcoded canonical URLs in post content");
+const postFiles = walk("content/posts", (f) => f.endsWith(".md"));
+for (const file of postFiles) {
+  readFileSync(file, "utf8")
+    .split("\n")
+    .forEach((line, index) => {
+      if (/https:\/\/datanox\.io\//i.test(line)) {
+        fail(`${file}:${index + 1} hardcoded canonical link; use a relative path`);
+      }
+    });
+}
+
+/* ---------------------------------------------------------------------- */
 /* 3 and 4. One h1 per route, and every image carries alt text             */
 /* ---------------------------------------------------------------------- */
 

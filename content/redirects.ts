@@ -57,9 +57,9 @@ export const redirects: Redirect[] = [
   },
   {
     from: "/highlights/",
-    to: "/blog/",
+    to: "/case-studies/",
     reason:
-      "In the live sitemap but linked from nowhere. Consolidated into the single hub.",
+      "The legacy highlights index is best represented by the current case studies collection.",
   },
   {
     from: "/rs_elements/blogs-tab/",

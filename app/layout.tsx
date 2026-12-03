@@ -35,6 +35,7 @@ export const metadata: Metadata = {
   creator: site.name,
   publisher: site.name,
   formatDetection: { telephone: false, address: false, email: false },
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({

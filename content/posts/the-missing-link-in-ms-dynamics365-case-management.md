@@ -4,14 +4,13 @@ description: "Dynamics 365 case management is a great tool but it does not nativ
 seoTitle: "Structured Decisions in Dynamics 365 Case Management"
 date: "2026-04-08"
 updated: "2026-04-08"
+author: "Muhammad Asimuddin"
 ctaTitle: "Which decision in your case process is somebody making from memory?"
 ctaLead: "There is usually one step where a person applies a rule they know rather than a rule the system holds. That step is where consistency goes, and it is the one worth structuring first."
 category: "Blog"
 ---
 
 ## The Missing Link in Microsoft Dynamics 365 Case Management
-
-Author Name: Muhammad Asimuddin
 
 From the last 14 years, I have worked across different industries on Microsoft Dynamics 365 CRM and later on the Power Platform. One thing I clearly remember, especially from banking, not for profit and similar environments, is how heavily organizations rely on case management.
 
@@ -39,7 +38,7 @@ This is where the shift is happening. It is no longer just about managing cases.
 
 At Datanox, we saw this gap early. That is why we built Intelli Assessment on Power Platform. It extends Dynamics 365 from just case management into a decision platform. You can define criteria, apply scoring, capture evaluations, and generate outcomes, all inside Dataverse.
 
-You can explore it here https://datanox.io/intelli assessment/
+You can explore it on the [Intelli Assessment page](/intelli-assessment/).
 
 The idea is simple. Do not just capture cases. Process them where your data already lives.
 

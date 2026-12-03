@@ -9,7 +9,7 @@ Generated from `content/redirects.ts`. 27 permanent redirects.
 | `/insurance/` | `/insurance-brokers-management-system/` |
 | `/home/` | `/` |
 | `/category/blog/` | `/blog/` |
-| `/highlights/` | `/blog/` |
+| `/highlights/` | `/case-studies/` |
 | `/rs_elements/blogs-tab/` | `/blog/` |
 | `/rs_elements/all-bogs-tab/` | `/blog/` |
 | `/rs_elements/blogs-tab-highlights-page/` | `/blog/` |
