@@ -4,14 +4,12 @@ const nextConfig: NextConfig = {
   // The route/build status badge is useful in development but obscures the
   // page while clicking between routes during local review.
   devIndicators: false,
-  // Static export. Every route is emitted as fully rendered HTML so that
-  // titles, meta, headings, copy and JSON-LD are present in the raw document
-  // for every crawler, including the AI crawlers that do not execute JS.
-  output: "export",
+  // Keep the Next.js runtime enabled so the lead Route Handler can accept
+  // POST requests on Vercel. Pages remain prerendered where they can be.
   trailingSlash: true,
   images: {
-    // next/image optimisation does not run in a static export. Assets are
-    // optimised at build time instead and served through <picture>.
+    // The site serves its prepared image assets directly rather than routing
+    // them through the Next.js image optimizer.
     unoptimized: true,
   },
   typedRoutes: true,

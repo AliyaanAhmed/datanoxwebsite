@@ -1,6 +1,6 @@
 # Cutover runbook
 
-Moving datanox.io from WordPress to this static build. Written to be followed in order. The risky part is not the deploy, it is the redirects, so that section comes first and is checked twice.
+Deploying datanox.io from the Vercel Next.js application. Pages are prerendered where possible; the lead API runs as a Vercel Function.
 
 ---
 
@@ -22,11 +22,11 @@ Moving datanox.io from WordPress to this static build. Written to be followed in
 
 Moving a value out of `unconfirmed` and into the main object publishes it to the Organization schema, `llms.txt`, the footer and the relevant page copy in one commit.
 
-**Point the forms somewhere.** Both the enquiry form and the white paper gate post to a Power Automate flow. Build the flow, then put its URL in `NEXT_PUBLIC_LEAD_ENDPOINT`. The full setup, including the Response action headers the forms depend on, is in `LEAD-CAPTURE.md`.
+**Connect private Blob storage before enabling form submissions.** The forms post to `/api/leads/`, which saves one JSON object per submission. Connect a Private Blob store to this Vercel project. Do not use a Public Blob store for contact details. Setup notes are in `LEAD-CAPTURE.md`.
 
-**Set indexing for the build target.** Static export fixes robots metadata at build time. Staging builds default to noindex and `Disallow: /`. Set `SITE_INDEXABLE=true` only for the production build; leave it unset or set it to `false` for every preview or staging build.
+**Set indexing for the build target.** Production builds should have `SITE_INDEXABLE=true`; leave it unset or set it to `false` for every preview or staging deployment.
 
-Until that is done the site still builds and deploys. Both forms simply tell a visitor the submission failed, which is the correct behaviour and better than a confirmation that is not true.
+Until private storage is connected, form submissions return an error rather than showing a false confirmation.
 
 ---
 
@@ -41,7 +41,7 @@ npm run verify      # writes VERIFICATION.md
 
 `npm run build` fails if any guard fails. The guards are not advisory.
 
-Output lands in `out/`. That directory is the whole site.
+Vercel builds the Next.js runtime into `.next/`; do not set the Vercel Output Directory to `out/`.
 
 ---
 
@@ -118,7 +118,7 @@ Worth doing at the same time: in GA4, enable the AI Assistants channel group, an
 
 ## 7. After cutover
 
-Run `npm run verify` against the deployed site by pointing `OUT` at a fresh crawl, or simply re-run it on `out/` before each deploy. `VERIFICATION.md` is regenerated each time and is the record that the defects found in the audit are still fixed.
+Run `npm run verify` after the production build. It checks the prerendered routes and writes `VERIFICATION.md` as the record of the site audit checks.
 
 Spot check the things that were broken:
 

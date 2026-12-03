@@ -1,6 +1,6 @@
 # Datanox website
 
-The datanox.io rebuild. Next.js 16, React 19, TypeScript, Tailwind v4, exported as a static site.
+The datanox.io rebuild. Next.js 16, React 19, TypeScript and Tailwind v4, deployed on Vercel with a server route for lead capture.
 
 ---
 
@@ -63,19 +63,19 @@ npm run build
 This generates the site and then checks it:
 
 1. `generate-llms.mjs`, which writes `public/llms.txt` from `content/site.ts` and `lib/routes.ts`
-2. `next build`, which exports every route as static HTML into `out/`
+2. `next build`, which prerenders pages where possible and builds the Vercel route handlers
 3. `generate-llms-full.mjs`, which extracts readable text from the prerendered key pages
 4. `generate-redirects.mjs`, which writes redirect and cache configuration for each supported host
 5. `guards.mjs`, which fails the build if any check fails
 
-Static export decides whether pages may be indexed when the build runs. Staging builds default to `noindex, nofollow` and a robots disallow rule. Set `SITE_INDEXABLE=true` only when building the production site.
+Staging builds default to `noindex, nofollow` and a robots disallow rule. Set `SITE_INDEXABLE=true` in the Vercel Production environment and leave it false for Preview.
 
 **The build fails on a guard failure.** That is deliberate. The five guards are: no dash characters in visitor facing copy, no `href="#"`, exactly one `h1` per route, no image without alt text, and every internal link resolving to a real route.
 
-To preview the built output rather than the dev server:
+To run the production build locally:
 
 ```
-npx serve out
+npm run start
 ```
 
 ### Optional: regenerating the social cards
@@ -106,7 +106,7 @@ Writes `VERIFICATION.md`: every defect the original audit found, measured agains
 | A blog post | `content/posts/<slug>.md` |
 | Colours, type scale, spacing, motion | `app/globals.css` |
 | A redirect | `content/redirects.ts` |
-| The form endpoint | `components/page/contact-form.tsx` |
+| Lead submission route and JSON storage | `app/api/leads/route.ts` and `lib/leads.ts` |
 | An infographic | `components/figures/` |
 | Page copy | the page's own file under `app/` |
 
@@ -124,4 +124,4 @@ Writes `VERIFICATION.md`: every defect the original audit found, measured agains
 
 ## Deploying
 
-See `CUTOVER.md`. The short version: `out/` is the entire site and can go on any static host. The redirects matter more than the deploy, so read that section twice.
+See `CUTOVER.md`. Vercel deploys the Next.js app and its server routes from `main`; the redirects are generated from `content/redirects.ts`.

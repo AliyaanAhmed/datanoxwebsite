@@ -1,9 +1,9 @@
 /**
  * Turns content/redirects.ts into the config each host expects.
  *
- * Writes all four so the cutover does not depend on which host is chosen, and
- * so nothing is hand typed twice. Output lands in out/ alongside the built
- * site, except .htaccess which also lands at the repo root for reference.
+ * Writes Vercel configuration and supplemental files for static hosts from
+ * one source, so redirects are not hand typed twice. Static-host artifacts
+ * land in out/; .htaccess also lands at the repo root for reference.
  */
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";

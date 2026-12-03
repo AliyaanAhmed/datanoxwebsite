@@ -10,7 +10,9 @@ import { readdirSync, readFileSync, statSync, writeFileSync, existsSync } from "
 import { join, relative, extname } from "node:path";
 import { gzipSync } from "node:zlib";
 
-const OUT = "out";
+const APP_BUILD = ".next/server/app";
+const STATIC_BUILD = ".next/static";
+const PUBLIC = "public";
 const rows = [];
 const notes = [];
 
@@ -24,8 +26,14 @@ function walk(dir, test, acc = []) {
   return acc;
 }
 
-const pages = walk(OUT, (f) => f.endsWith("index.html"));
-const routeOf = (f) => "/" + relative(OUT, f).replace(/index\.html$/, "");
+const pages = walk(APP_BUILD, (f) => f.endsWith(".html"));
+const routeOf = (f) => {
+  const path = relative(APP_BUILD, f)
+    .replaceAll("\\", "/")
+    .replace(/(?:^|\/)index\.html$/, "")
+    .replace(/\.html$/, "/");
+  return `/${path}`;
+};
 
 /* ---------------------------------------------------------------- */
 
@@ -110,18 +118,19 @@ for (const file of pages) {
 for (const [, count] of ogSeen) if (count > 1) sharedOg += count;
 
 /* ---- asset weight ------------------------------------------------ */
-const assets = walk(OUT, (f) => [".js", ".css", ".woff2", ".png", ".pdf"].includes(extname(f)));
+const isAsset = (f) => [".js", ".css", ".woff2", ".png", ".pdf"].includes(extname(f));
+const assets = [...walk(STATIC_BUILD, isAsset), ...walk(PUBLIC, isAsset)];
 const byExt = {};
 for (const f of assets) {
   const e = extname(f);
   byExt[e] = (byExt[e] || 0) + statSync(f).size;
 }
 
-const homeHtml = readFileSync(join(OUT, "index.html"), "utf8");
+const homeHtml = readFileSync(join(APP_BUILD, "index.html"), "utf8");
 const homeJs = [...new Set([...homeHtml.matchAll(/(?:src|href)="(\/_next\/static\/[^"]+\.js)"/g)].map((m) => m[1]))];
 let jsGz = 0;
 for (const s of homeJs) {
-  const p = join(OUT, s);
+  const p = join(".next", s.replace(/^\/_next\//, ""));
   if (existsSync(p)) jsGz += gzipSync(readFileSync(p)).length;
 }
 

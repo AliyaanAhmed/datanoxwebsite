@@ -9,18 +9,16 @@ import { INDUSTRIES, submitLead, type SubmitResult } from "@/lib/leads";
  * The white paper gate.
  *
  * Three fields, asked once. Name, work email, industry. Everything else that
- * reaches the flow is context the browser already knows: which paper, which
- * page, referrer, campaign parameters and a timestamp. The network address
- * and the country derived from it are added by the flow from the request
- * headers, because a browser cannot see its own public address and pretending
- * otherwise would just mean sending a wrong value.
+ * reaches the route handler is context the browser already knows: which paper,
+ * which page, referrer and campaign parameters. The server adds the
+ * authoritative submission timestamp before saving the JSON record.
  *
  * Two honest limitations, both stated to the visitor rather than hidden.
  *
- * First, this is a lead capture step and not access control. The site is a
- * static export and the file sits at a public path, so anybody determined to
- * skip the form can. Treating the gate as security would be a mistake; its
- * job is to give people who are interested an easy way to say so.
+ * First, this is a lead capture step and not access control. The PDF sits at a
+ * public path, so anybody determined to skip the form can. Treating the gate
+ * as security would be a mistake; its job is to give interested readers an
+ * easy way to say so.
  *
  * Second, a person who has already given their details is not asked again.
  * That state lives in this browser only, which is why the note under the
@@ -31,25 +29,17 @@ const STORE_KEY = "dx.paper.identified";
 
 type Identity = { name: string; email: string; industry: string };
 
-function readIdentity(): Identity | null {
+function readKnownSubmission(): boolean {
   try {
-    const raw = window.localStorage.getItem(STORE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as Partial<Identity>;
-    if (!parsed.email) return null;
-    return {
-      name: parsed.name ?? "",
-      email: parsed.email,
-      industry: parsed.industry ?? "",
-    };
+    return window.localStorage.getItem(STORE_KEY) === "1";
   } catch {
-    return null;
+    return false;
   }
 }
 
-function writeIdentity(identity: Identity) {
+function rememberSubmission() {
   try {
-    window.localStorage.setItem(STORE_KEY, JSON.stringify(identity));
+    window.localStorage.setItem(STORE_KEY, "1");
   } catch {
     // Private browsing, or storage disabled. The form simply asks again.
   }
@@ -69,8 +59,8 @@ export function PaperGate({
   // Read lazily rather than in an effect. This component only ever mounts
   // after a click, so it never renders on the server and the initialiser is
   // safe to touch storage from.
-  const [known, setKnown] = useState<Identity | null>(() =>
-    typeof window === "undefined" ? null : readIdentity(),
+  const [known, setKnown] = useState(() =>
+    typeof window === "undefined" ? false : readKnownSubmission(),
   );
 
   // Escape closes, which is the behaviour anybody expects from a panel that
@@ -96,8 +86,8 @@ export function PaperGate({
     setPending(false);
     setResult(outcome);
     if (outcome.ok) {
-      writeIdentity(identity);
-      setKnown(identity);
+      rememberSubmission();
+      setKnown(true);
     }
   }
 
@@ -119,7 +109,7 @@ export function PaperGate({
 
   /* The paper is released once the submission has landed, or straight away
      for somebody who has already identified themselves in this browser. */
-  const released = result?.ok || (known !== null && result === null);
+  const released = result?.ok || (known && result === null);
 
   if (released) {
     return (
@@ -208,8 +198,8 @@ export function PaperGate({
       </SubmitButton>
 
       <p className="text-[0.8125rem] leading-relaxed text-muted">
-        We record the page you came from and, at our end, the network address
-        and country the request came from. The{" "}
+        We record the page you came from and the campaign details you arrived
+        with. The{" "}
         <a href="/privacy/" className="text-o-700 underline underline-offset-4">
           privacy notice
         </a>{" "}

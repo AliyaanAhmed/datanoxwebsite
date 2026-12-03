@@ -1,14 +1,14 @@
 /**
  * Builds a plain text companion from the same prerendered pages visitors get.
- * This runs after `next build`, so it contains only final visible page copy
- * and has no request time or browser rendering dependency.
+ * This runs after `next build`, so it contains the final visible page copy.
  */
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = process.cwd();
-const OUT = join(ROOT, "out");
+const APP_BUILD = join(ROOT, ".next", "server", "app");
+const PUBLIC = join(ROOT, "public");
 const SITE = "https://datanox.io";
 const pages = [
   ["/", "Home"],
@@ -55,14 +55,14 @@ function visibleText(html) {
 
 const sections = pages.map(([route, title]) => {
   const file = route === "/"
-    ? join(OUT, "index.html")
-    : join(OUT, route.slice(1), "index.html");
+    ? join(APP_BUILD, "index.html")
+    : join(APP_BUILD, `${route.slice(1).replace(/\/$/, "")}.html`);
   const html = readFileSync(file, "utf8");
   return `## ${title}\nSource: ${SITE}${route}\n\n${visibleText(html)}`;
 });
 
 writeFileSync(
-  join(OUT, "llms-full.txt"),
+  join(PUBLIC, "llms-full.txt"),
   ["# Datanox full page text", "", ...sections, ""].join("\n\n"),
 );
 

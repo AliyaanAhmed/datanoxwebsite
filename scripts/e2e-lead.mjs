@@ -1,8 +1,8 @@
 /**
  * End to end check of both lead capture forms.
  *
- * Run a stub endpoint that answers 200 with a permissive cross origin header,
- * build with NEXT_PUBLIC_LEAD_ENDPOINT pointing at it, then run this. It
+ * Run against the local Next.js app. This stubs the same-origin Route Handler
+ * so the UI flow can be checked without writing test leads to Blob storage. It
  * fills the white paper gate, confirms the download is released, confirms a
  * second paper does not ask again, and submits the contact form.
  *
@@ -15,9 +15,15 @@ import { chromium } from 'playwright';
 const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const ctx = await b.newContext({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 2, acceptDownloads: true });
 const p = await ctx.newPage();
+const baseUrl = process.env.BASE_URL || 'http://localhost:3000';
+await p.route('**/api/leads/', route => route.fulfill({
+  status: 201,
+  contentType: 'application/json',
+  body: JSON.stringify({ ok: true }),
+}));
 
 // --- paper gate, success path
-await p.goto('http://localhost:8811/resources/', { waitUntil: 'networkidle' });
+await p.goto(`${baseUrl}/resources/`, { waitUntil: 'networkidle' });
 await p.evaluate(() => document.querySelectorAll('[data-reveal]').forEach(e => e.setAttribute('data-shown','true')));
 await p.getByRole('button', { name: 'Get the paper' }).first().click();
 await p.fill('#name', 'Test Person');
@@ -38,7 +44,7 @@ await p.screenshot({ path: '/tmp/gate-remembered.png' });
 console.log('remembered?', await p.getByRole('link', { name: /Download the PDF/ }).isVisible());
 
 // --- contact form
-await p.goto('http://localhost:8811/contact/', { waitUntil: 'networkidle' });
+await p.goto(`${baseUrl}/contact/`, { waitUntil: 'networkidle' });
 await p.evaluate(() => document.querySelectorAll('[data-reveal]').forEach(e => e.setAttribute('data-shown','true')));
 await p.fill('#name', 'Jane Buyer');
 await p.fill('#email', 'jane@council.gov.au');

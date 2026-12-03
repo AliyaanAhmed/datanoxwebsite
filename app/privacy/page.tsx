@@ -18,7 +18,7 @@ export default function PrivacyPage() {
       eyebrow="Legal"
       title="Privacy notice"
       standfirst="What we collect when you contact us, what we do with it, and what we do not do with it. This is written to be read rather than to cover us, and it is deliberately short."
-      updated="21 August 2026"
+      updated="3 December 2026"
       trail={[
         { name: "Home", path: "/" },
         { name: "Privacy", path: PATH },
@@ -49,21 +49,10 @@ export default function PrivacyPage() {
           only thing it is used for.
         </p>
         <p>
-          When the submission reaches our systems we also record the network
-          address it arrived from, and the country that address indicates. A
-          network address is personal data under the General Data Protection
-          Regulation and under the Australian Privacy Act, so we are naming it
-          here rather than leaving it in a server log nobody mentions. We use it
-          to tell a real enquiry from an automated one and to know which market
-          an enquiry came from. It is not used to identify individuals, it is
-          not combined with anything bought from a third party, and it is not
-          shared.
-        </p>
-        <p>
           The lawful basis for all of this is our legitimate interest in
-          answering enquiries, understanding where they come from and keeping
-          the forms free of automated abuse. If you would rather we did not hold
-          it, ask and we will delete it.
+          answering enquiries and understanding which pages and campaigns
+          brought them to us. If you would rather we did not hold your details,
+          ask and we will delete them.
         </p>
       </Clause>
 
@@ -95,21 +84,19 @@ export default function PrivacyPage() {
 
       <Clause heading="Where it is held">
         <p>
-          Submissions are received by a Microsoft Power Automate flow and stored
-          in our own Microsoft environment, subject to the same access controls
-          as the rest of our records. Analytics data is held by Google under
-          their terms.
+          Form submissions are saved as individual JSON records in a private
+          Vercel Blob store connected to this site. The store is restricted to
+          authorized project users. Analytics data is held by Google under their
+          terms.
         </p>
       </Clause>
 
       <Clause heading="How long we keep it">
         <p>
           Enquiries are kept for as long as the conversation is live and for a
-          reasonable period afterwards in case it resumes. The network address
-          and country recorded with a submission are kept for twelve months and
-          then removed, because after that they tell us nothing we still need.
-          If you ask us to delete your details sooner we will, and we will
-          confirm when it is done.
+          reasonable period afterwards in case it resumes. If you ask us to
+          delete your details sooner we will, and we will confirm when it is
+          done.
         </p>
       </Clause>
 

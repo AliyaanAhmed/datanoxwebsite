@@ -15,9 +15,9 @@ import { FALLBACK_EMAIL, submitLead, type SubmitResult } from "@/lib/leads";
 /**
  * The enquiry form.
  *
- * Posts to the Power Automate flow described in lib/leads.ts. The submit is
- * intercepted so the visitor stays on the page and gets a real confirmation,
- * rather than being navigated to whatever JSON the flow returns.
+ * Posts to the same-origin lead Route Handler. The submit is intercepted so
+ * the visitor stays on the page and only sees confirmation after its JSON
+ * record has been saved.
  *
  * The form element keeps its action and method, so it is still a real form:
  * browser validation runs, the fields are labelled, and a submit event fires
@@ -215,7 +215,7 @@ export function ContactForm({
       <p className="text-[0.8125rem] leading-relaxed text-muted">
         We use what you send here to answer you and nothing else. No list, no
         sequence you did not ask for. We also record the page you sent it from
-        and, at our end, the network address the request came from. The{" "}
+        and the campaign details you arrived with. The{" "}
         <a href="/privacy/" className="text-o-700 underline underline-offset-4">
           privacy notice
         </a>{" "}

@@ -8,11 +8,9 @@ import { GA_TAG_ID } from "@/content/site";
  * a Google Tag with a GT prefix, and the audit only grepped for the G prefix.
  *
  * Loaded after first paint rather than in the head, so it never competes with
- * rendering. On a static export there is no server to defer it for us.
+ * rendering.
  *
- * The named events below are what makes the funnel readable. Today every
- * enquiry lands as free text in one inbox, so nothing downstream of a page
- * view is measurable at all.
+ * The named events below make the form funnel measurable alongside page views.
  */
 
 const events = `

@@ -3,7 +3,7 @@ import { SITE_URL, site } from "@/content/site";
 
 export const OG_IMAGE_DEFAULT = "/og/default.png";
 
-/** Static exports need a separate build setting for staging and production. */
+/** Prerendered robots metadata needs a build setting for staging and production. */
 export const SITE_INDEXABLE = process.env.SITE_INDEXABLE === "true";
 
 /**

@@ -31,13 +31,15 @@ change, and take it off before committing.
 
 ## To publish
 
-`out/` after a build is the entire site. Follow `CUTOVER.md`, which covers the
-27 redirects, the security headers and the Search Console steps.
+The app runs on Vercel's Next.js runtime. Follow `CUTOVER.md`, which covers
+the 27 redirects, security headers, storage connection and Search Console.
 
-Two things are worth having in place first, both in `LEAD-CAPTURE.md`:
+Before enabling live forms, follow `LEAD-CAPTURE.md`:
 
-1. The Power Automate flow, and its URL in `NEXT_PUBLIC_LEAD_ENDPOINT`.
-2. A contact email in `content/site.ts` under `unconfirmed.contactEmail`.
+1. Create and connect a **Private** Vercel Blob store. The current store in the
+   dashboard is Public and must not receive contact details.
+2. Set `SITE_INDEXABLE=true` in the Production environment.
 
-Neither blocks a deploy. Without them both forms tell a visitor the
-submission failed, which is honest but is not what you want live.
+Until private storage is connected, forms report a submission failure rather
+than showing a false confirmation. Blob storage does not send notification
+emails; choose an email provider if the team needs alerts.

@@ -20,7 +20,7 @@
 import { readdirSync, readFileSync, statSync, existsSync } from "node:fs";
 import { join, extname, relative, sep } from "node:path";
 
-const OUT = "out";
+const APP_BUILD = ".next/server/app";
 let failures = 0;
 
 const fail = (message) => {
@@ -47,10 +47,16 @@ function walk(dir, test, out = []) {
  * slash routes read out of the HTML or `lib/routes.ts`. Every route string in
  * this file goes through here so the two stay comparable on every platform.
  */
-const toRoute = (file) =>
-  "/" + relative(OUT, file).split(sep).join("/").replace(/index\.html$/, "");
+const toRoute = (file) => {
+  const path = relative(APP_BUILD, file)
+    .split(sep)
+    .join("/")
+    .replace(/(?:^|\/)index\.html$/, "")
+    .replace(/\.html$/, "/");
+  return `/${path}`;
+};
 
-const pages = walk(OUT, (f) => f.endsWith("index.html"));
+const pages = walk(APP_BUILD, (f) => f.endsWith(".html"));
 
 if (pages.length === 0) {
   console.error("\nNo build output found. Run next build first.\n");
@@ -286,7 +292,7 @@ const DELIBERATE = new Set([
  * Routes excluded from the repetition corpus.
  *
  * The two error documents are the same page emitted twice by the framework,
- * one for the static export and one for the router fallback. Comparing them
+ * one for the prerendered route and one for the router fallback. Comparing them
  * with each other reports a duplicate that cannot be fixed and does not
  * exist.
  */

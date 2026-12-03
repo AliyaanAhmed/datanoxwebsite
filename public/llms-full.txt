@@ -1,0 +1,800 @@
+# Datanox full page text
+
+
+
+## Home
+Source: https://datanox.io/
+
+Dynamics 365 and Power Platform
+Enterprise Apps & Agents for the Microsoft Ecosystem
+Datanox designs, builds and runs enterprise apps and agents on Dynamics 365 and Power Platform for governments, universities, insurers and not for profit organisations, helping teams make smarter, better informed decisions.
+
+Talk to us about a project How we work
+Built on Dynamics 365 Power Platform Dataverse Copilot
+
+Organisations we have delivered for
+Governments, universities, insurers and charities
+
+Twenty five implementations. Five sectors. Four regions. Some of our work is under non disclosure agreements, so you will not see every client here.
+
+How to work with us One team. Three ways to work with us.
+These are separate offers for different needs, not bronze, silver and gold versions of the same thing. Most clients start with one and add another later.
+
+• Products We accelerate you Five products built on Power Platform. Each one is sold on its own and was shaped by real projects, not by ideas on a whiteboard. See the five products
+
+• Platform Services We design and build it Dynamics 365, Power Platform, AI and Copilot, plus moving you off old on premises servers. We handle everything from the first build to ongoing support. See what we deliver
+
+• People Our team inside yours Senior consultants from our own delivery team, working your hours, inside your systems, for anywhere from six months to three years. See who we place
+
+Products Five products, sold separately
+Each product solves one problem well and is bought on its own. They run on the same platform, but you never have to buy them as a bundle.
+
+•
+Governance and Performance
+
+Budget, delivery and KPI in one governed system
+Your ERP records the transaction. This records the decision behind it. So when someone asks whether a piece of spending actually achieved anything, you can answer from live data instead of piecing it together after the fact.
+Finance and strategy leads in multi entity organisations
+Budgeting Project execution KPI management Audit trail
+Open Governance and Performance
+
+•
+Intelli Form
+
+Complex forms on Power Pages, without custom code
+Build multi step forms with conditional logic, instant validation and payments built right in. Every submission lands as a Dataverse record, so nobody has to retype it from an email.
+Process owners running applications, requests and certifications
+Drag and drop builder Conditional steps Payments Portal embedding
+Open Intelli Form
+
+•
+Intelli Assessment
+
+Turn policy into fair, weighted scoring you can defend
+Dynamics 365 cannot do rule based assessment out of the box, so we added it. You set the categories, criteria, questions and rules, and every score rolls up to an outcome you can trace back to the rule and the evidence behind it.
+Admissions, eligibility and certification programmes
+Weighted rubrics Automated outcomes Policy extraction Appeal ready trail
+Open Intelli Assessment
+
+•
+InsureOS
+
+Insurers publish products as live, governed APIs
+Design products, rate and quote them, and route approvals in one place. When a product is ready, it goes live to brokers as a working connection, not a rate sheet and a phone number.
+Insurers distributing through brokers
+Product studio Rating engine Referral routing Channel governance
+Open InsureOS
+
+•
+BrokerOS
+
+A broker quotes against every connected insurer
+Send one request from one book of business and see quotes from every connected insurer side by side. Your existing agency system stays exactly where it is.
+Brokers running placement at volume
+Aggregator portal Tender management Bind and pay Whole book view
+Open BrokerOS
+
+Industries Where the work concentrates
+We work where things are regulated, heavily reported and short on people to move data by hand. Our strength is in approval heavy environments, and we are honest that it does not carry over equally to every sector.
+
+• The Gulf and Australia Government
+Budget, delivery and reporting an auditor can follow
+Strategic plans linked all the way down to committed spend, citizen services on Power Pages, grant and tender assessment, and correspondence that finally leaves the shared mailbox.
+Governance and Performance
+
+• Australia Not for Profit
+Fundraising, NDIS, health and professional associations
+Pledge campaigns and donor management, NDIS scheduling and approvals, patient engagement, and reports in whatever format each funder asks for.
+Community Work Australia
+
+• The Gulf and Australia Financial Services
+Banks, lenders, insurers and brokers
+Onboarding that reads the documents before an officer even opens them, lending built around your own policy rules, and the insurer to broker link that neither side's vendor ever built.
+InsureOS and BrokerOS
+
+• Australia Education
+One request routed across admin, finance and records
+Admissions, degree issuance, digital transactions and assessment, moved out of manual review and into a clear process where everyone can see where a request stands.
+UNSW and University of Melbourne
+Energy projects, and anything outside these four sectors, go through our delivery practice and our placed consultants . You can see every organisation we have worked with on the clients page .
+
+Case studies What the work produced
+Client work and measured outcomes published with permission.
+
+Case study Community Work Australia moved its reporting off spreadsheets. Read the case study
+
+Next step Start from the estate you already run.
+Most conversations start with a Microsoft setup that someone inherited and nobody loves. Show us yours. We will tell you what to fix, what to replace, and what is already working fine.
+
+Talk to us about a project Or start with one person Prefer to read first? We publish six white papers , and none of them sit behind a form.
+
+## Governance and Performance
+Source: https://datanox.io/governance-performance/
+
+• Home /
+
+• Governance and Performance
+
+Governance and Performance
+Close the gap between the budget and the result.
+You approved the strategy. You signed off the budget. Then, somewhere between money becoming work and work becoming results, the trail goes cold. This platform keeps budgeting, delivery and KPIs in one governed system, so the question leaders care about most can be answered from live data.
+
+See it on your own budget cycle Read the white paper
+Built on Power BI Power Apps Dataverse Power Automate
+
+What the gap costs Different numbers, same problem, and it always lands on the bottom line
+
+• 1 67 to 90%
+
+of well formulated strategies fail
+from poor execution, per Harvard Business Review and Robert Kaplan
+
+• 2 12.9m
+
+US dollars a year
+the average annual cost of poor data quality, per Gartner
+
+• 3 80%+
+
+of large technology programmes run late
+an industry benchmark that has not moved in a decade
+
+What it holds Money, work and results finally share one record
+Three stages, each one complete on its own. You can buy any of them from plenty of vendors. What you cannot buy anywhere else is the thread that connects all three.
+
+• 01
+Budgeting
+Turns budget requests into approved allocations, tied to your strategic priorities.
+
+• Allocated budgets
+
+• General ledger coded lines
+
+• Capital and operational split
+
+• Complete approval history
+
+• 02
+Project planning and execution
+Turns approved budgets into work that is scheduled, staffed and tracked.
+
+• Project plans
+
+• Milestones and schedules
+
+• Phased cashflow
+
+• Procurement plans
+
+• Actuals against plan
+
+• 03
+KPI and performance management
+Connects finished work to the results it was supposed to deliver.
+
+• KPI results with evidence
+
+• Targets against actuals
+
+• Status rating
+
+• Live dashboards and reports
+
+Where it sits
+It sits on top of your ERP, not beside it.
+ERP systems are great at recording transactions. They are much weaker at connecting those transactions to strategic outcomes. That missing layer is where accountability gets lost, and it is exactly where this platform works. You do not need to replace any core system to use it.
+
+This Platform
+Governs the decision
+Budget, plan, delivery and KPI. The layer most organisations have nothing in at all.
+
+Your ERP
+Governs the transaction
+Invoices, ledgers, payments and records. Left untouched, and still your system of record for all of it.
+
+How a budget moves The budget cycle, including the part everyone forgets
+Most budgeting tools draw a straight line from plan to report. But the real time is lost in the loop back, when something is sent for revision and nobody can say who changed what.
+
+Capabilities Six things that normally live in six places
+
+• Multi entity governance
+Report on the whole group and every entity inside it from one model. Permissions decide who sees what, not whichever file someone happened to email. Built for organisations coordinating dozens of bodies, not just one.
+Group and entity
+
+• Routed, digitised approval
+Submission, review and approval all happen inside the system, with role based workflows across entities, reviewers and regulators. No more chasing signatures by email, and every decision is timestamped where it was made.
+Controls without delay
+
+• Maturity assessment
+Score your organisation on every dimension that matters, against a clear scale. The evidence stays attached to the score, and you can see progress from one cycle to the next instead of a single snapshot.
+Scored, evidenced, tracked
+
+• Annual operating plans
+Keep the plan, the budget behind it and the measures that prove it in one place. Your operating plan stops going stale the week after it is signed.
+Plan and proof together
+
+• Live executive reporting
+Power BI reports read straight from the tables where the budget is entered. No exports, no scheduled copies, no separate reporting database. Change a figure at the source and leadership sees that same figure.
+No export step
+
+• Tamper resistant audit trail
+Every dollar, task and result has a clear line back to the decision that started it. Internal controls and external regulators read the same record, so an audit that used to take weeks now takes hours.
+Weeks to hours
+
+Artificial intelligence It advises. It never decides.
+AI works across the whole platform under one strict rule. It can draft, check, flag and explain. It never approves, rejects or publishes anything by itself.
+
+AI drafts and flags A person approves Logged in the audit trail
+
+Draft and assist Suggests budget ranges and targets based on past data, and prepares a first round of analysis.
+Check and validate Cross checks entries against source data, reconciles figures and catches mismatches before anything is approved.
+Flag risk Watches for anomalies, duplicate entries and spending that drifts away from its stated goal.
+Ask in plain language Lets executives ask questions in everyday language and get answers from live, governed data.
+Human oversight is central to the European Union AI Act, the AI principles of the Organisation for Economic Cooperation and Development, and the UNESCO recommendation on AI ethics. Everything here is built to meet all three.
+
+Maturity index A score with the evidence still attached
+Most maturity assessments end up as a slide. This one is a living record. Each dimension is scored against a defined level, the evidence sits with the score, and the target the board agreed is shown on the same scale. The gap is right there to see, not just described.
+
+Use cases Where the line from budget to result matters most
+
+• Government portals
+Today
+Every department sends its budget in a different spreadsheet layout, and someone has to rebuild it all by hand every cycle.
+
+With Datanox
+Departments submit into one shared model, so consolidation happens as they submit, not afterwards.
+
+• Not for profit
+Today
+Restricted funds, grant reporting and the operating budget all live in different places, so acquitting a grant means rebuilding the numbers by hand.
+
+With Datanox
+Funds, grants and the operating budget sit in one model, and the acquittal report pulls straight from it.
+
+• Capital programmes
+Today
+Infrastructure programmes run for years and often outlast the leaders who approved them. By the time results arrive, the original reasoning has been lost.
+
+With Datanox
+The approval, the plan and the measures stay attached to the programme, and remain intact even when the sponsor changes.
+
+Before you buy anything Four questions to ask any vendor, including us
+If a platform cannot answer all four, it is just a reporting tool with a governance label stuck on it.
+
+• 1 Does it connect everything?
+Can you see budgets, plans, delivery and KPIs together, with a clear line connecting them?
+
+• 2 Does it make approvals easier?
+Can it enforce controls without slowing things down? Governance that gets in the way simply gets bypassed.
+
+• 3 Does it improve performance over time?
+Does it help you improve steadily and measurably, or does it just produce an annual report?
+
+• 4 Does it help leaders decide faster?
+Does it give you insight that changes a decision, or a dashboard that only tells you what already happened?
+
+We cover all four questions in depth in our governance white paper , which is free to read with no form to fill in.
+
+Answers What finance and strategy leads ask first
+
+• We already have an ERP. Why would we need this as well? Your ERP is excellent at recording transactions like invoices, ledgers and payments. It is not built to link those transactions to the decisions and outcomes behind them. This platform sits on top of your ERP. The ERP handles the transaction, and this handles the decision. Nothing in your core finance system gets replaced.
+
+• What does it actually connect? Budgeting, project planning and delivery, and KPI management. You could buy any one of these from many vendors. What you cannot buy separately is the link between them, and that link is what lets you see whether a piece of spending worked in seconds, not weeks.
+
+• How does the AI work, and who approves what? It advises, and it never decides. It drafts budget ranges and targets from past data, cross checks entries and reconciles figures, flags anomalies and spending that drifts from its goal, and answers plain language questions using live, governed data. It never approves, rejects or publishes anything on its own. Every output is labelled as machine generated, must be approved by a person before it takes effect, and is kept in the audit trail.
+
+• What does the maturity index measure? You choose the dimensions and define what each level means for your organisation. Every dimension is scored on that scale, with the evidence attached and the target level shown alongside it. What you get is a clear score with a documented gap, not an opinion on a slide.
+
+• Can it replace spreadsheet based budgeting? That is the most common reason organisations adopt it. Spreadsheets fall short exactly where it hurts most: routed approvals, version history, permissions by entity, and reports that always match their source. You still enter data in a familiar grid, so the daily habit stays the same while everything underneath gets stronger.
+
+• Which industries is it built for? It was first proven in public administration, but the same gap shows up anywhere spending, delivery and performance are closely watched. Banking and financial services, healthcare, insurance, energy and utilities, and higher education all need a documented line from budget to outcome.
+
+Adjacent to this
+
+• Government The sector this product was designed for, and where the audit case is strongest. Open
+
+• Platform Services The delivery team that implements this, and the rest of your Microsoft setup. Open
+
+• Case Studies Real results from our governance work, with names and dates. Open
+
+Next step Ask us the question your current reporting cannot answer.
+Pick one programme, one budget line or one decision from last year. If we cannot show you how to trace that decision to its result in seconds, the platform is not for you, and we will tell you so.
+
+See it on your own budget cycle Read the white paper
+
+## Insurance
+Source: https://datanox.io/insurance-brokers-management-system/
+
+• Home /
+
+• Insurance
+
+Insurance. An insurance ecosystem
+Two independent platforms. One connected market.
+A broker and insurance management system that connects brokers and insurers in one place. Replace manual workflows with a fully digital, connected insurance ecosystem.
+
+Request a demo See InsureOS
+Built on Dynamics 365 Power Platform Dataverse
+
+Download white papers
+
+• For insurers , PDF InsureOS White Paper Download
+
+• For brokers , PDF BrokerOS White Paper Download
+
+The market as it stands A market built in silos
+Brokers and insurers run on their own disconnected platforms, and 90% of the communication happens today on email, spreadsheets and calls.
+
+The insurance market faces huge gaps today as the Central Bank tightens its regulation on how the market will operate.
+
+Two halves of one solution One platform for each side of the trade
+BrokerOS and InsureOS solve the same problem from opposite ends. Each is a complete operating system in its own right, and they are designed to connect.
+
+View the ecosystem diagram at full size
+
+• For insurers InsureOS
+The operating layer for an insurer that designs products and governs how the broker channel reaches them.
+
+• Product studio and broker management
+
+• Rating, quoting, rules and approvals
+
+• Publishes governed APIs and digital channels
+Open InsureOS
+
+• For brokers BrokerOS
+The end to end operating system for an insurance broker that runs the whole book of business.
+
+• B2C aggregator portal and B2B tender management
+
+• Connects out to insurers to quote and bind
+
+• Publishes governed APIs and digital channels
+Open BrokerOS
+
+Neither replaces the core systems beneath them.
+Insurers and brokers still work on their core systems as usual. InsureOS and BrokerOS fill the gap those systems were never built to cover: the connection between the two.
+
+The disconnect Everyone has a system. Nothing is connected.
+Brokers have invested in their platforms. Insurers have invested in theirs. But the two sides were never wired together, so the business between them is still carried by hand.
+
+• 90%
+of broker and insurer trade
+still runs on email, phone calls and spreadsheets.
+
+• 300+
+brokers asking insurers for API access
+that can't be built one connection at a time.
+
+• Direct Premium
+regulation
+now pushes collection away from brokers, so the relationship must go system to system.
+
+The platform
+Every manual handoff is slower, more error prone and harder to audit, and every broker request an insurer cannot answer is business that goes somewhere else.
+
+A win on both sides Value for everyone in the trade
+
+• For insurers, InsureOS
+More reach, full control
+
+• Reach every broker with no per broker projects
+
+• Say yes to API requests instantly
+
+• Govern and see every transaction
+
+• Launch new products in days
+
+• For brokers, BrokerOS
+More markets, less friction
+
+• Access every connected insurer from one platform
+
+• Quote in minutes, not days
+
+• No rekeying or chasing email threads
+
+• One system for the entire book
+
+The outcome
+Faster, cleaner and fully traceable
+The market gets faster, cleaner and fully traceable, without anyone replacing the core systems they already depend on.
+
+Insurer Broker Audit trail
+
+The journey of a quote Start to finish, without an inbox
+Seven steps, from an insurer publishing a product to a policy that can still be reproduced years later.
+
+• 01 InsureOS
+Insurer publishes a product
+In InsureOS, the product team configures and publishes a product, instantly live as a governed API.
+
+• 02 BrokerOS
+Broker finds and offers it
+In BrokerOS, the broker selects the product and offers it to clients, with no waiting for a custom integration.
+
+• 03 BrokerOS
+Customer details captured once
+Information entered in BrokerOS flows straight to the insurer. No rekeying, no spreadsheets in between.
+
+• 04 InsureOS
+InsureOS underwrites and rates
+Rules, risk scoring and the rating engine run automatically and return a fully explained quote.
+
+• 05 InsureOS
+Approvals handled in system
+Clear cases pass straight through; referrals route to an underwriter, and every decision is recorded.
+
+• 06 InsureOS
+Bind and payment link issued
+The quote is bound and a payment link returned. Premium flows direct, as regulation now requires.
+
+• 07 InsureOS
+Policy issued and reproducible
+The policy is issued and every step is pinned to the exact terms in force, auditable years later.
+
+Partners and clients Trusted by insurance customers
+Insurance organisations Datanox has delivered for.
+
+Answers What both sides of the market ask
+
+• What is the Datanox insurance and broker platform? It is two connected products. InsureOS is what an insurer uses to design products and manage its broker channel. BrokerOS is what a broker uses to run its book. Each works fully on its own, and together they let both sides trade directly, system to system, instead of by email.
+
+• Does it replace our policy administration or agency system? No. Both sides keep the core systems they already rely on. InsureOS and BrokerOS sit on top of them and fill the one gap those systems were never built for: the connection between insurer and broker.
+
+• What does AI assisted mean here specifically? It means the rating, risk scoring and rules run automatically when a quote is requested, so you get a quote with the reasoning behind it, not just a number. Referrals still go to a human underwriter. If you want to know exactly which models run where, ask us on the call and we will walk you through it properly instead of being vague here.
+
+• How does the platform connect brokers and insurers? An insurer publishes a product in InsureOS and it goes live as a governed API. A broker using BrokerOS picks that product and quotes against it directly. Nobody has to build a custom integration for every pairing, which is why three hundred broker requests can finally be answered instead of sitting in a queue.
+
+• Which market is this built for? It was designed for the United Arab Emirates, where the Central Bank has tightened market rules and direct premium collection is pushing insurers and brokers to connect system to system. That is where our reference deployments are. The architecture itself is not tied to one country, and we sell and support both products in any market with a Microsoft tenant.
+
+• Does it handle commission tracking and renewal alerts? Renewals and the full quote to bind cycle both run in the platform. Commission depends on how your book is set up, so we would rather walk through your arrangement with you than promise blanket support here.
+
+Each half in full
+
+• InsureOS Product studio, rating, approvals and governed API publication for insurers. Open
+
+• BrokerOS Aggregator portal, tender management and whole of book operations for brokers. Open
+
+• Financial Services Banking, lending and the wider financial services work Datanox delivers. Open
+
+Next step Let's build something great.
+Ready to modernise your stack? Schedule a personalised walkthrough with our product team.
+
+Book a walkthrough See BrokerOS
+
+## Platform Services
+Source: https://datanox.io/services/
+
+• Home /
+
+• Services
+
+Services
+Microsoft business applications, designed and delivered.
+Dynamics 365 and Power Platform, from first workshop to live system and the support that follows. The same practice that builds our own products does the delivery work, so the people on your project have shipped software that other organisations depend on.
+
+Talk to the delivery team See who we place
+Covering Dynamics 365 Power Platform AI and Copilot Cloud migration
+
+How Datanox works One Microsoft foundation. Three ways to buy.
+Every engagement draws on the same delivery practice, the same standards and the same people. What changes is what you are buying.
+
+Products
+Software we own and license
+Five products built on Power Platform and shaped by real deployments. Each one is bought on its own.
+See the products
+
+This page Platform services
+Projects we design and deliver
+Dynamics 365, Power Platform, AI and Copilot, and cloud migration. Implementation through to support.
+
+People
+Our team inside yours
+Senior consultants from the same delivery team, working your week, in your tenant, to your cadence.
+Staff augmentation
+
+What we deliver Four practise areas, one team
+Not four vendors coordinated by a project manager. The architect who designs your data model is in the same practice as the developer who writes the plugin.
+
+Dynamics 365
+Out of the box implementation through to deep customisation, across the customer engagement suite.
+
+Sales and Customer Service Pipeline, forecasting and quoting on one side. Case management, service level agreements, entitlements and omnichannel routing on the other.
+Customer Insights and Contact Center Unified profiles and event based journeys, with voice and digital channels integrated into the service desk rather than beside it.
+Project Operations Lead through opportunity, order and into a live project with resourcing built in, all inside the system that originated the deal.
+Customisation and extension Plugins, custom APIs, JavaScript, Azure Functions and third party integration for the point where configuration reaches its limit.
+Open Dynamics 365
+
+Power Platform
+The platform our own products are built on, which is how we know where its limits are.
+
+Portals and applications Power Pages with real security models, model driven apps for data first work, canvas apps for task specific jobs, and code apps past the low code ceiling.
+Automation and data Power Automate approval chains and scheduled processing, over a Dataverse model designed to still be maintainable in three years.
+Reporting Power BI dashboards and embedded analytics reading the tables the work is recorded in, with no second copy to keep in step.
+Lifecycle and governance Solution management, environment strategy and deployment pipelines, so a change reaches production the same way every time.
+Open Power Platform
+
+AI and Copilot
+Applied inside business applications, where the data and the process already live.
+
+Copilot Studio and Azure AI Foundry Agents grounded in Dataverse and your own knowledge sources, with model selection, orchestration and the evaluation step most projects skip.
+Document understanding Custom models trained on your own documents, presenting the extraction and a confidence level to the person who still makes the call.
+Governed by design Every output labelled as machine generated, approved by a person before it takes effect, and preserved in the audit trail.
+Open AI and Copilot
+
+Cloud migration
+Moving Dynamics 365 and Power Platform estates from on premises infrastructure into the cloud.
+
+Assessment first Agents read the source environment and classify every entity, plugin, workflow, report and integration in it, so the roadmap is priced against an inventory rather than against a guess.
+On premises to online Customer Engagement estates still running on local infrastructure, moved onto Dataverse with the working knowledge already built into them preserved.
+What comes with it Environment strategy, data migration, remediation of plugins and workflows that assumed a local server, integration rework and a cutover plan.
+Open Cloud migration
+
+Where this sits
+An ERP governs the transaction. We build the layer that governs the decision.
+Enterprise resource planning systems are very good at recording what happened: invoices, ledgers, payments, records. They are poor at connecting those transactions to the decisions that caused them, which is why the question a leader most wants answered, whether the spending achieved anything, takes weeks. None of our work replaces a core system. It sits above one, and gives the organisation a governed line between the decision and the result.
+
+Transaction Decision Result
+See that as a product
+
+Answers What organisations ask before scoping a project
+
+• Do you deliver projects, or only license products? Both. Datanox runs a single engineering practice of roughly fifty people, thirty five of them in technical delivery as consultants, developers, architects and quality assurance specialists. That practice builds our own products and delivers client projects, which is why a project gets people who have shipped production software rather than a team assembled for the engagement.
+
+• Do we have to buy a Datanox product to work with you? No. Most delivery work involves no Datanox product at all. Implementation, customisation, integration and migration are bought on their own, and a client running standard Dynamics 365 is a completely normal engagement.
+
+• Where does delivery happen, and in which time zone? Delivery comes from one practice serving Australia, the United Arab Emirates, Saudi Arabia and the United States, with partner companies providing local presence in each region. Work is performed inside your Microsoft tenant, under your access controls and your logging.
+
+• How is a project scoped and priced? Projects start with a scoping engagement that produces a solution design, an environment strategy and a phased plan before any commitment to build. Pricing follows the shape of that plan rather than a rate card applied to a guess.
+
+If a project is not the shape you need
+
+• People When the work is ongoing and you would rather grow your own team than hand a project over. Open
+
+• Partners The four companies giving this practice local presence in your market. Open
+
+• Clients The organisations this practice has delivered for, grouped by sector. Open
+
+Next step Start with the system you already have.
+Bring the Dynamics 365 or Power Platform estate you are running now, whatever state it is in, and we will tell you what we would change first and what we would leave alone.
+
+Talk to the delivery team Read a white paper
+
+## Education
+Source: https://datanox.io/education/
+
+• Home /
+
+• Education
+
+Education
+One request. Every department. No waiting.
+A student request crosses admissions, finance and academic records, and in most institutions it crosses them one at a time. Days pass while it queues. Our education CRM routes the same request to every department that has to act at the same moment, and carries intake, evaluation and transcript delivery in the same system.
+
+Book a demo See Intelli Assessment
+Used by UNSW University of Melbourne Melbourne Business School
+
+• 1 Three
+
+institutions running this today
+each of them large enough that a request has to reach several departments at once
+
+• 2 Seconds
+
+to route a request across departments
+where the same request previously took days to move
+
+• 3 Once
+
+is how often information is entered
+documentation is uploaded a single time and reused everywhere it is needed
+
+From manual to routed The same request, taking seconds instead of days
+Applicants used to come to campus for an assessment in person, communication happened by hand, and each issue was solved on its own as it moved from one desk to the next. The change is not that any single step became faster. It is that the steps stopped happening in a queue.
+
+Capabilities What the platform covers
+
+• Enter once, route everywhere One entry point
+Staff or applicants enter the basic information and upload documentation a single time. A connected CRM routes the request to every department that has to act, so nobody chases an approval across a siloed team.
+
+• Rules based routing Defined, not remembered
+Requests reach finance, academic records, admissions or wherever else they belong based on rules defined in advance rather than on somebody knowing who to forward it to.
+
+• Fewer errors at volume Structural, not manual
+A finance team receiving a hundred separate manual requests will miss details. With the data held once and connected digitally, the checks that used to depend on attention happen structurally.
+
+• Secure remote work Access without the office
+Because records and approvals live in one governed system rather than on a campus network, staff keep working through disruption without losing access to student records or approval workflows.
+
+• Transcript and degree delivery Sent and paid in place
+Transcripts can be sent directly to the institutions a student is applying to, with express and standard delivery rates shown, and the transaction completed on the page.
+
+• Intake and evaluation together Two products, one model
+Intelli Form handles complex multi page collection without custom code and Intelli Assessment runs the evaluation lifecycle, so applying, verifying, routing and delivering happen in one environment.
+
+Why a university in particular
+Many organisations, one name above the door
+A university is a federation. Faculties, schools, research centres, a finance function and a records office all have their own systems, their own approvals and often their own view of who a student is. That is why the same request has to be re entered so often, and it is a problem a shared data layer is unusually well suited to.
+
+Named in this sector
+
+The full list, across all five sectors we deliver in, is on the clients page .
+
+Answers What registrars and IT directors ask first
+
+• What does Datanox offer education institutions? An automated education CRM built on Microsoft Power Platform that routes student requests across administration, finance and academic records in seconds rather than days, and covers application intake, document verification, approval routing and official transcript delivery in one connected environment.
+
+• How does routing across departments actually work? Information and documentation are entered once. Rules defined in advance decide which departments have to act, and the request reaches all of them at the same time rather than moving between them in a queue. Each department works in the same record, so the outcome comes back as one answer.
+
+• Which institutions already use this? The University of New South Wales, the University of Melbourne and Melbourne Business School. All three are large, structurally complex institutions with many departments that have to act on the same request, which is exactly the environment where routing earns its place. A small single faculty college has the same problem in a form it can usually survive without software.
+
+• Does this serve schools, higher education, or both? The work to date has been with higher education, where the volume of applications, the multi department approval path and transcript delivery create the pressure this solves. The platform is not restricted to universities, but higher education is where it has been proven.
+
+• How does this relate to Intelli Form and Intelli Assessment? The education solution uses both. Intelli Form handles the complex, multi page data collection without custom code. Intelli Assessment runs the evaluation lifecycle from scoring rubrics through to automated outcomes. They are separate products that write to the same Dataverse model, which is why they combine without an integration.
+
+• Can students pay for transcript delivery in the same flow? Yes. Express and standard delivery rates are shown to the student and the transaction is completed on the page, so the request and the payment stay attached to each other rather than being reconciled later.
+
+The products behind the routing
+
+• Intelli Form Complex multi page application collection without custom code. Open
+
+• Intelli Assessment Scoring rubrics through to automated outcomes for admissions. Open
+
+• Governance and Performance Budgeting and KPI reporting for the institution behind the workflow. Open
+
+Next step Bring the student request that currently crosses three departments.
+Trace it with us end to end: who touches it, what each of them waits for, and where the days actually go. That conversation tends to be more useful than a requirements workshop, because the delay is almost never where the institution assumes it is.
+
+Trace a request with us See who we work with
+
+## Company
+Source: https://datanox.io/company/
+
+• Home /
+
+• About
+
+Our story
+We did not start with a product. We started with a vision.
+Across governments and large enterprises we kept building the same kind of system: forms, approvals, eligibility rules, thousands of applications. New clients, new industries, one recurring problem. Founded in 2024, carrying twenty years of experience in business applications.
+
+Talk to the team What the practice delivers
+Working across Australia United Arab Emirates Saudi Arabia United States
+
+The whole practice, in one room. Most of the people in this photograph are the ones who would build your system.
+
+What changed So we stopped building one off solutions
+We stepped back, turned years of real deployments into products, and kept the delivery practice behind them. Today the company works three ways: through its own software, through Microsoft platform delivery, and by placing its people directly inside client teams.
+
+Human centred
+Enterprise software should not look like a spreadsheet. The people using it every day did not choose it, so the least it can do is be clear.
+
+Impact driven
+The decisions running through these systems shape governments and universities. That is worth building carefully for.
+
+Global roots
+Developed by one practice, supported locally. Partner companies in Australia, the Gulf and the United States work in their own market.
+
+Our vision
+Help organisations use data to make smarter decisions and create real impact.
+Driving innovation, and giving teams the ability to unlock insight they can act on and grow sustainably from.
+
+Innovation Insight Sustainable growth
+
+Message from our founder At Datanox we start by listening. The best solutions come from truly understanding your challenges and building with purpose.
+With over twenty years of experience in business applications across different countries, I have learned that real impact comes from thoughtful design and strong partnerships.
+We do not just deliver software. We create solutions that bring long term value, improve processes, and help organisations grow with confidence.
+
+Asim Uddin Founder and CEO
+
+Our team It is all about the team
+We focus on the details of everything we do, so that organisations around the world can focus on what matters most to them.
+
+•
+Asim Uddin
+Founder and CEO
+
+•
+Ayesha Farooq
+Head of Research and Innovation
+
+•
+Umar Farooq
+Delivery Director
+
+•
+Abbas Raza
+Director
+
+•
+Ehtram Uddin
+Head of Operations
+
+Life at Datanox Why work with us
+Integrity, transparency and excellence are at the heart of everything we do. Work here is more than a job. It is a place to grow, create and make an impact.
+
+• 01 Grow with us
+Continuous learning and development, so the work moves you forward personally as well as professionally.
+
+• 02 Innovate with us
+Projects with real weight, current technology, and solutions that reach organisations rather than sitting in a demo.
+
+• 03 Be included
+A diverse and inclusive environment where every voice is valued, and where being heard is normal rather than notable.
+
+Corporate social responsibility Ten percent of profits, pledged
+
+• 1 10%
+
+of profits pledged
+supporting underprivileged communities, every year
+
+• 2 Two
+
+partner organisations
+Crescent Relief Australia and the Khidmat al Nisa Foundation
+
+• 3 20+
+
+years of business application experience
+across several countries, behind how everything here was designed
+
+We believe business success comes with a responsibility to make a positive impact. Through those partnerships we focus on essential services, empowering vulnerable populations and improving quality of life. Choosing Datanox means more than adopting a platform. It means joining a movement to uplift communities, one step at a time.
+
+Next step Tell us the problem you keep solving one off.
+That is how this company started, and it is still the conversation we are best at. Bring the thing that gets rebuilt every year by somebody different, and we will tell you whether it is worth building properly.
+
+Talk to the team See the partner network
+
+## Case Studies
+Source: https://datanox.io/case-studies/
+
+• Home /
+
+• Case Studies
+
+Case studies
+Named organisations. Stated outcomes.
+Three pieces of work we can name, with what the organisation brought us and what changed. Where a number is quoted it came from the organisation rather than from our estimate, and where there is no number we have not invented one.
+
+Book a demo Read the white papers
+
+The work What each one brought us
+
+• Community Work Australia
+Professional association
+Read the full study
+What they brought
+Applicants seeking recognition in community services occupations were evaluated through manual scoring, which made consistency hard to evidence and made changing intake volumes difficult to absorb.
+
+What changed
+Structured assessment for skilled migration pathways
+Intelli Assessment, implemented by Datanox, improved assessment consistency and reduced manual scoring effort. Automating the surrounding workflows cut manual processing time by forty percent, measured by the operations team rather than estimated by us.
+
+• Melanoma Patients Australia
+Patient support
+
+What they brought
+Patient support, advocacy and community programmes were coordinated separately from the reporting obligations attached to the funding behind them.
+
+What changed
+Support programmes and funder reporting in one system
+A CRM built by Datanox holds contact history and programme participation together, so the report a funder receives is assembled from the records that captured the work.
+
+More work exists than is listed here. What is listed is what we have permission to name, which is a shorter list than the real one and the only one worth publishing.
+
+More evidence than this
+
+• Not for Profit Fundraising, professional association assessment, NDIS and community health. Open
+
+• Intelli Assessment The assessment engine behind the Community Work Australia study. Open
+
+• Clients Every organisation we can name, which is more than have written up case studies. Open
+
+Next step Bring us the problem that made you open this page.
+If one of these resembles your situation, say which and why. Starting from a comparison is faster than starting from a requirements document, and it surfaces the differences that actually matter sooner.
+
+Book a demo Read a white paper first
+
