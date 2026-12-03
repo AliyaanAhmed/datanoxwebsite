@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import type { Route } from "next";
 
@@ -89,17 +90,17 @@ export function PaperLibrary({ papers }: { papers: Paper[] }) {
         ))}
       </ul>
 
-      {open ? (
+      {open ? createPortal(
         <div
           role="dialog"
           aria-modal="true"
           aria-label={`Download ${open.name}`}
-          className="fixed inset-0 z-[80] flex items-end justify-center overflow-y-auto bg-ink/40 p-4 backdrop-blur-sm sm:items-center sm:p-6"
+          className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-ink/40 p-4 backdrop-blur-sm sm:p-6"
           onClick={(event) => {
             if (event.target === event.currentTarget) setOpen(null);
           }}
         >
-          <div className="relative w-full max-w-[30rem] rounded-xl bg-surface p-7 shadow-[var(--shadow-lift)] ring-1 ring-rule lg:p-9">
+          <div className="relative max-h-[calc(100dvh-2rem)] w-full max-w-[30rem] overflow-y-auto rounded-xl bg-surface p-7 shadow-[var(--shadow-lift)] ring-1 ring-rule sm:max-h-[calc(100dvh-3rem)] lg:p-9">
             <button
               type="button"
               onClick={() => setOpen(null)}
@@ -124,7 +125,8 @@ export function PaperLibrary({ papers }: { papers: Paper[] }) {
               onClose={() => setOpen(null)}
             />
           </div>
-        </div>
+        </div>,
+        document.body,
       ) : null}
     </>
   );
