@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 
 import { put } from "@vercel/blob";
+import { SITE_URL } from "@/content/site";
 
 export const runtime = "nodejs";
 
@@ -58,12 +59,12 @@ async function sendLeadNotification(record: StoredLead) {
   }
 
   const kindLabel = record.kind === "paper"
-    ? "paper download"
+    ? "Paper Download"
     : record.kind === "partner"
-      ? "partner enquiry"
+      ? "Partner Enquiry"
       : record.data.intent === "demo"
-        ? "demo enquiry"
-        : "contact enquiry";
+        ? "Demo Enquiry"
+        : "Contact Enquiry";
 
   const fields: Array<[string, string | undefined]> = [
     ["Name", record.data.name],
@@ -80,17 +81,17 @@ async function sendLeadNotification(record: StoredLead) {
 
   const visibleFields = fields.filter(([, value]) => Boolean(value));
   const textBody = [
-    `DATANOX  /  WEBSITE ENQUIRY`,
+    `Datanox  /  Website Enquiry`,
     "",
     `New ${kindLabel}`,
     "A new enquiry was submitted through the Datanox website.",
     "",
-    "ENQUIRY DETAILS",
+    "Enquiry Details",
     ...visibleFields.map(([label, value]) =>
       `${label}: ${(value ?? "").replace(/\r?\n/g, "\n  ")}`,
     ),
     "",
-    "SUBMISSION REFERENCE",
+    "Submission Reference",
     `Reference: ${record.id}`,
     `Received: ${record.submitted_at} UTC`,
     `Page: ${record.context.page_path}`,
@@ -100,7 +101,7 @@ async function sendLeadNotification(record: StoredLead) {
       const safeValue = escapeHtml(value ?? "").replace(/\r?\n/g, "<br>");
       const rowBackground = index % 2 === 0 ? "#ffffff" : "#faf9f7";
       return `<tr>
-        <td width="150" style="width:150px;padding:13px 16px;border-bottom:1px solid #eeeae5;background-color:${rowBackground};color:#71685f;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:.35px;text-transform:uppercase;vertical-align:top;">${escapeHtml(label)}</td>
+        <td width="150" style="width:150px;padding:13px 16px;border-bottom:1px solid #eeeae5;background-color:${rowBackground};color:#71685f;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:600;line-height:1.5;vertical-align:top;">${escapeHtml(label)}</td>
         <td style="padding:13px 16px;border-bottom:1px solid #eeeae5;background-color:${rowBackground};color:#29251f;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;vertical-align:top;">${safeValue}</td>
       </tr>`;
     })
@@ -115,21 +116,21 @@ async function sendLeadNotification(record: StoredLead) {
         <td align="center" style="padding:32px 14px;">
           <table role="presentation" width="640" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:640px;background-color:#ffffff;border:1px solid #e6e2dc;">
             <tr>
-              <td style="padding:20px 30px;background-color:#191817;border-bottom:4px solid #f47b20;">
-                <span style="color:#ffffff;font-size:18px;font-weight:700;letter-spacing:-.3px;">datanox<span style="color:#f47b20;">×</span></span>
-                <span style="float:right;padding-top:4px;color:#d7d2cc;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Website notification</span>
+              <td style="padding:20px 30px;background-color:#ffffff;border-bottom:3px solid #f47b20;">
+                <img src="${SITE_URL}/logos/datanox-navbar.svg" width="120" height="24" alt="Datanox" style="display:inline-block;width:120px;height:auto;border:0;vertical-align:middle;">
+                <span style="float:right;padding-top:5px;color:#71685f;font-size:13px;font-weight:600;">Website Notification</span>
               </td>
             </tr>
             <tr>
               <td style="padding:32px 30px 22px;">
-                <p style="margin:0 0 12px;color:#d45b0b;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;">New website enquiry</p>
+                <p style="margin:0 0 12px;color:#d45b0b;font-size:13px;font-weight:700;">New Website Enquiry</p>
                 <h1 style="margin:0;color:#211d19;font-size:26px;line-height:1.25;font-weight:700;">${escapeHtml(kindLabel)}</h1>
                 <p style="margin:12px 0 0;color:#6d665f;font-size:15px;line-height:1.65;">A new enquiry has arrived. The details are below; you can reply directly to the sender from your email client.</p>
               </td>
             </tr>
             <tr>
               <td style="padding:0 30px 28px;">
-                <p style="margin:0 0 10px;color:#71685f;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Enquiry details</p>
+                <p style="margin:0 0 10px;color:#514a43;font-size:15px;font-weight:700;">Enquiry Details</p>
                 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border:1px solid #eeeae5;border-collapse:collapse;">
                   ${detailRows}
                 </table>
@@ -137,7 +138,7 @@ async function sendLeadNotification(record: StoredLead) {
             </tr>
             <tr>
               <td style="padding:20px 30px;background-color:#f8f7f5;border-top:1px solid #e9e5df;">
-                <p style="margin:0 0 8px;color:#514a43;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Submission reference</p>
+                <p style="margin:0 0 8px;color:#514a43;font-size:13px;font-weight:700;">Submission Reference</p>
                 <p style="margin:0;color:#777067;font-size:12px;line-height:1.8;">${escapeHtml(record.id)}<br>Received ${escapeHtml(record.submitted_at)} UTC<br>Page: ${escapeHtml(record.context.page_path)}</p>
               </td>
             </tr>
