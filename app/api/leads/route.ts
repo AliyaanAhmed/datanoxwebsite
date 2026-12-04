@@ -28,6 +28,15 @@ type StoredLead = {
 
 const LEAD_NOTIFICATION_TO = "info@datanox.io";
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/\"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 async function sendLeadNotification(record: StoredLead) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
@@ -69,18 +78,60 @@ async function sendLeadNotification(record: StoredLead) {
     ["Message", record.data.message],
   ];
 
+  const visibleFields = fields.filter(([, value]) => Boolean(value));
   const textBody = [
     `A new ${kindLabel} was submitted on the Datanox website.`,
     "",
     "Submission details:",
-    ...fields
-      .filter(([, value]) => Boolean(value))
-      .map(([label, value]) => `${label}:\n${value}`),
+    ...visibleFields.map(([label, value]) =>
+      `${label}: ${(value ?? "").replace(/\r?\n/g, "\n  ")}`,
+    ),
     "",
     `Submission ID: ${record.id}`,
     `Submitted at (UTC): ${record.submitted_at}`,
     `Page: ${record.context.page_path}`,
   ].join("\n");
+  const detailRows = visibleFields
+    .map(([label, value]) => {
+      const safeValue = escapeHtml(value ?? "").replace(/\r?\n/g, "<br>");
+      return `<tr>
+        <td style="width:150px;padding:12px 14px;border-bottom:1px solid #eee9e3;color:#756b62;font-size:14px;font-weight:600;vertical-align:top;">${escapeHtml(label)}</td>
+        <td style="padding:12px 14px;border-bottom:1px solid #eee9e3;color:#29231f;font-size:14px;line-height:1.55;vertical-align:top;">${safeValue}</td>
+      </tr>`;
+    })
+    .join("");
+  const htmlBody = `<!doctype html>
+<html lang="en">
+  <body style="margin:0;padding:24px;background-color:#f5f2ee;font-family:Arial,Helvetica,sans-serif;color:#29231f;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:680px;margin:0 auto;background-color:#ffffff;border:1px solid #e9e1d8;border-radius:12px;">
+      <tr>
+        <td style="height:6px;background-color:#f47b20;border-radius:12px 12px 0 0;font-size:0;line-height:0;">&nbsp;</td>
+      </tr>
+      <tr>
+        <td style="padding:28px 32px 12px;">
+          <p style="margin:0 0 10px;color:#d95f0b;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;">Datanox website notification</p>
+          <h1 style="margin:0;color:#211c18;font-size:24px;line-height:1.3;font-weight:700;">New ${escapeHtml(kindLabel)}</h1>
+          <p style="margin:10px 0 0;color:#6d6259;font-size:15px;line-height:1.6;">A new enquiry was submitted through the website. Reply directly to this email to contact the submitter.</p>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:12px 32px 24px;">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border:1px solid #eee9e3;border-radius:8px;border-collapse:separate;border-spacing:0;">
+            ${detailRows}
+          </table>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:18px 32px 26px;background-color:#faf8f5;border-top:1px solid #eee9e3;color:#766d65;font-size:12px;line-height:1.7;">
+          <strong style="color:#51483f;">Submission reference</strong><br>
+          ${escapeHtml(record.id)}<br>
+          ${escapeHtml(record.submitted_at)} UTC<br>
+          Page: ${escapeHtml(record.context.page_path)}
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>`;
 
   try {
     const response = await fetch("https://api.resend.com/emails", {
@@ -95,6 +146,7 @@ async function sendLeadNotification(record: StoredLead) {
         reply_to: record.data.email,
         subject: `New ${kindLabel} from the Datanox website`,
         text: textBody,
+        html: htmlBody,
       }),
       signal: AbortSignal.timeout(8000),
     });
