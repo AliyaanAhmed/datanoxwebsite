@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 
 import { put } from "@vercel/blob";
-import { SITE_URL } from "@/content/site";
+import { DATANOX_EMAIL_LOGO_BASE64 } from "@/lib/datanox-email-logo";
 
 export const runtime = "nodejs";
 
@@ -117,7 +117,7 @@ async function sendLeadNotification(record: StoredLead) {
           <table role="presentation" width="640" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:640px;background-color:#ffffff;border:1px solid #e6e2dc;">
             <tr>
               <td style="padding:20px 30px;background-color:#ffffff;border-bottom:3px solid #f47b20;">
-                <img src="${SITE_URL}/logos/datanox-navbar-email.png" width="120" height="23" alt="Datanox" style="display:inline-block;width:120px;height:auto;border:0;vertical-align:middle;">
+                <img src="cid:datanox-logo" width="120" height="23" alt="Datanox" style="display:inline-block;width:120px;height:auto;border:0;vertical-align:middle;">
                 <span style="float:right;padding-top:5px;color:#71685f;font-size:13px;font-weight:600;">Website Notification</span>
               </td>
             </tr>
@@ -164,6 +164,14 @@ async function sendLeadNotification(record: StoredLead) {
         subject: `New ${kindLabel} from the Datanox website`,
         text: textBody,
         html: htmlBody,
+        attachments: [
+          {
+            filename: "datanox-navbar-email.png",
+            content: DATANOX_EMAIL_LOGO_BASE64,
+            content_type: "image/png",
+            content_id: "datanox-logo",
+          },
+        ],
       }),
       signal: AbortSignal.timeout(8000),
     });
