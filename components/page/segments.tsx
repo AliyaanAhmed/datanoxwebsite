@@ -272,7 +272,7 @@ export function Segments({
                     >
                       <span
                         aria-hidden="true"
-                        className="absolute bottom-0 left-8 top-8 w-px bg-gradient-to-b from-o-500 via-o-200 to-transparent"
+                        className="absolute bottom-0 left-[calc(1.5rem_+_0.8rem)] top-8 w-px bg-gradient-to-b from-o-500 via-o-200 to-transparent lg:left-[calc(2rem_+_0.8rem)]"
                       />
                       <ul className="grid gap-7">
                         {segment.blocks.map((block) => (
