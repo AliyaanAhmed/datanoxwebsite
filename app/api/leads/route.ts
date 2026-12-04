@@ -117,7 +117,7 @@ async function sendLeadNotification(record: StoredLead) {
           <table role="presentation" width="640" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:640px;background-color:#ffffff;border:1px solid #e6e2dc;">
             <tr>
               <td style="padding:20px 30px;background-color:#ffffff;border-bottom:3px solid #f47b20;">
-                <img src="${SITE_URL}/logos/datanox-navbar.svg" width="120" height="24" alt="Datanox" style="display:inline-block;width:120px;height:auto;border:0;vertical-align:middle;">
+                <img src="${SITE_URL}/logos/datanox-navbar-email.png" width="120" height="23" alt="Datanox" style="display:inline-block;width:120px;height:auto;border:0;vertical-align:middle;">
                 <span style="float:right;padding-top:5px;color:#71685f;font-size:13px;font-weight:600;">Website Notification</span>
               </td>
             </tr>
