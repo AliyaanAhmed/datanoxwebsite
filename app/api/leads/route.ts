@@ -80,53 +80,69 @@ async function sendLeadNotification(record: StoredLead) {
 
   const visibleFields = fields.filter(([, value]) => Boolean(value));
   const textBody = [
-    `A new ${kindLabel} was submitted on the Datanox website.`,
+    `DATANOX  /  WEBSITE ENQUIRY`,
     "",
-    "Submission details:",
+    `New ${kindLabel}`,
+    "A new enquiry was submitted through the Datanox website.",
+    "",
+    "ENQUIRY DETAILS",
     ...visibleFields.map(([label, value]) =>
       `${label}: ${(value ?? "").replace(/\r?\n/g, "\n  ")}`,
     ),
     "",
-    `Submission ID: ${record.id}`,
-    `Submitted at (UTC): ${record.submitted_at}`,
+    "SUBMISSION REFERENCE",
+    `Reference: ${record.id}`,
+    `Received: ${record.submitted_at} UTC`,
     `Page: ${record.context.page_path}`,
   ].join("\n");
   const detailRows = visibleFields
-    .map(([label, value]) => {
+    .map(([label, value], index) => {
       const safeValue = escapeHtml(value ?? "").replace(/\r?\n/g, "<br>");
+      const rowBackground = index % 2 === 0 ? "#ffffff" : "#faf9f7";
       return `<tr>
-        <td style="width:150px;padding:12px 14px;border-bottom:1px solid #eee9e3;color:#756b62;font-size:14px;font-weight:600;vertical-align:top;">${escapeHtml(label)}</td>
-        <td style="padding:12px 14px;border-bottom:1px solid #eee9e3;color:#29231f;font-size:14px;line-height:1.55;vertical-align:top;">${safeValue}</td>
+        <td width="150" style="width:150px;padding:13px 16px;border-bottom:1px solid #eeeae5;background-color:${rowBackground};color:#71685f;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:.35px;text-transform:uppercase;vertical-align:top;">${escapeHtml(label)}</td>
+        <td style="padding:13px 16px;border-bottom:1px solid #eeeae5;background-color:${rowBackground};color:#29251f;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;vertical-align:top;">${safeValue}</td>
       </tr>`;
     })
     .join("");
   const htmlBody = `<!doctype html>
 <html lang="en">
-  <body style="margin:0;padding:24px;background-color:#f5f2ee;font-family:Arial,Helvetica,sans-serif;color:#29231f;">
-    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:680px;margin:0 auto;background-color:#ffffff;border:1px solid #e9e1d8;border-radius:12px;">
+  <head><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"></head>
+  <body style="margin:0;padding:0;background-color:#f2f1ee;color:#29251f;font-family:Arial,Helvetica,sans-serif;">
+    <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">New ${escapeHtml(kindLabel)} received by Datanox. Open for the submission details.</div>
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;background-color:#f2f1ee;">
       <tr>
-        <td style="height:6px;background-color:#f47b20;border-radius:12px 12px 0 0;font-size:0;line-height:0;">&nbsp;</td>
-      </tr>
-      <tr>
-        <td style="padding:28px 32px 12px;">
-          <p style="margin:0 0 10px;color:#d95f0b;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;">Datanox website notification</p>
-          <h1 style="margin:0;color:#211c18;font-size:24px;line-height:1.3;font-weight:700;">New ${escapeHtml(kindLabel)}</h1>
-          <p style="margin:10px 0 0;color:#6d6259;font-size:15px;line-height:1.6;">A new enquiry was submitted through the website. Reply directly to this email to contact the submitter.</p>
-        </td>
-      </tr>
-      <tr>
-        <td style="padding:12px 32px 24px;">
-          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border:1px solid #eee9e3;border-radius:8px;border-collapse:separate;border-spacing:0;">
-            ${detailRows}
+        <td align="center" style="padding:32px 14px;">
+          <table role="presentation" width="640" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:640px;background-color:#ffffff;border:1px solid #e6e2dc;">
+            <tr>
+              <td style="padding:20px 30px;background-color:#191817;border-bottom:4px solid #f47b20;">
+                <span style="color:#ffffff;font-size:18px;font-weight:700;letter-spacing:-.3px;">datanox<span style="color:#f47b20;">×</span></span>
+                <span style="float:right;padding-top:4px;color:#d7d2cc;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Website notification</span>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:32px 30px 22px;">
+                <p style="margin:0 0 12px;color:#d45b0b;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;">New website enquiry</p>
+                <h1 style="margin:0;color:#211d19;font-size:26px;line-height:1.25;font-weight:700;">${escapeHtml(kindLabel)}</h1>
+                <p style="margin:12px 0 0;color:#6d665f;font-size:15px;line-height:1.65;">A new enquiry has arrived. The details are below; you can reply directly to the sender from your email client.</p>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:0 30px 28px;">
+                <p style="margin:0 0 10px;color:#71685f;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Enquiry details</p>
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border:1px solid #eeeae5;border-collapse:collapse;">
+                  ${detailRows}
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:20px 30px;background-color:#f8f7f5;border-top:1px solid #e9e5df;">
+                <p style="margin:0 0 8px;color:#514a43;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Submission reference</p>
+                <p style="margin:0;color:#777067;font-size:12px;line-height:1.8;">${escapeHtml(record.id)}<br>Received ${escapeHtml(record.submitted_at)} UTC<br>Page: ${escapeHtml(record.context.page_path)}</p>
+              </td>
+            </tr>
           </table>
-        </td>
-      </tr>
-      <tr>
-        <td style="padding:18px 32px 26px;background-color:#faf8f5;border-top:1px solid #eee9e3;color:#766d65;font-size:12px;line-height:1.7;">
-          <strong style="color:#51483f;">Submission reference</strong><br>
-          ${escapeHtml(record.id)}<br>
-          ${escapeHtml(record.submitted_at)} UTC<br>
-          Page: ${escapeHtml(record.context.page_path)}
+          <p style="margin:16px 0 0;color:#8a837b;font-size:11px;line-height:1.5;">Automated notification from the Datanox website.</p>
         </td>
       </tr>
     </table>
