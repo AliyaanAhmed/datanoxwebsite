@@ -270,24 +270,26 @@ export function Segments({
                       data-rich-card=""
                       className="relative overflow-hidden rounded-xl bg-surface p-6 shadow-[var(--shadow-soft)] ring-1 ring-rule lg:p-8"
                     >
-                      <span
-                        aria-hidden="true"
-                        className="absolute bottom-0 left-[calc(1.5rem_+_0.8rem)] top-8 w-px bg-gradient-to-b from-o-500 via-o-200 to-transparent lg:left-[calc(2rem_+_0.8rem)]"
-                      />
-                      <ul className="grid gap-7">
-                        {segment.blocks.map((block) => (
-                          <li key={block.heading} className="relative pl-10">
-                            <span
-                              aria-hidden="true"
-                              className="absolute left-[0.42rem] top-2 h-3 w-3 rounded-full bg-o-500 ring-4 ring-o-50"
-                            />
-                            <h4 className="text-d4">{block.heading}</h4>
-                            <p className="mt-2 text-[0.9375rem] leading-relaxed">
-                              {block.body}
-                            </p>
-                          </li>
-                        ))}
-                      </ul>
+                      <div className="relative">
+                        <span
+                          aria-hidden="true"
+                          className="absolute bottom-0 left-[0.375rem] top-[0.875rem] w-px bg-gradient-to-b from-o-500 via-o-200 to-transparent"
+                        />
+                        <ul className="grid gap-7">
+                          {segment.blocks.map((block) => (
+                            <li key={block.heading} className="relative pl-10">
+                              <span
+                                aria-hidden="true"
+                                className="absolute left-0 top-2 h-3 w-3 rounded-full bg-o-500 ring-4 ring-o-50"
+                              />
+                              <h4 className="text-d4">{block.heading}</h4>
+                              <p className="mt-2 text-[0.9375rem] leading-relaxed">
+                                {block.body}
+                              </p>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     </div>
                   </Reveal>
                 ) : null}
