@@ -34,7 +34,8 @@ function PostCard({ post, featured = false }: { post: Post; featured?: boolean }
   return (
     <Link
       href={`/blog/${post.slug}/` as Route}
-      className={`group flex h-full flex-col rounded-xl bg-surface shadow-[var(--shadow-soft)] ring-1 ring-rule transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] hover:ring-o-200 ${
+      data-no-interactive-card=""
+      className={`flex h-full flex-col rounded-xl bg-surface shadow-[var(--shadow-soft)] ring-1 ring-rule ${
         featured ? "p-8 lg:p-10" : "p-7 lg:p-8"
       }`}
     >
@@ -48,7 +49,7 @@ function PostCard({ post, featured = false }: { post: Post; featured?: boolean }
       </span>
 
       <h2
-        className={`mt-5 ${featured ? "text-d2" : "text-d4"} transition-colors group-hover:text-o-800`}
+        className={`mt-5 ${featured ? "text-d2" : "text-d4"}`}
       >
         {post.title}
       </h2>

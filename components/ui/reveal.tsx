@@ -98,6 +98,11 @@ export function RevealScript() {
     var nodes=document.querySelectorAll(interactiveSelector);
     for(var i=0;i<nodes.length;i++){
       var el=nodes[i];
+      // Blog reading and cards are deliberately still on hover.
+      if(el.closest('[data-no-interactive-card]')){
+        el.removeAttribute('data-interactive-card');
+        continue;
+      }
       // Form panels should stay still while people fill them in. Some panels
       // are found by their shadow classes rather than by a hand-added marker.
       if(el.querySelector('form[data-lead-form]')){
@@ -164,8 +169,8 @@ export function RevealScript() {
       var y=(event.clientY-rect.top)/rect.height;
       target.style.setProperty('--mx',(x*100).toFixed(2)+'%');
       target.style.setProperty('--my',(y*100).toFixed(2)+'%');
-      target.style.setProperty('--ry',((x-0.5)*7).toFixed(2)+'deg');
-      target.style.setProperty('--rx',((0.5-y)*7).toFixed(2)+'deg');
+      target.style.setProperty('--ry',((x-0.5)*2).toFixed(2)+'deg');
+      target.style.setProperty('--rx',((0.5-y)*2).toFixed(2)+'deg');
     },{passive:true});
     document.addEventListener('pointerleave',function(){reset(active);active=null},{passive:true});
     document.addEventListener('focusout',function(event){reset(event.target && event.target.closest ? event.target.closest('[data-interactive-card],[data-hero-interactive]') : null)},{passive:true});

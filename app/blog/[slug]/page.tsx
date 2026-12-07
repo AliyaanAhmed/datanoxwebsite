@@ -158,7 +158,7 @@ export default async function PostPage({
       <Band tone="canvas">
         <Container>
           <div className="grid gap-12 pb-band lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16">
-            <article className="article max-w-[68ch]">
+            <article data-no-interactive-card="" className="article max-w-[68ch]">
               <div dangerouslySetInnerHTML={{ __html: post.html }} />
             </article>
 
@@ -203,7 +203,8 @@ export default async function PostPage({
                   <Reveal as="li" key={item.slug} delay={index * 70}>
                     <Link
                       href={`/blog/${item.slug}/` as Route}
-                      className="group flex h-full flex-col rounded-lg bg-surface p-6 shadow-[var(--shadow-soft)] ring-1 ring-rule transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] hover:ring-o-200 lg:p-7"
+                      data-no-interactive-card=""
+                      className="flex h-full flex-col rounded-lg bg-surface p-6 shadow-[var(--shadow-soft)] ring-1 ring-rule lg:p-7"
                     >
                       <span className="font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-o-700">
                         {item.category}

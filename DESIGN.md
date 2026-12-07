@@ -110,7 +110,8 @@ Motion should explain state or gently guide attention; it must not make the site
 - Shared reveal-on-scroll uses a small opacity/vertical offset and a short easing-based entrance. Reveal elements should not move the page layout or cause a noticeable pause before content is usable.
 - Existing global motion tokens use an expo/quart easing. Respect the reduced-motion preference; reduced-motion styles disable reveal/transition movement.
 - Some existing hero/illustration elements have dedicated, subtle motion. Keep those scoped to the relevant artwork and avoid adding new looping motion without a clear purpose.
-- Interactive cards can use a restrained lift/tilt treatment via `data-interactive-card` and `data-rich-card`. This treatment is for non-form informational cards only.
+- Interactive cards can use a restrained lift/tilt treatment via `data-interactive-card` and `data-rich-card`. The current global treatment is limited to a maximum 2-degree tilt and 2px lift with a short transition. This treatment is for non-form informational cards only.
+- Blog reading content and blog post cards stay still on hover. Mark blog content roots/cards with `data-no-interactive-card` so the automatic card enhancer skips them.
 - Buttons and links need clear hover, focus and pressed feedback, but keep the feedback quick and modest. Every enabled clickable button uses a pointer cursor.
 
 ### Strict no-hover-motion rule for forms

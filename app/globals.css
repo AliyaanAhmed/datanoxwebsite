@@ -261,10 +261,9 @@
     isolation: isolate;
     transform-style: preserve-3d;
     transition:
-      transform 260ms var(--ease-out-quart),
-      box-shadow 260ms var(--ease-out-quart),
-      border-color 260ms var(--ease-out-quart);
-    will-change: transform;
+      transform 180ms var(--ease-out-quart),
+      box-shadow 180ms var(--ease-out-quart),
+      border-color 180ms var(--ease-out-quart);
   }
 
   [data-interactive-card] > :not([aria-hidden="true"]) {
@@ -282,7 +281,7 @@
     background:
       radial-gradient(
         circle at var(--mx) var(--my),
-        rgba(245, 107, 31, 0.16),
+        rgba(245, 107, 31, 0.08),
         transparent 32%
       ),
       linear-gradient(135deg, rgba(255, 255, 255, 0.44), transparent 42%);
@@ -292,9 +291,10 @@
 
   [data-interactive-card]:hover,
   [data-interactive-card]:focus-within {
-    transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry))
-      translateY(-4px);
-    box-shadow: var(--shadow-lift);
+    transform: perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry))
+      translateY(-2px);
+    box-shadow: 0 2px 4px rgba(122, 62, 12, 0.04),
+      0 12px 30px -20px rgba(122, 62, 12, 0.16);
   }
 
   [data-interactive-card]:hover::before,
@@ -311,14 +311,14 @@
 
   [data-rich-card] [data-card-float] {
     transition:
-      transform 360ms var(--ease-out-quart),
-      color 260ms var(--ease-out-quart),
-      background-color 260ms var(--ease-out-quart);
+      transform 200ms var(--ease-out-quart),
+      color 180ms var(--ease-out-quart),
+      background-color 180ms var(--ease-out-quart);
   }
 
   [data-rich-card]:hover [data-card-float],
   [data-rich-card]:focus-within [data-card-float] {
-    transform: translate3d(0, -3px, 16px);
+    transform: translate3d(0, -1px, 4px);
   }
 
   [data-staff-hero] {
